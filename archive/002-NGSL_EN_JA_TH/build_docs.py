@@ -2,7 +2,7 @@
 """docs/002-ngsl/words.html（NGSL タイ語学習用ベース 2792語の一覧）を生成する。
 
 目次(index.html)と sw.js は 001-phrase300/build_docs.py が作る。
-使い方: python3 002-NGSL_EN_JA_TH/build_docs.py
+使い方: python3 archive/002-NGSL_EN_JA_TH/build_docs.py
 """
 import csv
 import html
@@ -10,7 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CSV = HERE / "NGSL_1.2_TH_base_2792.csv"
-OUT = HERE.parent / "docs" / "002-ngsl" / "words.html"
+OUT = HERE.parent.parent / "docs" / "002-ngsl" / "words.html"
 STEP = 500
 
 

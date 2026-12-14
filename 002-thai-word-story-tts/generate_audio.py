@@ -4,17 +4,17 @@
 - 1行=1ファイル（output/audio/ch1_000.mp3 …）。既にあるファイルはスキップするので、
   途中で止まっても同じコマンドで続きから再開できる。
 - 話者ごとに声を変える（VOICES）。
-- 全部そろった話は output/combined/ch1.mp3 と docs/003-word-phrase/ch1.mp3 に出力。
+- 全部そろった話は output/combined/ch1.mp3 と docs/002-thai-word-story-tts/ch1.mp3 に出力。
 - 実行前後で OpenRouter の利用額(total_usage)を記録し、差分をコストとして表示する。
 
 APIキーはネットワークシークレットでプロキシが付与するため、ダミー値で送る
 （openrouter.ai にシークレットがある環境で動かすこと）。
 
 使い方:
-    python3 003-word-phrase/generate_audio.py --limit 3     # テスト（先頭3行）
-    python3 003-word-phrase/generate_audio.py               # 全部
-    python3 003-word-phrase/generate_audio.py --combine-only
-    python3 003-word-phrase/generate_audio.py --drama m1     # 中級ドラマ①（m1_ch1.mp3 …）。m2〜m7 も同様
+    python3 002-thai-word-story-tts/generate_audio.py --limit 3     # テスト（先頭3行）
+    python3 002-thai-word-story-tts/generate_audio.py               # 全部
+    python3 002-thai-word-story-tts/generate_audio.py --combine-only
+    python3 002-thai-word-story-tts/generate_audio.py --drama m1     # 中級ドラマ①（m1_ch1.mp3 …）。m2〜m7 も同様
 """
 import argparse
 import csv
@@ -43,7 +43,7 @@ DRAMAS = {
 TSV, PREFIX = ROOT / DRAMAS["beginner"][0], DRAMAS["beginner"][1]
 AUDIO = ROOT / "output" / "audio"
 COMBINED = ROOT / "output" / "combined"
-DOCS = ROOT.parent / "docs" / "003-word-phrase"
+DOCS = ROOT.parent / "docs" / "002-thai-word-story-tts"
 COSTLOG = ROOT / "output" / "cost_log.jsonl"
 API = "https://openrouter.ai/api/v1"
 MODEL = "google/gemini-3.8-flash-lite-tts"
