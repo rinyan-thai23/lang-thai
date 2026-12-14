@@ -25,7 +25,7 @@ DOCS = HERE.parent / "docs"
 SECTION = DOCS / "001-phrase300"
 TSV = HERE / "phrase300.tsv"
 MP3 = HERE / "output" / "combined" / "combined_all.mp3"
-VERSION = "v7"
+VERSION = "v8"
 
 
 def write(path: Path, text: str) -> None:
@@ -107,22 +107,14 @@ INDEX = """<!doctype html>
 </ul>
 <h3>003 単語フレーズ（タイ語・日本語）</h3>
 <ul>
-  <li><a href="003-word-phrase/drama.html">初級ドラマ「忘れ物の携帯」（全5話）</a></li>
-  <li><a href="003-word-phrase/beginner.html">初級100 単語集</a></li>
-  <li><a href="003-word-phrase/drama_m1.html">中級ドラマ①「盗まれた歌」（全5話）</a></li>
-  <li><a href="003-word-phrase/intermediate1.html">中級① 100語 単語集</a></li>
-  <li><a href="003-word-phrase/drama_m2.html">中級ドラマ②「北へ向かう列車」（全5話）</a></li>
-  <li><a href="003-word-phrase/intermediate2.html">中級② 100語 単語集</a></li>
-  <li><a href="003-word-phrase/drama_m3.html">中級ドラマ③「一か月の就活」（全5話）</a></li>
-  <li><a href="003-word-phrase/intermediate3.html">中級③ 100語 単語集</a></li>
-  <li><a href="003-word-phrase/drama_m4.html">中級ドラマ④「雨の夜の事故」（全5話）</a></li>
-  <li><a href="003-word-phrase/intermediate4.html">中級④ 100語 単語集</a></li>
-  <li><a href="003-word-phrase/drama_m5.html">中級ドラマ⑤「空っぽの部屋」（全5話）</a></li>
-  <li><a href="003-word-phrase/intermediate5.html">中級⑤ 100語 単語集</a></li>
-  <li><a href="003-word-phrase/drama_m6.html">中級ドラマ⑥「ミュウの屋台」（全5話）</a></li>
-  <li><a href="003-word-phrase/intermediate6.html">中級⑥ 100語 単語集</a></li>
-  <li><a href="003-word-phrase/drama_m7.html">中級ドラマ⑦「最後のステージ」（全5話）</a></li>
-  <li><a href="003-word-phrase/intermediate7.html">中級⑦ 100語 単語集</a></li>
+  <li><a href="003-word-phrase/drama.html">初級ドラマ「忘れ物の携帯」（全5話＋単語集100語）</a></li>
+  <li><a href="003-word-phrase/drama_m1.html">中級ドラマ①「盗まれた歌」（全5話＋単語集100語）</a></li>
+  <li><a href="003-word-phrase/drama_m2.html">中級ドラマ②「北へ向かう列車」（全5話＋単語集100語）</a></li>
+  <li><a href="003-word-phrase/drama_m3.html">中級ドラマ③「一か月の就活」（全5話＋単語集100語）</a></li>
+  <li><a href="003-word-phrase/drama_m4.html">中級ドラマ④「雨の夜の事故」（全5話＋単語集100語）</a></li>
+  <li><a href="003-word-phrase/drama_m5.html">中級ドラマ⑤「空っぽの部屋」（全5話＋単語集100語）</a></li>
+  <li><a href="003-word-phrase/drama_m6.html">中級ドラマ⑥「ミュウの屋台」（全5話＋単語集100語）</a></li>
+  <li><a href="003-word-phrase/drama_m7.html">中級ドラマ⑦「最後のステージ」（全5話＋単語集100語）</a></li>
 </ul>
 <script>
 if ('serviceWorker' in navigator) {
@@ -155,21 +147,13 @@ const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './001-phrase300/phrases.html',
   './002-ngsl/words.html',
-  './003-word-phrase/beginner.html',
   './003-word-phrase/drama.html',
-  './003-word-phrase/intermediate1.html',
   './003-word-phrase/drama_m1.html',
-  './003-word-phrase/intermediate2.html',
   './003-word-phrase/drama_m2.html',
-  './003-word-phrase/intermediate3.html',
   './003-word-phrase/drama_m3.html',
-  './003-word-phrase/intermediate4.html',
   './003-word-phrase/drama_m4.html',
-  './003-word-phrase/intermediate5.html',
   './003-word-phrase/drama_m5.html',
-  './003-word-phrase/intermediate6.html',
   './003-word-phrase/drama_m6.html',
-  './003-word-phrase/intermediate7.html',
   './003-word-phrase/drama_m7.html',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
 ];
