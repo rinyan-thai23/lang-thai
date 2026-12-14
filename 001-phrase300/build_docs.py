@@ -75,6 +75,8 @@ def build_phrases_html() -> str:
 <body>
 <p><a href="../index.html">← 目次</a></p>
 <h1>フレーズ300 テキスト</h1>
+<p><a href="combined_all.mp3">音声（全300フレーズ・約73分）</a></p>
+<audio controls preload="none" src="combined_all.mp3"></audio>
 <p>{" / ".join(f'<a href="#lv{n}">{l}</a>' for n, l in [("1", "初級"), ("101", "中級"), ("201", "上級")])}</p>
 {chr(10).join(body)}
 </body>
@@ -98,10 +100,6 @@ INDEX = """<!doctype html>
 <h3>001 フレーズ300</h3>
 <ul>
   <li><a href="001-phrase300/phrases.html">テキスト（300フレーズ）</a></li>
-  <li>
-    音声（全300フレーズ・約73分）
-    <br><audio controls preload="none" src="001-phrase300/combined_all.mp3"></audio>
-  </li>
 </ul>
 <script>
 if ('serviceWorker' in navigator) {
