@@ -14,6 +14,7 @@ APIキーはネットワークシークレットでプロキシが付与する�
     python3 003-word-phrase/generate_audio.py --limit 3     # テスト（先頭3行）
     python3 003-word-phrase/generate_audio.py               # 全部
     python3 003-word-phrase/generate_audio.py --combine-only
+    python3 003-word-phrase/generate_audio.py --drama m1     # 中級ドラマ①（m1_ch1.mp3 …）
 """
 import argparse
 import csv
@@ -28,7 +29,12 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent
-TSV = ROOT / "drama_beginner.tsv"
+# ドラマ名 → (台本, ファイル名の頭)
+DRAMAS = {
+    "beginner": ("drama_beginner.tsv", "ch"),
+    "m1": ("drama_intermediate1.tsv", "m1_ch"),
+}
+TSV, PREFIX = ROOT / DRAMAS["beginner"][0], DRAMAS["beginner"][1]
 AUDIO = ROOT / "output" / "audio"
 COMBINED = ROOT / "output" / "combined"
 DOCS = ROOT.parent / "docs" / "003-word-phrase"
@@ -60,6 +66,10 @@ VOICES = {
     "お店の人": ("Sulafat", "市場の帽子売りの女性。商売上手で明るい。"),
     "運転手": ("Orus", "タクシー運転手の中年男性。淡々と。"),
     "通りの人": ("Aoede", "道を教えてくれる親切な女性。"),
+    "男の人": ("Fenrir", "30代の男性記者。落ち着いていて、少し謎めいた感じ。"),
+    "エーク": ("Fenrir", "30代の男性記者。落ち着いていて誠実。"),
+    "お母さん": ("Gacrux", "チェンマイに住む50代の母親。やさしく温かい。"),
+    "ミュウ": ("Zephyr", "20代の若い女性歌手。感謝をこめて、少し涙声。"),
 }
 COMMON = "自然なタイ語ネイティブの会話。リスニング教材なので明瞭に。"
 
@@ -71,7 +81,7 @@ def load():
         r["ln"] = int(r["line"])
         t = r["thai"].replace("(", "").replace(")", "").strip()
         r["text"] = f"ตอนที่ {r['ch']} {t}" if r["ln"] == 0 else t
-        r["file"] = AUDIO / f"ch{r['ch']}_{r['ln']:03d}.mp3"
+        r["file"] = AUDIO / f"{PREFIX}{r['ch']}_{r['ln']:03d}.mp3"
     return rows
 
 
@@ -140,7 +150,7 @@ def combine(rows) -> list[Path]:
                     parts.append(s)
             lst = td / "list.txt"
             lst.write_text("".join(f"file '{p}'\n" for p in parts))
-            out = COMBINED / f"ch{ch}.mp3"
+            out = COMBINED / f"{PREFIX}{ch}.mp3"
             ff("-f", "concat", "-safe", "0", "-i", str(lst), "-codec:a", "libmp3lame", "-q:a", "4", str(out))
         shutil.copyfile(out, DOCS / out.name)
         made.append(out)
@@ -152,7 +162,10 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int)
     ap.add_argument("--combine-only", action="store_true")
+    ap.add_argument("--drama", choices=DRAMAS, default="beginner")
     args = ap.parse_args()
+    global TSV, PREFIX
+    TSV, PREFIX = ROOT / DRAMAS[args.drama][0], DRAMAS[args.drama][1]
     rows = load()
     if not args.combine_only:
         AUDIO.mkdir(parents=True, exist_ok=True)

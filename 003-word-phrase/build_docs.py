@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""docs/003-word-phrase/ の beginner.html（単語集 初級100）と drama.html（初級ドラマ台本）を生成する。
+"""docs/003-word-phrase/ の単語集ページとドラマ台本ページを生成する。
+
+- beginner.html / drama.html … 初級100・初級ドラマ「忘れ物の携帯」
+- intermediate1.html / drama_m1.html … 中級①100語・中級ドラマ①「盗まれた歌」
 
 目次(index.html)と sw.js は 001-phrase300/build_docs.py が作る。
 使い方: python3 003-word-phrase/build_docs.py
@@ -9,14 +12,26 @@ import html
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-CSV = HERE / "beginner_100.csv"
-OUT = HERE.parent / "docs" / "003-word-phrase" / "beginner.html"
-DRAMA = HERE / "drama_beginner.tsv"
-DRAMA_OUT = OUT.parent / "drama.html"
+DOCS = HERE.parent / "docs" / "003-word-phrase"
+
+# (単語CSV, 出力, 単語集タイトル)
+WORDS = [
+    ("beginner_100.csv", "beginner.html", "単語フレーズ 初級100"),
+    ("intermediate1_100.csv", "intermediate1.html", "中級① 100語（ドラマ「盗まれた歌」）"),
+]
+# (台本TSV, 出力, 音声ファイルの頭, タイトル, 説明, 単語集ページ)
+DRAMAS = [
+    ("drama_beginner.tsv", "drama.html", "ch", "初級ドラマ「忘れ物の携帯」",
+     "バンコクに住む日本人ケンが、コーヒー屋で知らない女性の携帯を拾ったことから始まる話。初級100語が全部、2回以上出てきます。",
+     "beginner.html"),
+    ("drama_intermediate1.tsv", "drama_m1.html", "m1_ch", "中級ドラマ①「盗まれた歌」",
+     "「忘れ物の携帯」の続き。マンションの前の黒い車、プレーの過去、そして盗まれた歌の秘密。中級①の100語が全部2回以上出てきます（初級の単語もたくさん出ます）。",
+     "intermediate1.html"),
+]
 
 
-def build() -> str:
-    rows = list(csv.DictReader(CSV.open(encoding="utf-8", newline="")))
+def build(csv_name: str, page_title: str) -> str:
+    rows = list(csv.DictReader((HERE / csv_name).open(encoding="utf-8", newline="")))
     e = html.escape
     cats = list(dict.fromkeys(r["category"] for r in rows))
     parts = []
@@ -38,7 +53,7 @@ def build() -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>単語フレーズ 初級{len(rows)}</title>
+<title>{page_title}</title>
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <meta name="theme-color" content="#1d4ed8">
@@ -59,7 +74,7 @@ h1 {{ font-size: 22px; }} h2 {{ font-size: 17px; margin-top: 24px; border-bottom
 </head>
 <body>
 <p><a href="../index.html">← 目次</a></p>
-<h1>単語フレーズ 初級{len(rows)}</h1>
+<h1>{page_title}</h1>
 <p style="font-size:13px;color:#666">1単語＝1フレーズ。覚えるのは下の例文です。バンコクで今日使う言葉を優先し、辞書の硬い訳は会話の形に直しています。読みは目安。</p>
 <p style="font-size:14px">{toc}</p>
 <div class="bar">
@@ -78,8 +93,8 @@ for (const [id, cls] of [['hja', 'hide-ja'], ['hth', 'hide-th'], ['hrd', 'hide-r
 """
 
 
-def build_drama() -> str:
-    rows = list(csv.DictReader(DRAMA.open(encoding="utf-8", newline=""), delimiter="\t"))
+def build_drama(tsv: str, prefix: str, drama_title: str, desc: str, words_page: str) -> str:
+    rows = list(csv.DictReader((HERE / tsv).open(encoding="utf-8", newline=""), delimiter="\t"))
     e = html.escape
     chs = sorted({int(r["chapter"]) for r in rows})
     parts = []
@@ -95,8 +110,8 @@ def build_drama() -> str:
             f'<span lang="th">{e(r["thai"])}</span></div>' for r in lines)
         parts.append(
             f'<h2 id="ch{c}">第{c}話 {e(title["japanese"])}<br><span lang="th" class="tt">{e(title["thai"])}</span></h2>'
-            + (f'<audio controls preload="none" src="ch{c}.mp3" style="width:100%"></audio>'
-               if (DRAMA_OUT.parent / f"ch{c}.mp3").exists() else "")
+            + (f'<audio controls preload="none" src="{prefix}{c}.mp3" style="width:100%"></audio>'
+               if (DOCS / f"{prefix}{c}.mp3").exists() else "")
             + f'<details><summary>日本語訳を読む</summary><div class="ja">{ja}</div></details>'
             f'<div class="script">{th}</div>')
     toc = " / ".join(f'<a href="#ch{c}">第{c}話</a>' for c in chs)
@@ -105,7 +120,7 @@ def build_drama() -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>初級ドラマ「忘れ物の携帯」</title>
+<title>{drama_title}</title>
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <meta name="theme-color" content="#1d4ed8">
@@ -123,8 +138,8 @@ summary {{ cursor: pointer; color: #1d4ed8; }}
 </head>
 <body>
 <p><a href="../index.html">← 目次</a></p>
-<h1>初級ドラマ「忘れ物の携帯」</h1>
-<p style="font-size:13px;color:#666">バンコクに住む日本人ケンが、コーヒー屋で知らない女性の携帯を拾ったことから始まる話。初級100語が全部、2回以上出てきます。<br>使い方：日本語訳をサラッと読む → タイ語を聞く。わからない単語は<a href="beginner.html">単語集</a>で。</p>
+<h1>{drama_title}</h1>
+<p style="font-size:13px;color:#666">{desc}<br>使い方：日本語訳をサラッと読む → タイ語を聞く。わからない単語は<a href="{words_page}">単語集</a>で。</p>
 <p>{toc}</p>
 {chr(10).join(parts)}
 </body>
@@ -133,10 +148,13 @@ summary {{ cursor: pointer; color: #1d4ed8; }}
 
 
 def main() -> None:
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(build(), encoding="utf-8")
-    DRAMA_OUT.write_text(build_drama(), encoding="utf-8")
-    print(f"{OUT} と {DRAMA_OUT} を生成しました")
+    DOCS.mkdir(parents=True, exist_ok=True)
+    for csv_name, out, title in WORDS:
+        (DOCS / out).write_text(build(csv_name, title), encoding="utf-8")
+        print("生成:", DOCS / out)
+    for tsv, out, prefix, title, desc, words_page in DRAMAS:
+        (DOCS / out).write_text(build_drama(tsv, prefix, title, desc, words_page), encoding="utf-8")
+        print("生成:", DOCS / out)
 
 
 if __name__ == "__main__":
