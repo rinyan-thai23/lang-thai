@@ -6,6 +6,7 @@
 - `beginner_100.csv` … 初級100（試作）。列: no, level, category, ngsl_rank, ngsl_word, thai, reading, japanese, example_th, example_reading, example_ja, note
 - `intermediate_candidates.csv` … 初級から外した14語（中級に回す候補）
 - `drama_beginner.tsv` … 初級ドラマ「忘れ物の携帯」全5話の台本（タイ語・日本語訳、話者つき。音声化の元）
+- `generate_audio.py` … 台本を話者ごとの声で音声化（1行ずつ保存・再開可）→ 話ごとに結合。OpenRouterのシークレットがある環境（Default）で実行
 - `build_docs.py` … docs/003-word-phrase/ の beginner.html と drama.html を生成
 
 ## 作り方のルール

@@ -95,7 +95,9 @@ def build_drama() -> str:
             f'<span lang="th">{e(r["thai"])}</span></div>' for r in lines)
         parts.append(
             f'<h2 id="ch{c}">第{c}話 {e(title["japanese"])}<br><span lang="th" class="tt">{e(title["thai"])}</span></h2>'
-            f'<details><summary>日本語訳を読む</summary><div class="ja">{ja}</div></details>'
+            + (f'<audio controls preload="none" src="ch{c}.mp3" style="width:100%"></audio>'
+               if (DRAMA_OUT.parent / f"ch{c}.mp3").exists() else "")
+            + f'<details><summary>日本語訳を読む</summary><div class="ja">{ja}</div></details>'
             f'<div class="script">{th}</div>')
     toc = " / ".join(f'<a href="#ch{c}">第{c}話</a>' for c in chs)
     return f"""<!doctype html>
