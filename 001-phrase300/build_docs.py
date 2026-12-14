@@ -25,7 +25,7 @@ DOCS = HERE.parent / "docs"
 SECTION = DOCS / "001-phrase300"
 TSV = HERE / "phrase300.tsv"
 MP3 = HERE / "output" / "combined" / "combined_all.mp3"
-VERSION = "v3"
+VERSION = "v4"
 
 
 def write(path: Path, text: str) -> None:
@@ -105,6 +105,10 @@ INDEX = """<!doctype html>
 <ul>
   <li><a href="002-ngsl/words.html">単語一覧（2792語）</a></li>
 </ul>
+<h3>003 単語フレーズ（タイ語・日本語）</h3>
+<ul>
+  <li><a href="003-word-phrase/beginner.html">初級100</a></li>
+</ul>
 <script>
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
@@ -136,6 +140,7 @@ const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './001-phrase300/phrases.html',
   './002-ngsl/words.html',
+  './003-word-phrase/beginner.html',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
 ];
 
