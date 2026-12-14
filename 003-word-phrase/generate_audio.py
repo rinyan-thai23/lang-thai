@@ -14,7 +14,7 @@ APIキーはネットワークシークレットでプロキシが付与する�
     python3 003-word-phrase/generate_audio.py --limit 3     # テスト（先頭3行）
     python3 003-word-phrase/generate_audio.py               # 全部
     python3 003-word-phrase/generate_audio.py --combine-only
-    python3 003-word-phrase/generate_audio.py --drama m1     # 中級ドラマ①（m1_ch1.mp3 …）
+    python3 003-word-phrase/generate_audio.py --drama m1     # 中級ドラマ①（m1_ch1.mp3 …）。m2〜m7 も同様
 """
 import argparse
 import csv
@@ -33,6 +33,12 @@ ROOT = Path(__file__).resolve().parent
 DRAMAS = {
     "beginner": ("drama_beginner.tsv", "ch"),
     "m1": ("drama_intermediate1.tsv", "m1_ch"),
+    "m2": ("drama_intermediate2.tsv", "m2_ch"),
+    "m3": ("drama_intermediate3.tsv", "m3_ch"),
+    "m4": ("drama_intermediate4.tsv", "m4_ch"),
+    "m5": ("drama_intermediate5.tsv", "m5_ch"),
+    "m6": ("drama_intermediate6.tsv", "m6_ch"),
+    "m7": ("drama_intermediate7.tsv", "m7_ch"),
 }
 TSV, PREFIX = ROOT / DRAMAS["beginner"][0], DRAMAS["beginner"][1]
 AUDIO = ROOT / "output" / "audio"
@@ -70,6 +76,29 @@ VOICES = {
     "エーク": ("Fenrir", "30代の男性記者。落ち着いていて誠実。"),
     "お母さん": ("Gacrux", "チェンマイに住む50代の母親。やさしく温かい。"),
     "ミュウ": ("Zephyr", "20代の若い女性歌手。感謝をこめて、少し涙声。"),
+    "フォン": ("Despina", "17歳の明るくておしゃべりな女子高生（プレーの妹）。元気でいたずらっぽく。"),
+    "おばあちゃん": ("Autonoe", "80代のチェンマイのおばあちゃん。ゆっくり、温かく、少しユーモアをこめて。北部なまりは控えめ。"),
+    "ニッド社長": ("Kore", "40代の女性社長。落ち着いて知的、丁寧（ดิฉัน・ค่ะ）。優しいが厳しい。"),
+    "先生": ("Callirrhoe", "タイ語学校の30代女性の先生。明るく、はっきり、励ますように。"),
+    "部長": ("Algieba", "50代のタイ人男性の部長。穏やかで、少し残念そうに。"),
+    "面接官": ("Schedar", "40代男性の面接官。事務的で丁寧だが少し冷たい。"),
+    "看護師": ("Despina", "病院の看護師の女性。落ち着いていて丁寧、少しきびしめ。"),
+    "医者": ("Rasalgethi", "中年の男性医師。落ち着いて、はっきり説明する。"),
+    "ノット": ("Umbriel", "20代の屋台の若い男性。おびえていて、ためらいがち。"),
+    "警備員": ("Rasalgethi", "マンションの中年の警備員チャイさん。人がよく、少しおどおどした話し方。"),
+    "大家さん": ("Vindemiatrix", "60代のアパートの大家（クンナーイ）。上品で気さく、語尾は จ้ะ/จ๊ะ。"),
+    "となりのおじさん": ("Enceladus", "70歳前後の優しい一人暮らしのおじいさん（デーンおじさん）。のんびり温かい。"),
+    "女の子": ("Laomedeia", "10歳くらいの元気でおしゃべりな女の子（ヌン）。"),
+    "隣の男": ("Umbriel", "20歳前後の音楽学生（テー）。人なつっこく、少し照れた感じ。"),
+    "お客さん": ("Despina", "屋台に来た若いタイ人客。明るく気さくに注文する。"),
+    "審査員": ("Schedar", "料理大会の審査員の中年男性。落ち着いていて、味をていねいに評価する。"),
+    "司会": ("Rasalgethi", "料理大会の司会者の男性。元気よく、会場を盛り上げるように。"),
+    "弁護士": ("Pulcherrima", "30代の女性弁護士メイ。落ち着いていて頼もしく、やさしい。"),
+    "トンの弁護士": ("Rasalgethi", "40代の男性弁護士。自信たっぷりで少し高圧的。"),
+    "裁判官": ("Alnilam", "年配の男性裁判官。重々しく、ゆっくり公平に。"),
+    "警官": ("Schedar", "30代の男性警察官。事務的で丁寧。"),
+    "記者": ("Sadaltager", "若い記者。早口で好奇心いっぱい。"),
+    "ニッドの弟": ("Umbriel", "20代の若い男性（プーム）。気弱でおどおど、後悔している。"),
 }
 COMMON = "自然なタイ語ネイティブの会話。リスニング教材なので明瞭に。"
 
