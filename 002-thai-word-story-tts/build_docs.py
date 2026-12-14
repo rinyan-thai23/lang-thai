@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""docs/003-word-phrase/ のドラマページを生成する（1巻＝1ページ）。
+"""docs/002-thai-word-story-tts/ のドラマページを生成する（1巻＝1ページ）。
 
 各ページ: 各話（音声・日本語訳・台本）をトグルで開閉 → その巻の単語集（トグル）。
 - drama.html … 初級「忘れ物の携帯」＋初級100語
 - drama_mN.html … 中級ドラマN＋中級N 100語（N=1〜7）
 
 目次(index.html)と sw.js は 001-phrase300/build_docs.py が作る。
-使い方: python3 003-word-phrase/build_docs.py
+使い方: python3 002-thai-word-story-tts/build_docs.py
 """
 import csv
 import html
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DOCS = HERE.parent / "docs" / "003-word-phrase"
+DOCS = HERE.parent / "docs" / "002-thai-word-story-tts"
 
 # (台本TSV, 出力, 音声ファイルの頭, タイトル, 説明, 単語CSV)
 DRAMAS = [
