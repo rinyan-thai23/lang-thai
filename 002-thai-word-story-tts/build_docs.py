@@ -78,30 +78,6 @@ DRAMAS = [
      "advanced10.csv"),
 ]
 
-STYLE = """
-h1 { font-size: 22px; } h3 { font-size: 16px; margin: 18px 0 4px; border-bottom: 2px solid #1d4ed8; }
-details.ep { border: 1px solid #dbe3f0; border-radius: 8px; margin: 10px 0; padding: 0 10px; }
-details.ep > summary { cursor: pointer; font-size: 17px; font-weight: bold; padding: 10px 0; }
-details.ep[open] > summary { border-bottom: 1px solid #dbe3f0; margin-bottom: 8px; }
-details.words > summary { color: #1d4ed8; }
-.tt { display: block; font-size: 14px; color: #555; font-weight: normal; }
-details.tr { background: #f8fafc; border-radius: 6px; padding: 6px 10px; margin: 8px 0; }
-details.tr summary { cursor: pointer; color: #1d4ed8; }
-.ja p { margin: 4px 0; font-size: 14px; }
-.ln { font-size: 19px; padding: 4px 0; display: flex; }
-.ln.nar { color: #444; }
-.sp { flex: none; width: 4.5em; font-size: 12px; color: #2563eb; padding-top: 5px; }
-.hint { font-size: 13px; color: #666; }
-.bar { position: sticky; top: 0; background: #fff; padding: 8px 0; border-bottom: 1px solid #ddd; font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 12px; z-index: 1; }
-.card { border-bottom: 1px solid #eee; padding: 8px 0; }
-.w { font-size: 15px; } .w .th { font-size: 22px; font-weight: bold; }
-.n { color: #999; font-size: 12px; margin-right: 6px; }
-.ex { font-size: 19px; margin-top: 4px; }
-.rd { color: #2563eb; font-size: 13px; }
-.note { color: #888; font-size: 12px; margin-top: 2px; }
-.hide-ja .wl .ja, .hide-th .wl .th, .hide-rd .wl .rd { color: transparent !important; background: #f3f4f6; }
-.hide-ja .wl .ja:active, .hide-th .wl .th:active, .hide-rd .wl .rd:active { color: inherit !important; }
-"""
 
 
 def words_html(csv_name: str) -> str:
@@ -151,12 +127,12 @@ def build_drama(tsv: str, prefix: str, drama_title: str, desc: str, words_csv: s
             f'<span lang="th" class="tt">{e(title["thai"])}</span></summary>{audio}'
             f'<details class="tr"><summary>日本語訳を読む</summary><div class="ja">{ja}</div></details>'
             f'<div class="script">{th}</div></details>')
-    return head(drama_title, style=STYLE) + f"""<p><a href="../index.html">← 目次</a></p>
+    return head(drama_title) + f"""<p class="back"><a href="../index.html">‹ 目次</a></p>
 <h1>{drama_title}</h1>
-<p style="font-size:13px;color:#666">{desc}<br>使い方：話をタップして開く → 日本語訳をサラッと読む → タイ語を聞く。わからない単語はいちばん下の単語集で。</p>
+<p class="lead">{desc}<br>使い方：話をタップして開く → 日本語訳をサラッと読む → タイ語を聞く。わからない単語はいちばん下の単語集で。</p>
 {chr(10).join(parts)}
 {words_html(words_csv)}
-<p style="font-size:12px;color:#666">単語の選定元: New General Service List 1.2 (Browne, Culligan, Phillips) / CC BY-SA 4.0。</p>
+<p class="credit">単語の選定元: New General Service List 1.2 (Browne, Culligan, Phillips) / CC BY-SA 4.0。</p>
 <script>
 for (const cb of document.querySelectorAll('input.hide'))
   cb.addEventListener('change', e => document.body.classList.toggle(e.target.dataset.c, e.target.checked));

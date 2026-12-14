@@ -42,8 +42,8 @@ MANIFEST = {
     "scope": "./",
     "display": "standalone",
     "orientation": "portrait",
-    "background_color": "#ffffff",
-    "theme_color": "#1d4ed8",
+    "background_color": "#f6f4ef",
+    "theme_color": "#f6f4ef",
     "icons": [
         {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
         {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
@@ -123,7 +123,7 @@ self.addEventListener('fetch', (e) => {
 def make_icons() -> None:
     """吹き出しのシンプルなアイコン（フォント不要）。maskable 版は絵を小さめにして安全域に収める。"""
     def draw(s: int, scale: float) -> Image.Image:
-        img = Image.new("RGB", (s, s), "#1d4ed8")
+        img = Image.new("RGB", (s, s), "#3b5bdb")
         d = ImageDraw.Draw(img)
         f = lambda x: s * (0.5 + (x - 0.5) * scale)  # 中心から縮める
         d.rounded_rectangle([f(.16), f(.22), f(.84), f(.66)], radius=s * .1 * scale, fill="white")
@@ -131,7 +131,7 @@ def make_icons() -> None:
         r = s * .04 * scale
         for i in range(3):
             cx = f(.34 + .16 * i)
-            d.ellipse([cx - r, f(.44) - r, cx + r, f(.44) + r], fill="#1d4ed8")
+            d.ellipse([cx - r, f(.44) - r, cx + r, f(.44) + r], fill="#3b5bdb")
         return img
     out = DOCS / "icons"
     out.mkdir(parents=True, exist_ok=True)
@@ -164,7 +164,7 @@ def build_index() -> str:
             parts.append(
                 f'<a class="vol" href="{e(rel)}" data-audios="{e(",".join(info["audios"]))}">'
                 f'<b>{e(info["title"])}</b><span class="sub">{sub}</span></a>')
-    return head("タイ語リスニング", root="") + f"""<h1>タイ語リスニング</h1>
+    return head("タイ語リスニング", root="") + f"""<header class="brand"><img src="icons/icon-192.png" alt=""><h1>タイ語リスニング<small><span lang="th">ฟังภาษาไทยทุกวัน</span> ・ 毎日すこしずつ</small></h1></header>
 <div id="resume"></div>
 {chr(10).join(parts)}
 <details class="howto"><summary>使い方</summary>

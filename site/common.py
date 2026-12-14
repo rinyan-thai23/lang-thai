@@ -48,7 +48,9 @@ def head(title: str, root: str = "../", style: str = "") -> str:
 <title>{e(title)}</title>
 <link rel="manifest" href="{root}manifest.webmanifest">
 <link rel="apple-touch-icon" href="{root}icons/apple-touch-icon.png">
-<meta name="theme-color" content="#1d4ed8">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="タイ語">

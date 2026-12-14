@@ -35,27 +35,23 @@ def build_phrases_html() -> str:
     body = []
     for level, grp in groupby(rows, key=lambda r: r["レベル"]):
         grp = list(grp)
-        body.append(f'<h2 id="lv{grp[0]["番号"]}">{e(level)}（{grp[0]["番号"]}〜{grp[-1]["番号"]}）</h2>')
-        body.append("<table><thead><tr><th>#</th><th>タイ語</th><th>読み</th><th>日本語</th></tr></thead><tbody>")
+        body.append(f'<h2 class="lv" id="lv{grp[0]["番号"]}">{e(level)}（{grp[0]["番号"]}〜{grp[-1]["番号"]}）</h2>')
+        body.append('<div class="phr">')
         for r in grp:
             body.append(
-                f'<tr><td>{e(r["番号"])}</td><td lang="th">{e(r["タイ語"])}</td>'
-                f'<td>{e(r["読み目安"])}</td><td>{e(r["日本語訳"])}</td></tr>')
-        body.append("</tbody></table>")
-    return head("フレーズ300", style=STYLE) + f"""<p><a href="../index.html">← 目次</a></p>
-<h1>フレーズ300 テキスト</h1>
-<p style="font-size:13px;color:#666">全300フレーズを日本語→タイ語の順に収録。止めた場所から続きを聞けます。</p>
+                f'<div class="row"><span class="n">{e(r["番号"])}</span><div>'
+                f'<div class="t" lang="th">{e(r["タイ語"])}</div>'
+                f'<div class="r">{e(r["読み目安"])}</div><div class="j">{e(r["日本語訳"])}</div></div></div>')
+        body.append("</div>")
+    return head("フレーズ300") + f"""<p class="back"><a href="../index.html">‹ 目次</a></p>
+<h1>フレーズ300</h1>
+<p class="lead">全300フレーズを日本語→タイ語の順に収録。止めた場所から続きを聞けます。</p>
 {audio_tag(MP3, "combined_all.mp3", "全300フレーズ（約73分）")}
-<p>{" / ".join(f'<a href="#lv{n}">{l}</a>' for n, l in [("1", "初級"), ("101", "中級"), ("201", "上級")])}</p>
+<p class="jump">{"".join(f'<a href="#lv{n}">{l}</a>' for n, l in [("1", "初級"), ("101", "中級"), ("201", "上級")])}</p>
 {chr(10).join(body)}
 """ + foot()
 
 
-STYLE = """
-table { border-collapse: collapse; width: 100%; font-size: 14px; }
-th, td { border-bottom: 1px solid #eee; padding: 4px; text-align: left; vertical-align: top; }
-td[lang=th] { font-size: 18px; }
-"""
 
 
 def main() -> None:
