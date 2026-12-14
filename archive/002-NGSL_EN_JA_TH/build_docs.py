@@ -10,7 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CSV = HERE / "NGSL_1.2_TH_base_2792.csv"
-OUT = HERE.parent.parent / "docs" / "002-ngsl" / "words.html"
+OUT = HERE / "output" / "words.html"  # docs からは外した（2026-12-14）
 STEP = 500
 
 
