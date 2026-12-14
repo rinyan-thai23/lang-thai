@@ -6,12 +6,16 @@
 - drama_mN.html … 中級ドラマN＋中級N 100語（N=1〜7）
 - drama_aN.html … 上級ドラマN＋上級N 約200語（N=1〜10）
 
-目次(index.html)と sw.js は 001-phrase300/build_docs.py が作る。
-使い方: python3 002-thai-word-story-tts/build_docs.py
+目次(index.html)・sw.js・プレーヤー(app.js) は site/build_site.py が作る。
+使い方: python3 002-thai-word-story-tts/build_docs.py && python3 site/build_site.py
 """
 import csv
 import html
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "site"))
+from common import audio_tag, foot, head  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 DOCS = HERE.parent / "docs" / "002-thai-word-story-tts"
@@ -74,6 +78,30 @@ DRAMAS = [
      "advanced10.csv"),
 ]
 
+STYLE = """
+h1 { font-size: 22px; } h3 { font-size: 16px; margin: 18px 0 4px; border-bottom: 2px solid #1d4ed8; }
+details.ep { border: 1px solid #dbe3f0; border-radius: 8px; margin: 10px 0; padding: 0 10px; }
+details.ep > summary { cursor: pointer; font-size: 17px; font-weight: bold; padding: 10px 0; }
+details.ep[open] > summary { border-bottom: 1px solid #dbe3f0; margin-bottom: 8px; }
+details.words > summary { color: #1d4ed8; }
+.tt { display: block; font-size: 14px; color: #555; font-weight: normal; }
+details.tr { background: #f8fafc; border-radius: 6px; padding: 6px 10px; margin: 8px 0; }
+details.tr summary { cursor: pointer; color: #1d4ed8; }
+.ja p { margin: 4px 0; font-size: 14px; }
+.ln { font-size: 19px; padding: 4px 0; display: flex; }
+.ln.nar { color: #444; }
+.sp { flex: none; width: 4.5em; font-size: 12px; color: #2563eb; padding-top: 5px; }
+.hint { font-size: 13px; color: #666; }
+.bar { position: sticky; top: 0; background: #fff; padding: 8px 0; border-bottom: 1px solid #ddd; font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 12px; z-index: 1; }
+.card { border-bottom: 1px solid #eee; padding: 8px 0; }
+.w { font-size: 15px; } .w .th { font-size: 22px; font-weight: bold; }
+.n { color: #999; font-size: 12px; margin-right: 6px; }
+.ex { font-size: 19px; margin-top: 4px; }
+.rd { color: #2563eb; font-size: 13px; }
+.note { color: #888; font-size: 12px; margin-top: 2px; }
+.hide-ja .wl .ja, .hide-th .wl .th, .hide-rd .wl .rd { color: transparent !important; background: #f3f4f6; }
+.hide-ja .wl .ja:active, .hide-th .wl .th:active, .hide-rd .wl .rd:active { color: inherit !important; }
+"""
 
 
 def words_html(csv_name: str) -> str:
@@ -117,51 +145,13 @@ def build_drama(tsv: str, prefix: str, drama_title: str, desc: str, words_csv: s
         th = "".join(
             f'<div class="ln{" nar" if nar(r) else ""}"><span class="sp">{"" if nar(r) else e(r["speaker"])}</span>'
             f'<span lang="th">{e(r["thai"])}</span></div>' for r in lines)
-        audio = (f'<audio controls preload="none" src="{prefix}{c}.mp3"></audio>'
-                 if (DOCS / f"{prefix}{c}.mp3").exists() else "")
+        audio = audio_tag(DOCS / f"{prefix}{c}.mp3", f"{prefix}{c}.mp3", f'第{c}話 {title["japanese"]}')
         parts.append(
             f'<details class="ep" id="ch{c}"><summary>第{c}話 {e(title["japanese"])}'
             f'<span lang="th" class="tt">{e(title["thai"])}</span></summary>{audio}'
             f'<details class="tr"><summary>日本語訳を読む</summary><div class="ja">{ja}</div></details>'
             f'<div class="script">{th}</div></details>')
-    return f"""<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{drama_title}</title>
-<link rel="manifest" href="../manifest.webmanifest">
-<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
-<meta name="theme-color" content="#1d4ed8">
-<style>
-body {{ font-family: system-ui, sans-serif; margin: 0 12px 40px; line-height: 1.6; }}
-h1 {{ font-size: 22px; }} h3 {{ font-size: 16px; margin: 18px 0 4px; border-bottom: 2px solid #1d4ed8; }}
-details.ep {{ border: 1px solid #dbe3f0; border-radius: 8px; margin: 10px 0; padding: 0 10px; }}
-details.ep > summary {{ cursor: pointer; font-size: 17px; font-weight: bold; padding: 10px 0; }}
-details.ep[open] > summary {{ border-bottom: 1px solid #dbe3f0; margin-bottom: 8px; }}
-details.words > summary {{ color: #1d4ed8; }}
-.tt {{ display: block; font-size: 14px; color: #555; font-weight: normal; }}
-audio {{ width: 100%; margin: 4px 0; }}
-details.tr {{ background: #f8fafc; border-radius: 6px; padding: 6px 10px; margin: 8px 0; }}
-details.tr summary {{ cursor: pointer; color: #1d4ed8; }}
-.ja p {{ margin: 4px 0; font-size: 14px; }}
-.ln {{ font-size: 19px; padding: 4px 0; display: flex; }}
-.ln.nar {{ color: #444; }}
-.sp {{ flex: none; width: 4.5em; font-size: 12px; color: #2563eb; padding-top: 5px; }}
-.hint {{ font-size: 13px; color: #666; }}
-.bar {{ position: sticky; top: 0; background: #fff; padding: 8px 0; border-bottom: 1px solid #ddd; font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 12px; z-index: 1; }}
-.card {{ border-bottom: 1px solid #eee; padding: 8px 0; }}
-.w {{ font-size: 15px; }} .w .th {{ font-size: 22px; font-weight: bold; }}
-.n {{ color: #999; font-size: 12px; margin-right: 6px; }}
-.ex {{ font-size: 19px; margin-top: 4px; }}
-.rd {{ color: #2563eb; font-size: 13px; }}
-.note {{ color: #888; font-size: 12px; margin-top: 2px; }}
-.hide-ja .wl .ja, .hide-th .wl .th, .hide-rd .wl .rd {{ color: transparent !important; background: #f3f4f6; }}
-.hide-ja .wl .ja:active, .hide-th .wl .th:active, .hide-rd .wl .rd:active {{ color: inherit !important; }}
-</style>
-</head>
-<body>
-<p><a href="../index.html">← 目次</a></p>
+    return head(drama_title, style=STYLE) + f"""<p><a href="../index.html">← 目次</a></p>
 <h1>{drama_title}</h1>
 <p style="font-size:13px;color:#666">{desc}<br>使い方：話をタップして開く → 日本語訳をサラッと読む → タイ語を聞く。わからない単語はいちばん下の単語集で。</p>
 {chr(10).join(parts)}
@@ -170,14 +160,8 @@ details.tr summary {{ cursor: pointer; color: #1d4ed8; }}
 <script>
 for (const cb of document.querySelectorAll('input.hide'))
   cb.addEventListener('change', e => document.body.classList.toggle(e.target.dataset.c, e.target.checked));
-// 1つの話を再生したら、ほかの話の音声は止める
-document.addEventListener('play', e => {{
-  for (const a of document.querySelectorAll('audio')) if (a !== e.target) a.pause();
-}}, true);
 </script>
-</body>
-</html>
-"""
+""" + foot()
 
 
 def main() -> None:
