@@ -25,7 +25,7 @@ DOCS = HERE.parent / "docs"
 SECTION = DOCS / "001-phrase300"
 TSV = HERE / "phrase300.tsv"
 MP3 = HERE / "output" / "combined" / "combined_all.mp3"
-VERSION = "v9"
+VERSION = "v10"
 
 
 def write(path: Path, text: str) -> None:
@@ -111,6 +111,16 @@ INDEX = """<!doctype html>
   <li><a href="002-thai-word-story-tts/drama_m5.html">中級ドラマ⑤「空っぽの部屋」（全5話＋単語集100語）</a></li>
   <li><a href="002-thai-word-story-tts/drama_m6.html">中級ドラマ⑥「ミュウの屋台」（全5話＋単語集100語）</a></li>
   <li><a href="002-thai-word-story-tts/drama_m7.html">中級ドラマ⑦「最後のステージ」（全5話＋単語集100語）</a></li>
+  <li><a href="002-thai-word-story-tts/drama_a1.html">上級ドラマ①「東京の雪」（全6話＋単語集約200語）</a></li>
+  <li><a href="002-thai-word-story-tts/drama_a2.html">上級ドラマ②「契約の罠」（全6話＋単語集約200語）</a></li>
+  <li><a href="002-thai-word-story-tts/drama_a3.html">上級ドラマ③「ステージの裏側」（全6話＋単語集約200語）</a></li>
+  <li><a href="002-thai-word-story-tts/drama_a4.html">上級ドラマ④「炎上」（全6話＋単語集約200語）</a></li>
+  <li><a href="002-thai-word-story-tts/drama_a5.html">上級ドラマ⑤「京都の手紙」（全6話＋単語集約200語）</a></li>
+  <li><a href="002-thai-word-story-tts/drama_a6.html">上級ドラマ⑥「おばあちゃんの若い頃」（全6話＋単語集約200語）</a></li>
+  <li><a href="002-thai-word-story-tts/drama_a7.html">上級ドラマ⑦「父の病院」（全6話＋単語集約200語）</a></li>
+  <li><a href="002-thai-word-story-tts/drama_a8.html">上級ドラマ⑧「水の中の村」（全6話＋単語集約200語）</a></li>
+  <li><a href="002-thai-word-story-tts/drama_a9.html">上級ドラマ⑨「真実の記事」（全6話＋単語集約200語）</a></li>
+  <li><a href="002-thai-word-story-tts/drama_a10.html">上級ドラマ⑩「ただいま」（全6話＋単語集約200語）</a></li>
 </ul>
 <script>
 if ('serviceWorker' in navigator) {
@@ -150,6 +160,16 @@ const SHELL = [
   './002-thai-word-story-tts/drama_m5.html',
   './002-thai-word-story-tts/drama_m6.html',
   './002-thai-word-story-tts/drama_m7.html',
+  './002-thai-word-story-tts/drama_a1.html',
+  './002-thai-word-story-tts/drama_a2.html',
+  './002-thai-word-story-tts/drama_a3.html',
+  './002-thai-word-story-tts/drama_a4.html',
+  './002-thai-word-story-tts/drama_a5.html',
+  './002-thai-word-story-tts/drama_a6.html',
+  './002-thai-word-story-tts/drama_a7.html',
+  './002-thai-word-story-tts/drama_a8.html',
+  './002-thai-word-story-tts/drama_a9.html',
+  './002-thai-word-story-tts/drama_a10.html',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
 ];
 

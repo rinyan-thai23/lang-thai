@@ -14,7 +14,7 @@ APIキーはネットワークシークレットでプロキシが付与する�
     python3 002-thai-word-story-tts/generate_audio.py --limit 3     # テスト（先頭3行）
     python3 002-thai-word-story-tts/generate_audio.py               # 全部
     python3 002-thai-word-story-tts/generate_audio.py --combine-only
-    python3 002-thai-word-story-tts/generate_audio.py --drama m1     # 中級ドラマ①（m1_ch1.mp3 …）。m2〜m7 も同様
+    python3 002-thai-word-story-tts/generate_audio.py --drama m1     # 中級ドラマ①（m1_ch1.mp3 …）。m2〜m7, a1〜a10 も同様
 """
 import argparse
 import csv
@@ -39,6 +39,16 @@ DRAMAS = {
     "m5": ("drama_intermediate5.tsv", "m5_ch"),
     "m6": ("drama_intermediate6.tsv", "m6_ch"),
     "m7": ("drama_intermediate7.tsv", "m7_ch"),
+    "a1": ("drama_advanced1.tsv", "a1_ch"),
+    "a2": ("drama_advanced2.tsv", "a2_ch"),
+    "a3": ("drama_advanced3.tsv", "a3_ch"),
+    "a4": ("drama_advanced4.tsv", "a4_ch"),
+    "a5": ("drama_advanced5.tsv", "a5_ch"),
+    "a6": ("drama_advanced6.tsv", "a6_ch"),
+    "a7": ("drama_advanced7.tsv", "a7_ch"),
+    "a8": ("drama_advanced8.tsv", "a8_ch"),
+    "a9": ("drama_advanced9.tsv", "a9_ch"),
+    "a10": ("drama_advanced10.tsv", "a10_ch"),
 }
 TSV, PREFIX = ROOT / DRAMAS["beginner"][0], DRAMAS["beginner"][1]
 AUDIO = ROOT / "output" / "audio"
@@ -76,6 +86,29 @@ VOICES = {
     "エーク": ("Fenrir", "30代の男性記者。落ち着いていて誠実。"),
     "お母さん": ("Gacrux", "チェンマイに住む50代の母親。やさしく温かい。"),
     "ミュウ": ("Zephyr", "20代の若い女性歌手。感謝をこめて、少し涙声。"),
+    "佐藤": ("Sadachbia", "40代の日本人音楽プロデューサー。タイ語が上手。表は紳士的で穏やか、裏に冷たさ。"),
+    "ユキ": ("Erinome", "20代後半のケンの妹。タイ留学経験がありタイ語が話せる。明るくはきはき。"),
+    "木村": ("Zubenelgenubi", "70代後半の日本人の老作曲家。若い頃チェンマイで働きタイ語が話せる。ゆっくり、温かく、少し寂しげ。"),
+    "ケンの父": ("Alnilam", "60代の日本人の町工場の社長。無口で厳格、言葉少なに重く話す。"),
+    "ケンの母": ("Vindemiatrix", "60代の日本人の母。やさしく穏やか。"),
+    "客室乗務員": ("Achernar", "機内アナウンスの女性客室乗務員。丁寧で落ち着いた声。"),
+    "会長": ("Iapetus", "70代の会長、穏やかで威厳がある。ゆっくり話す"),
+    "財務部長": ("Orus", "50代の財務部長、事務的で数字に厳しい"),
+    "マリー": ("Achernar", "50歳前後の日タイ系の女性投資家、落ち着いて温かいが芯が強い"),
+    "DJ": ("Pulcherrima", "東京のタイ語ラジオ番組の女性DJ（ナム）。明るく親しみやすい、ラジオらしいはっきりした話し方。"),
+    "作家": ("Sulafat", "50代の日本人女性小説家（ハルカ）。タイ語が上手で知的、穏やかで温かい（ฉัน・ค่ะ）。"),
+    "アナウンサー": ("Callirrhoe", "TVニュースの女性アナウンサー、落ち着いて明瞭"),
+    "評論家": ("Algieba", "自信満々の中年男性音楽評論家"),
+    "教授": ("Achernar", "音楽研究者の女性教授(林教授)、知的で穏やか、ดิฉัน・ค่ะ"),
+    "歴史家": ("Achernar", "60代の女性歴史家（林さん）。落ち着いて知的、やさしく丁寧に話す（ดิฉัน・ค่ะ）。"),
+    "田中": ("Iapetus", "60代の工場の職長。タイで10年働いたのでタイ語が話せる。誠実で穏やか。"),
+    "救助隊員": ("Enceladus", "40代の救助ボランティア（ต่อさん）。頼もしく気さく、明るい（ครับ）。"),
+    "村長": ("Algieba", "70代の村長（ลุงคำ）。素朴で頑固だが温かい。ゆっくり話す（一人称ลุง）。"),
+    "役人": ("Schedar", "県の職員の中年男性。事務的で丁寧だが疲れている（ครับ）。"),
+    "知事候補": ("Sadaltager", "愛想のいい男性政治家。演説調で調子がいい。"),
+    "編集長": ("Algieba", "60歳のベテラン新聞編集長の男性。厳しく落ち着いた低い声で、短く要点を言う。"),
+    "秘書": ("Achernar", "30歳前後の日本人女性秘書ハナ。タイ語を話す。最初はおびえた小声、次第に決意をこめてはっきり話す。"),
+    "大学の先生": ("Algieba", "50代の男性大学教員。穏やかで知的、少し改まった話し方。"),
     "フォン": ("Despina", "17歳の明るくておしゃべりな女子高生（プレーの妹）。元気でいたずらっぽく。"),
     "おばあちゃん": ("Autonoe", "80代のチェンマイのおばあちゃん。ゆっくり、温かく、少しユーモアをこめて。北部なまりは控えめ。"),
     "ニッド社長": ("Kore", "40代の女性社長。落ち着いて知的、丁寧（ดิฉัน・ค่ะ）。優しいが厳しい。"),

@@ -1,4 +1,4 @@
-const CACHE = 'thai-phrases-v9';
+const CACHE = 'thai-phrases-v10';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './001-phrase300/phrases.html',
@@ -10,6 +10,16 @@ const SHELL = [
   './002-thai-word-story-tts/drama_m5.html',
   './002-thai-word-story-tts/drama_m6.html',
   './002-thai-word-story-tts/drama_m7.html',
+  './002-thai-word-story-tts/drama_a1.html',
+  './002-thai-word-story-tts/drama_a2.html',
+  './002-thai-word-story-tts/drama_a3.html',
+  './002-thai-word-story-tts/drama_a4.html',
+  './002-thai-word-story-tts/drama_a5.html',
+  './002-thai-word-story-tts/drama_a6.html',
+  './002-thai-word-story-tts/drama_a7.html',
+  './002-thai-word-story-tts/drama_a8.html',
+  './002-thai-word-story-tts/drama_a9.html',
+  './002-thai-word-story-tts/drama_a10.html',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
 ];
 
