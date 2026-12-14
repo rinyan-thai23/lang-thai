@@ -1,4 +1,4 @@
-const CACHE = 'thai-phrases-v2';
+const CACHE = 'thai-phrases-v3';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './001-phrase300/phrases.html',

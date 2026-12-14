@@ -25,7 +25,7 @@ DOCS = HERE.parent / "docs"
 SECTION = DOCS / "001-phrase300"
 TSV = HERE / "phrase300.tsv"
 MP3 = HERE / "output" / "combined" / "combined_all.mp3"
-VERSION = "v2"
+VERSION = "v3"
 
 
 def write(path: Path, text: str) -> None:
@@ -103,7 +103,7 @@ INDEX = """<!doctype html>
 </ul>
 <h3>002 NGSL 英日タイ単語</h3>
 <ul>
-  <li><a href="002-ngsl/words.html">単語一覧（2809語）</a></li>
+  <li><a href="002-ngsl/words.html">単語一覧（2792語）</a></li>
 </ul>
 <script>
 if ('serviceWorker' in navigator) {

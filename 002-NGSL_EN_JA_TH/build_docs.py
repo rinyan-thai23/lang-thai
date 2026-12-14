@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/002-ngsl/words.html（NGSL 2809語の一覧）を生成する。
+"""docs/002-ngsl/words.html（NGSL タイ語学習用ベース 2792語の一覧）を生成する。
 
 目次(index.html)と sw.js は 001-phrase300/build_docs.py が作る。
 使い方: python3 002-NGSL_EN_JA_TH/build_docs.py
@@ -9,7 +9,7 @@ import html
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-CSV = HERE / "NGSL_1.2_EN_JA_TH_2809.csv"
+CSV = HERE / "NGSL_1.2_TH_base_2792.csv"
 OUT = HERE.parent / "docs" / "002-ngsl" / "words.html"
 STEP = 500
 
@@ -25,9 +25,10 @@ def build() -> str:
             f'<tr data-r="{r["rank"]}"><td>{r["rank"]}</td><td class="en">{e(r["word"])}</td>'
             f'<td class="ja">{ja}</td><td class="th" lang="th">{th}</td></tr>')
     n = len(rows)
+    last = max(int(r["rank"]) for r in rows)  # 除外語があるので順位は飛び番。範囲は元の順位で切る
     opts = "".join(
-        f'<option value="{a}-{min(a + STEP - 1, n)}">{a}〜{min(a + STEP - 1, n)}</option>'
-        for a in range(1, n + 1, STEP))
+        f'<option value="{a}-{min(a + STEP - 1, last)}">{a}〜{min(a + STEP - 1, last)}</option>'
+        for a in range(1, last + 1, STEP))
     return f"""<!doctype html>
 <html lang="ja">
 <head>
@@ -56,7 +57,7 @@ td.th {{ font-size: 17px; }}
 <body>
 <p><a href="../index.html">← 目次</a></p>
 <h1>NGSL 英日タイ 単語{n}</h1>
-<p style="font-size:13px;color:#666">頻度順の英単語{n}語。日本語・タイ語はAI作成の初稿（未校閲）。</p>
+<p style="font-size:13px;color:#666">頻度順の英単語{n}語（冠詞など、タイ語学習に不要な17語を除外。番号は元のNGSL順位）。日本語・タイ語はAI作成の初稿（未校閲）。</p>
 <div class="bar">
   <input type="search" id="q" placeholder="検索（英・日・タイ）">
   <div class="row">
