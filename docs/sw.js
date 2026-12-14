@@ -1,10 +1,12 @@
-const CACHE = 'thai-phrases-v5';
+const CACHE = 'thai-phrases-v6';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './001-phrase300/phrases.html',
   './002-ngsl/words.html',
   './003-word-phrase/beginner.html',
   './003-word-phrase/drama.html',
+  './003-word-phrase/intermediate1.html',
+  './003-word-phrase/drama_m1.html',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
 ];
 
