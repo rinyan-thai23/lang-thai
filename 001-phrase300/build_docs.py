@@ -25,7 +25,7 @@ DOCS = HERE.parent / "docs"
 SECTION = DOCS / "001-phrase300"
 TSV = HERE / "phrase300.tsv"
 MP3 = HERE / "output" / "combined" / "combined_all.mp3"
-VERSION = "v4"
+VERSION = "v5"
 
 
 def write(path: Path, text: str) -> None:
@@ -107,7 +107,8 @@ INDEX = """<!doctype html>
 </ul>
 <h3>003 単語フレーズ（タイ語・日本語）</h3>
 <ul>
-  <li><a href="003-word-phrase/beginner.html">初級100</a></li>
+  <li><a href="003-word-phrase/drama.html">初級ドラマ「忘れ物の携帯」（全5話）</a></li>
+  <li><a href="003-word-phrase/beginner.html">初級100 単語集</a></li>
 </ul>
 <script>
 if ('serviceWorker' in navigator) {
@@ -141,6 +142,7 @@ const SHELL = [
   './001-phrase300/phrases.html',
   './002-ngsl/words.html',
   './003-word-phrase/beginner.html',
+  './003-word-phrase/drama.html',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
 ];
 

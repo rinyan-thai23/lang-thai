@@ -1,10 +1,12 @@
 # 003 単語フレーズ（タイ語・日本語）
 
-単語が見出し、覚えるのは例文。1単語＝1カード＝1例文。
+リスニング全振りの教材。本体はタイ語のドラマ音声、日本語訳はテキストで読むだけ、単語集は見るだけ。
+100語前後ごとに1シーズン（毎回テーマを変えてよい）。単語は各話で2回以上出す。
 
 - `beginner_100.csv` … 初級100（試作）。列: no, level, category, ngsl_rank, ngsl_word, thai, reading, japanese, example_th, example_reading, example_ja, note
 - `intermediate_candidates.csv` … 初級から外した14語（中級に回す候補）
-- `build_docs.py` … docs/003-word-phrase/beginner.html を生成
+- `drama_beginner.tsv` … 初級ドラマ「忘れ物の携帯」全5話の台本（タイ語・日本語訳、話者つき。音声化の元）
+- `build_docs.py` … docs/003-word-phrase/ の beginner.html と drama.html を生成
 
 ## 作り方のルール
 - 選び方: 002 の NGSL ベースから「バンコクで今日使うか」（あいさつ・自己紹介・買い物・食事・移動）で選ぶ。NGSL順位は参考。

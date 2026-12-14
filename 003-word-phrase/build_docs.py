@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/003-word-phrase/beginner.html（単語が主役の一言フレーズ 初級100）を生成する。
+"""docs/003-word-phrase/ の beginner.html（単語集 初級100）と drama.html（初級ドラマ台本）を生成する。
 
 目次(index.html)と sw.js は 001-phrase300/build_docs.py が作る。
 使い方: python3 003-word-phrase/build_docs.py
@@ -11,6 +11,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 CSV = HERE / "beginner_100.csv"
 OUT = HERE.parent / "docs" / "003-word-phrase" / "beginner.html"
+DRAMA = HERE / "drama_beginner.tsv"
+DRAMA_OUT = OUT.parent / "drama.html"
 
 
 def build() -> str:
@@ -76,10 +78,63 @@ for (const [id, cls] of [['hja', 'hide-ja'], ['hth', 'hide-th'], ['hrd', 'hide-r
 """
 
 
+def build_drama() -> str:
+    rows = list(csv.DictReader(DRAMA.open(encoding="utf-8", newline=""), delimiter="\t"))
+    e = html.escape
+    chs = sorted({int(r["chapter"]) for r in rows})
+    parts = []
+    for c in chs:
+        rs = [r for r in rows if int(r["chapter"]) == c]
+        title, lines = rs[0], rs[1:]
+        ja = "".join(
+            f'<p>{"" if r["speaker"] == "ナレーション" else e(r["speaker"]) + "「"}{e(r["japanese"])}'
+            f'{"" if r["speaker"] == "ナレーション" else "」"}</p>' for r in lines)
+        th = "".join(
+            f'<div class="ln{" nar" if r["speaker"] == "ナレーション" else ""}">'
+            f'<span class="sp">{"" if r["speaker"] == "ナレーション" else e(r["speaker"])}</span>'
+            f'<span lang="th">{e(r["thai"])}</span></div>' for r in lines)
+        parts.append(
+            f'<h2 id="ch{c}">第{c}話 {e(title["japanese"])}<br><span lang="th" class="tt">{e(title["thai"])}</span></h2>'
+            f'<details><summary>日本語訳を読む</summary><div class="ja">{ja}</div></details>'
+            f'<div class="script">{th}</div>')
+    toc = " / ".join(f'<a href="#ch{c}">第{c}話</a>' for c in chs)
+    return f"""<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>初級ドラマ「忘れ物の携帯」</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="theme-color" content="#1d4ed8">
+<style>
+body {{ font-family: system-ui, sans-serif; margin: 0 12px 40px; line-height: 1.6; }}
+h1 {{ font-size: 22px; }} h2 {{ font-size: 18px; margin-top: 32px; border-bottom: 2px solid #1d4ed8; }}
+.tt {{ font-size: 15px; color: #555; font-weight: normal; }}
+details {{ background: #f8fafc; border-radius: 6px; padding: 6px 10px; margin: 8px 0; }}
+summary {{ cursor: pointer; color: #1d4ed8; }}
+.ja p {{ margin: 4px 0; font-size: 14px; }}
+.ln {{ font-size: 19px; padding: 4px 0; display: flex; }}
+.ln.nar {{ color: #444; }}
+.sp {{ flex: none; width: 4.5em; font-size: 12px; color: #2563eb; vertical-align: top; padding-top: 5px; }}
+</style>
+</head>
+<body>
+<p><a href="../index.html">← 目次</a></p>
+<h1>初級ドラマ「忘れ物の携帯」</h1>
+<p style="font-size:13px;color:#666">バンコクに住む日本人ケンが、コーヒー屋で知らない女性の携帯を拾ったことから始まる話。初級100語が全部、2回以上出てきます。<br>使い方：日本語訳をサラッと読む → タイ語を聞く。わからない単語は<a href="beginner.html">単語集</a>で。</p>
+<p>{toc}</p>
+{chr(10).join(parts)}
+</body>
+</html>
+"""
+
+
 def main() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(build(), encoding="utf-8")
-    print(f"{OUT} を生成しました")
+    DRAMA_OUT.write_text(build_drama(), encoding="utf-8")
+    print(f"{OUT} と {DRAMA_OUT} を生成しました")
 
 
 if __name__ == "__main__":
