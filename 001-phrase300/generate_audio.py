@@ -3,8 +3,8 @@
 
 APIキーはネットワークシークレットでプロキシが付与するため、ダミー値で送る。
 使い方:
-    python3 generate_audio.py --limit 3   # テスト（001〜003）
-    python3 generate_audio.py             # 全件
+    python3 001-phrase300/generate_audio.py --limit 3   # テスト（001〜003）
+    python3 001-phrase300/generate_audio.py             # 全件
 """
 import argparse
 import csv
@@ -17,7 +17,7 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent
-TSV = ROOT / "001-phrase300" / "phrase300.tsv"
+TSV = ROOT / "phrase300.tsv"
 OUT = ROOT / "output" / "audio"
 URL = "https://openrouter.ai/api/v1/audio/speech"
 MODEL = "google/gemini-3.8-flash-lite-tts"
