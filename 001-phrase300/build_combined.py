@@ -1,16 +1,24 @@
 #!/usr/bin/env python3
-"""フレーズごとに「効果音 + 日本語1回 + タイ語5回」を1本のmp3に結合する。
+"""全フレーズを1本のmp3につなぐ。
 
-タイ語の順番: ノーマル1回 → 1.5倍速2回 → 1.7倍速2回（音程は変えず速さだけ変える）
+1フレーズ: 効果音 → 日本語1回 → タイ語（ノーマル1回 + 1.5倍速4回）
+100フレーズごとの先頭に「初級/中級/上級 100フレーズ」の案内音声（1.5倍速）を入れる。
+倍速は音程を変えず速さだけ変える。
+
 使い方:
-    python3 001-phrase300/build_combined.py --start 1 --end 3   # 001〜003を1ファイルに
+    python3 001-phrase300/build_combined.py --start 1 --end 3      # テスト
+    python3 001-phrase300/build_combined.py                         # 全300フレーズ
 """
 import argparse
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+import generate_audio as ga  # noqa: E402  (案内音声のTTSに再利用)
+
 AUDIO = ROOT / "output" / "audio"
 OUT = ROOT / "output" / "combined"
 SR = 44100
@@ -20,9 +28,18 @@ GAP_AFTER_SE = 0.6
 GAP_AFTER_JA = 1.0
 GAP_BETWEEN_TH = 0.8
 GAP_BETWEEN_PHRASES = 1.5
+GAP_AFTER_ANNOUNCE = 1.2
 
 # タイ語の再生パターン（倍速）
-TH_SPEEDS = [1.0, 1.5, 1.5, 1.7, 1.7]
+TH_SPEEDS = [1.0, 1.5, 1.5, 1.5, 1.5]
+ANNOUNCE_SPEED = 1.5
+
+# 案内音声（そのレベルの先頭フレーズ番号 → ファイル名, 読み上げ文）
+ANNOUNCE = {
+    1: ("announce_beginner", "初級100フレーズ"),
+    101: ("announce_intermediate", "中級100フレーズ"),
+    201: ("announce_advanced", "上級100フレーズ"),
+}
 
 
 def ff(*args: str) -> None:
@@ -38,8 +55,8 @@ def to_wav(src: Path, dst: Path, speed: float = 1.0) -> None:
 
 
 def make_chime(dst: Path) -> None:
-    """やさしい2音のチャイム（ド→ソ）。"""
-    expr = ("sin(2*PI*784*t)*exp(-6*t)*0.5+sin(2*PI*1568*t)*exp(-9*t)*0.15")
+    """やさしい2音のチャイム。"""
+    expr = "sin(2*PI*784*t)*exp(-6*t)*0.5+sin(2*PI*1568*t)*exp(-9*t)*0.15"
     ff("-f", "lavfi", "-i", f"aevalsrc={expr}:s={SR}:d=0.7", "-ac", "1", str(dst))
 
 
@@ -47,40 +64,60 @@ def make_silence(dst: Path, sec: float) -> None:
     ff("-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=mono", "-t", str(sec), str(dst))
 
 
+def ensure_announce(name: str, text: str) -> Path:
+    """案内音声（日本語）を生成。あれば再利用。"""
+    path = AUDIO / f"{name}.mp3"
+    ga.make(path, text, ga.INSTR_JA)
+    return path
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--start", type=int, default=1)
-    ap.add_argument("--end", type=int, default=3)
+    ap.add_argument("--end", type=int, default=300)
     ap.add_argument("--name", default=None, help="出力ファイル名（拡張子なし）")
     args = ap.parse_args()
 
     OUT.mkdir(parents=True, exist_ok=True)
-    name = args.name or f"combined_{args.start:03d}-{args.end:03d}"
+    name = args.name or ("combined_all" if (args.start, args.end) == (1, 300)
+                         else f"combined_{args.start:03d}-{args.end:03d}")
 
+    # 先頭の案内を入れる番号（範囲内の1/101/201。範囲の先頭が途中でも案内は入れない）
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         chime = td / "chime.wav"
         make_chime(chime)
         sil = {}
-        for key, sec in [("se", GAP_AFTER_SE), ("ja", GAP_AFTER_JA),
-                         ("th", GAP_BETWEEN_TH), ("ph", GAP_BETWEEN_PHRASES)]:
+        for key, sec in [("se", GAP_AFTER_SE), ("ja", GAP_AFTER_JA), ("th", GAP_BETWEEN_TH),
+                         ("ph", GAP_BETWEEN_PHRASES), ("an", GAP_AFTER_ANNOUNCE)]:
             sil[key] = td / f"sil_{key}.wav"
             make_silence(sil[key], sec)
 
         parts: list[Path] = []
         for n in range(args.start, args.end + 1):
             num = f"{n:03d}"
-            ja, th = AUDIO / f"{num}_ja.mp3", AUDIO / f"{num}_th.mp3"
+            if n in ANNOUNCE:
+                an_name, an_text = ANNOUNCE[n]
+                an_w = td / f"{an_name}.wav"
+                to_wav(ensure_announce(an_name, an_text), an_w, ANNOUNCE_SPEED)
+                parts += [chime, sil["se"], an_w, sil["an"]]
+
             ja_w = td / f"{num}_ja.wav"
-            to_wav(ja, ja_w)
+            to_wav(AUDIO / f"{num}_ja.mp3", ja_w)
+            th_w = {sp: td / f"{num}_th_{sp}.wav" for sp in set(TH_SPEEDS)}
+            for sp, w in th_w.items():
+                to_wav(AUDIO / f"{num}_th.mp3", w, sp)
+
             parts += [chime, sil["se"], ja_w, sil["ja"]]
             for i, sp in enumerate(TH_SPEEDS):
-                w = td / f"{num}_th_{i}.wav"
-                to_wav(th, w, sp)
-                parts.append(w)
+                parts.append(th_w[sp])
                 if i < len(TH_SPEEDS) - 1:
                     parts.append(sil["th"])
             parts.append(sil["ph"])
+
+            # 作業中のwavを増やしすぎないよう、使い終わった中間ファイルは残す（最後に一括削除）
+            if n % 50 == 0:
+                print(f"  {n}フレーズ分を準備", flush=True)
 
         lst = td / "list.txt"
         lst.write_text("".join(f"file '{p}'\n" for p in parts))
@@ -88,10 +125,10 @@ def main() -> None:
         ff("-f", "concat", "-safe", "0", "-i", str(lst),
            "-codec:a", "libmp3lame", "-q:a", "4", str(dest))
 
-    dur = subprocess.run(
+    dur = float(subprocess.run(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(dest)],
-        capture_output=True, text=True).stdout.strip()
-    print(f"{dest}  {float(dur):.1f}秒  {dest.stat().st_size/1024:.0f}KB")
+        capture_output=True, text=True).stdout.strip())
+    print(f"{dest}  {int(dur//60)}分{int(dur%60)}秒  {dest.stat().st_size/1024/1024:.1f}MB")
 
 
 if __name__ == "__main__":
