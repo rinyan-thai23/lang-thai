@@ -2,7 +2,7 @@
 """docs/003-word-phrase/ の単語集ページとドラマ台本ページを生成する。
 
 - beginner.html / drama.html … 初級100・初級ドラマ「忘れ物の携帯」
-- intermediate1.html / drama_m1.html … 中級①100語・中級ドラマ①「盗まれた歌」
+- intermediateN.html / drama_mN.html … 中級N 100語・中級ドラマN（N=1〜7）
 
 目次(index.html)と sw.js は 001-phrase300/build_docs.py が作る。
 使い方: python3 003-word-phrase/build_docs.py
@@ -18,6 +18,12 @@ DOCS = HERE.parent / "docs" / "003-word-phrase"
 WORDS = [
     ("beginner_100.csv", "beginner.html", "単語フレーズ 初級100"),
     ("intermediate1_100.csv", "intermediate1.html", "中級① 100語（ドラマ「盗まれた歌」）"),
+    ("intermediate2_100.csv", "intermediate2.html", "中級② 100語（ドラマ「北へ向かう列車」）"),
+    ("intermediate3_100.csv", "intermediate3.html", "中級③ 100語（ドラマ「一か月の就活」）"),
+    ("intermediate4_100.csv", "intermediate4.html", "中級④ 100語（ドラマ「雨の夜の事故」）"),
+    ("intermediate5_100.csv", "intermediate5.html", "中級⑤ 100語（ドラマ「空っぽの部屋」）"),
+    ("intermediate6_100.csv", "intermediate6.html", "中級⑥ 100語（ドラマ「ミュウの屋台」）"),
+    ("intermediate7_100.csv", "intermediate7.html", "中級⑦ 100語（ドラマ「最後のステージ」）"),
 ]
 # (台本TSV, 出力, 音声ファイルの頭, タイトル, 説明, 単語集ページ)
 DRAMAS = [
@@ -27,6 +33,24 @@ DRAMAS = [
     ("drama_intermediate1.tsv", "drama_m1.html", "m1_ch", "中級ドラマ①「盗まれた歌」",
      "「忘れ物の携帯」の続き。マンションの前の黒い車、プレーの過去、そして盗まれた歌の秘密。中級①の100語が全部2回以上出てきます（初級の単語もたくさん出ます）。",
      "intermediate1.html"),
+    ("drama_intermediate2.tsv", "drama_m2.html", "m2_ch", "中級ドラマ②「北へ向かう列車」",
+     "①の続き。ケンはプレーとチェンマイの実家へ。夜行列車、山の朝、ランタン祭り、そして橋の上の告白。中級②の100語が全部2回以上出てきます。",
+     "intermediate2.html"),
+    ("drama_intermediate3.tsv", "drama_m3.html", "m3_ch", "中級ドラマ③「一か月の就活」",
+     "タイに残ると決めたケン。ビザが切れるまで1か月。面接、失敗、特訓、そして新しい職場の秘密。中級③の100語が全部2回以上出てきます。",
+     "intermediate3.html"),
+    ("drama_intermediate4.tsv", "drama_m4.html", "m4_ch", "中級ドラマ④「雨の夜の事故」",
+     "雨の夜、ボスが黒い車にぶつけられる。病院、目撃者、そして事故ではなかった証拠。中級④の100語が全部2回以上出てきます。",
+     "intermediate4.html"),
+    ("drama_intermediate5.tsv", "drama_m5.html", "m5_ch", "中級ドラマ⑤「空っぽの部屋」",
+     "荒らされた部屋。ケンは古いアパートへ引っ越す。新しい近所の人たちと、夜中に門の前に立つ女。中級⑤の100語が全部2回以上出てきます。",
+     "intermediate5.html"),
+    ("drama_intermediate6.tsv", "drama_m6.html", "m6_ch", "中級ドラマ⑥「ミュウの屋台」",
+     "ミュウがお母さんのカオソーイで屋台を始める。行列、SNS、料理大会、そしてミュウの告白。中級⑥の100語が全部2回以上出てきます。",
+     "intermediate6.html"),
+    ("drama_intermediate7.tsv", "drama_m7.html", "m7_ch", "中級ドラマ⑦「最後のステージ」",
+     "中級の最終章。トンの裁判、証人たち、プレーの大きなコンサート、そしてケンの気持ち。中級⑦の100語が全部2回以上出てきます。",
+     "intermediate7.html"),
 ]
 
 
