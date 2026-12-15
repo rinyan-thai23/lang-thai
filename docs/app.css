@@ -380,3 +380,31 @@ section.cols .colno { margin: 0 0 2px; }
 .stage.merged .cards i { opacity: 0; }
 .stage.reset .cards { transition: none; }
 .stage .s .g { color: #9aa0a6; } .stage .s .vv { color: var(--accent); }
+/* 003 コラム03〜05 */
+.kr, .stage .cards .kr, .stage .s .r { color: #0ca678; }
+.rr { display: grid; grid-template-columns: 3.2em 1fr; gap: 10px; align-items: center; margin-top: 14px; }
+.rr .rc { font-size: 44px; font-weight: 700; color: var(--gold); text-align: center; line-height: 1.4; background: var(--bg); border-radius: var(--radius); text-decoration: none; }
+.rr .rh { font-size: 15px; font-weight: 700; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+.rr .rh small { font-size: 11.5px; font-weight: 400; color: var(--sub); }
+.rr .same { margin-left: auto; font-size: 12px; font-weight: 400; color: var(--accent); }
+.rr .rn { font-size: 11.5px; color: var(--sub); }
+.vr0 { display: grid; grid-template-columns: 1fr 3.4em; gap: 8px; align-items: center; }
+.vr0 .fbar { height: 10px; background: var(--bg); border-radius: 5px; overflow: hidden; }
+.vr0 .fbar i { display: block; height: 100%; border-radius: 5px; }
+.vr0 .fbar i.rS { background: #e64980; } .vr0 .fbar i.rA { background: #f08c00; } .vr0 .fbar i.rB { background: var(--accent); } .vr0 .fbar i.rC { background: var(--sub); }
+.vr0 .p { font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; }
+.lvrow.t5 { grid-template-columns: 3.6em 1fr 3em; }
+.tg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; }
+.tg > div { background: var(--bg); border-radius: var(--radius); padding: 8px; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+.tg b { font-size: 14px; } .tg span { font-size: 12.5px; font-weight: 700; } .tg small { font-size: 11px; color: var(--sub); line-height: 1.4; }
+.lk { display: grid; grid-template-columns: 1.4em auto auto 1fr; gap: 8px; align-items: center; margin-top: 16px; }
+.lk .k { font-size: 11px; color: var(--sub); text-align: right; }
+.lk .pair { display: flex; gap: 2px; font-size: 38px; font-weight: 600; line-height: 1.4; background: var(--bg); border-radius: var(--radius); padding: 0 6px; }
+.lk .pair b:last-child { color: #e64980; }
+.lk .pair.lp { font-family: "Looped", var(--th); font-weight: 500; }
+.lk .li { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.lk .li .rk { align-self: flex-start; }
+.lk .tip { font-size: 12.5px; line-height: 1.45; }
+.rule { display: flex; flex-direction: column; background: var(--bg); border-radius: var(--radius); padding: 8px 12px; margin: 6px 0; }
+.rule b { font-size: 14px; } .rule span { font-size: 22px; letter-spacing: .04em; }
+p.src { font-size: 11.5px; color: var(--sub); line-height: 1.6; }

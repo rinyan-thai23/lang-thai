@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """コラム用：単語 TOP30 のうち音声がない語だけ TTS して docs/003-thai-letters/audio/col02/ に置く。
 
-python3 003-thai-letters/tools/gen_words.py
-- 既存ページ(01〜44)の map.json にある語はスキップ。1語=1回の TTS 呼び出し（チェックなし）
+python3 003-thai-letters/tools/gen_words.py                # col02（TOP30）
+python3 003-thai-letters/tools/gen_words.py col03 語 語 …  # ほかのコラム（build.py が「音声なし:」で教えてくれる語）
+- どこかの map.json にもうある語はスキップ。1語=1回の TTS 呼び出し（チェックなし）
 """
 import json
 import subprocess
@@ -20,11 +21,16 @@ AUD = ROOT.parent / "docs" / "003-thai-letters" / "audio"
 
 
 def main(n=30):
+    folder = sys.argv[1] if len(sys.argv) > 1 else "col02"
     have = set()
-    for p in AUD.glob("[0-9][0-9]/map.json"):
-        have |= set(json.loads(p.read_text(encoding="utf-8")))
-    tw = json.loads((ROOT / "data" / "coverage.json").read_text(encoding="utf-8"))["top_word"][:n]
-    out = AUD / "col02"
+    for p in AUD.glob("*/map.json"):
+        if p.parent.name != folder:
+            have |= set(json.loads(p.read_text(encoding="utf-8")))
+    if len(sys.argv) > 2:
+        tw = [(w, 0, 0) for w in sys.argv[2:]]
+    else:
+        tw = json.loads((ROOT / "data" / "coverage.json").read_text(encoding="utf-8"))["top_word"][:n]
+    out = AUD / folder
     out.mkdir(parents=True, exist_ok=True)
     mp = out / "map.json"
     m = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else {}
@@ -42,8 +48,8 @@ def main(n=30):
         m[w] = f.name
         print(w, f.name, flush=True)
     mp.write_text(json.dumps(m, ensure_ascii=False, indent=0), encoding="utf-8")
-    time.sleep(8)
-    rec = {"page": "col02", "items": len(m), "made": made, "cost": round(t.credits() - c0, 5),
+    time.sleep(30)
+    rec = {"page": folder, "items": len(m), "made": made, "cost": round(t.credits() - c0, 5),
            "sec": round(time.time() - t0)}
     with open(ROOT / "output" / "cost_log.jsonl", "a", encoding="utf-8") as fp:
         fp.write(json.dumps(rec, ensure_ascii=False) + "\n")

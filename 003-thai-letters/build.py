@@ -436,6 +436,8 @@ for (const t of document.querySelectorAll('.rev .tl')) t.addEventListener('click
     for fn, *_ in COLUMNS:
         n = fn[:2]
         (OUT / "column" / fn).write_text(globals()[f"build_column_{n}"](), encoding="utf-8")
+    if MISSING:
+        print("音声なし:", " ".join(sorted(MISSING)))
     (OUT / "index.html").write_text(page, encoding="utf-8")
     (HERE / "output").mkdir(exist_ok=True)
     (HERE / "output" / "all_items.tsv").write_text("\n".join(tsv) + "\n", encoding="utf-8")
@@ -446,6 +448,9 @@ for (const t of document.querySelectorAll('.rev .tl')) t.addEventListener('click
 COLUMNS = [
     ("01-vowels.html", "コラム01", "母音の出現率ランキング", "◌า だけで5音節に1回。上位5つで約半分。"),
     ("02-read-first.html", "コラム02", "これだけは読めるようになっとけ！", "字を1つ覚えるごとに何％読める？ 30語で文章の3割。"),
+    ("03-rare.html", "コラム03", "まれ14字の正体", "ほとんど出ない字は、インドから来た「偉い言葉」専用。"),
+    ("04-tones.html", "コラム04", "声調記号の出現率", "記号なしが7割。◌่ と ◌้ だけで記号の99.9%。"),
+    ("05-lookalike.html", "コラム05", "似てる字の事故ランキング", "本当に気をつけるペアと、見分けの3つのルール。"),
 ]
 VREAD = {"◌า": "aa", "◌ั": "a（後ろに子音）", "◌ี": "ii", "（書かれない）": "o / a", "◌อ": "ɔɔ", "ไ◌": "ai", "◌ะ": "a",
          "◌ิ": "i", "ใ◌": "ai", "แ◌": "ɛɛ", "◌ู": "uu", "◌ัว": "ua", "◌ุ": "u", "◌ำ": "am", "เ◌": "ee", "เ◌็": "e（後ろに子音）",
@@ -586,6 +591,275 @@ def build_column_02() -> str:
 <p class="src">データ：チュラロンコン大学の Thai National Corpus（タイ語コーパス）の上位5000語。よく使う言葉ほど多く数える「使用率」です。音節は tltk で区切り、母音の形はつづりから判定（目安）。อ ย ว が母音の一部のときは子音として数えていません。</p>
 <script src="../letters.js?v={JSV}" defer></script>
 """ + foot()
+
+
+
+# ── コラム03〜05 の共通部品 ──
+MISSING = set()     # 音声がない語（build のあと tools/gen_words.py で作る）
+
+
+def lexicon() -> dict:
+    """lessons/*.txt の「タイ語 | 日本語」を辞書に（単語の意味に使う）。"""
+    lex = {}
+    for f in sorted((HERE / "lessons").glob("*.txt")):
+        for ln in f.read_text(encoding="utf-8").splitlines():
+            if "|" in ln and not ln.startswith("?"):
+                p = [x.strip() for x in ln.split("|")]
+                lex.setdefault(re.sub(r"^L\d+\s*", "", p[0]).replace(" ", ""), p[1])
+    return lex
+
+
+def amap_all() -> dict:
+    """全ページ＋コラム用の音声（column/ から見たパス）。"""
+    m = {}
+    dirs = [f"{n:02d}" for n in range(1, 45)] + sorted(p.name for p in (OUT / "audio").glob("col*"))
+    for d in dirs:
+        mp = OUT / "audio" / d / "map.json"
+        if mp.exists():
+            for k, v in json.loads(mp.read_text(encoding="utf-8")).items():
+                m.setdefault(k, f"../audio/{d}/{v}")
+    return m
+
+
+def wrow3(amap, k, w, ja, extra="", rd=None):
+    a = amap.get(w)
+    if not a:
+        MISSING.add(w)
+    return (f'<div class="wr2{" snd" if a else ""}"{f' data-a="{E(a)}"' if a else ""}><span class="k">{k}</span>'
+            f'<span class="t" lang="th">{E(w)}</span><span class="m"><span class="rd">{E(rd if rd is not None else roman.word(w))}</span>'
+            f'<span class="ja">{E(ja)}</span></span><span class="p">{extra}</span></div>')
+
+
+def stage_html(seq, hint) -> str:
+    for x in seq:
+        if not x.get("a"):
+            MISSING.add(x["s"])
+    seq = [x for x in seq if x.get("a")]
+    data = json.dumps(seq, ensure_ascii=False).replace("</", "<\\/")
+    return f"""<p class="hint">{hint}</p>
+<div class="stage" lang="th"><div class="top"><span class="lab"></span><button class="full" lang="ja">⛶ 大きく</button></div>
+<div class="box"><span class="pc c"></span><span class="op">+</span><span class="pc v"></span><span class="s"></span></div>
+<div class="rd" lang="ja"></div>
+<div class="ctl"><button class="prev" aria-label="前">⏮</button><button class="play" aria-label="再生">▶</button><button class="next" aria-label="次">⏭</button><span class="cnt"></span></div></div>
+<script type="application/json" id="combo-data">{data}</script>"""
+
+
+def word_item(amap, lab, w, ja, hi=""):
+    from words_combo import word_cards
+    cards, mask = word_cards(w)
+    if hi:      # 目立たせたい字（まれ字）は赤カード
+        cards = [dict(c, k="r") if c["t"] in hi else c for c in cards]
+        mask = "".join("r" if ch in hi else m for ch, m in zip(w, mask))
+    return {"lab": lab, "cards": cards, "mask": mask, "s": w, "rd": roman.word(w) + "  " + ja, "a": amap.get(w, "")}
+
+
+def col_page(no, title, lead, body) -> str:
+    return head(f"{no} {title}", root="../../") + f"""<p class="back"><a href="../index.html#columns">‹ タイ文字 子音44字</a></p>
+<p class="colno">{no}</p>
+<h1>{title}</h1>
+<p class="lead">{lead}</p>
+{body}
+<p class="src">データ：チュラロンコン大学の Thai National Corpus（タイ語コーパス）の上位5000語。よく使う言葉ほど多く数える「使用率」です。音節は tltk で区切り、声調も tltk で判定（目安）。🔊 はタップで音声。</p>
+<script src="../letters.js?v={JSV}" defer></script>
+""" + foot()
+
+
+# ── コラム03 まれ14字の正体 ──
+RARE = [
+    # 字, 同じ音の字, グループ, 例 [(単語, 意味)]
+    ("ฐ", "ถ", "india", [("รัฐบาล", "政府"), ("เศรษฐกิจ", "経済"), ("มาตรฐาน", "基準・スタンダード"), ("ฐาน", "土台")]),
+    ("ฎ", "ด", "india", [("กฎหมาย", "法律"), ("กฎ", "ルール"), ("กรกฎาคม", "7月")]),
+    ("ฏ", "ต", "india", [("ปฏิบัติ", "実行する"), ("ปรากฏ", "現れる"), ("ปฏิทิน", "カレンダー")]),
+    ("ฒ", "ท", "india", [("พัฒนา", "発展する"), ("วัฒนธรรม", "文化"), ("ผู้เฒ่า", "お年寄り")]),
+    ("ฑ", "ท（ときどき ด）", "india", [("ผลิตภัณฑ์", "製品"), ("พิพิธภัณฑ์", "博物館"), ("บัณฑิต", "大学卒業生（d の音）")]),
+    ("ฆ", "ค", "india", [("ฆ่า", "殺す"), ("โฆษณา", "広告・CM"), ("เมฆ", "雲"), ("พระสงฆ์", "お坊さん")]),
+    ("ฬ", "ล", "india", [("กีฬา", "スポーツ"), ("นาฬิกา", "時計"), ("จุฬาลงกรณ์", "チュラロンコン（王様・大学の名前）"), ("ปลาวาฬ", "クジラ")]),
+    ("ฌ", "ช", "india", [("ฌาปนกิจ", "火葬・お葬式"), ("ฌาน", "瞑想（の深い状態）")]),
+    ("ฉ", "ช（高い組）", "thai", [("ฉัน", "わたし"), ("เฉพาะ", "〜だけ・特に"), ("ฉบับ", "〜号・〜通"), ("ฉลาด", "かしこい")]),
+    ("ฝ", "ฟ（高い組）", "thai", [("ฝ่าย", "〜側・部門"), ("ฝน", "雨"), ("ฝัน", "夢"), ("ฝรั่ง", "西洋人・グァバ")]),
+    ("ฟ", "ฝ（低い組）", "thai", [("ฟัง", "聞く"), ("ไฟ", "火・電気"), ("กาแฟ", "コーヒー"), ("ฟรี", "無料")]),
+    ("ฮ", "ห（低い組）", "thai", [("ฮ่องกง", "香港"), ("ฮา", "笑える"), ("เฮ้อ", "はぁ（ため息）"), ("ฮิต", "はやっている")]),
+    ("ฃ", "ข", "dead", [("ขวด", "びん（昔は ฃวด と書いた）")]),
+    ("ฅ", "ค", "dead", [("คน", "人（昔は ฅน と書いた）")]),
+]
+RGROUP = {
+    "india": ("インドから来た「偉い言葉」専用", "パーリ語・サンスクリット語（お経やインドの古い言葉）から来た単語にだけ使う字。法律・政治・経済・お寺・王室・大学の名前…つまり<b>ニュースや看板の「かたい言葉」</b>に出てきます。音はふつうの字と同じなので、「同じ音」の字に置きかえて読めばOK。"),
+    "thai": ("ふだんの言葉だけど、出番が少ない", "インド由来ではなく、ふつうのタイ語の字。ただ、使う単語の数が少ないだけ。ฉัน（わたし）や ฝน（雨）のように、<b>出る単語は毎日使うもの</b>なので、むしろ早めに覚えたい組です。ฟ と ฮ は กาแฟ・ฮ่องกง のように外国語の f・h の音を書くときにも使います。"),
+    "dead": ("もう使わない（引退した字）", "辞書の順番（ก ข ฃ ค ฅ …）に名前だけ残っている字。今の単語には出てきません。昔の本で見かけたら、ฃ→ข、ฅ→ค と読みかえればOK。"),
+}
+
+
+def build_column_03() -> str:
+    d = json.loads((HERE / "data" / "col03.json").read_text(encoding="utf-8"))
+    amap = amap_all()
+    fq = {c: (u, l) for c, u, l in FREQ}
+    tot = sum(fq[c][0] for c, *_ in RARE)
+    india = sum(fq[c][0] for c, _, g, _ in RARE if g == "india")
+    mx = max(fq[c][0] for c, *_ in RARE)
+    body = ""
+    k = 0
+    for g in ("india", "thai", "dead"):
+        t, desc = RGROUP[g]
+        rows = [r for r in RARE if r[2] == g]
+        body += f'<section class="freq"><h2>{E(t)}（{len(rows)}字）</h2><p>{desc}</p>'
+        for ch, same, _, ex in rows:
+            u = fq[ch][0]
+            n = d[ch]["n5000"]
+            lt = next(L for L in LETTERS if L[0] == ch)
+            no = LETTERS.index(lt) + 1
+            body += (f'<div class="rr"><a class="rc" href="../{no:02d}.html" lang="th">{E(ch)}</a>'
+                     f'<div class="ri"><div class="rh"><span lang="th">{E(lt[4])}</span> <small>{E(lt[5])}</small>'
+                     f'<span class="same">音は <b lang="th">{E(same)}</b> と同じ</span></div>'
+                     f'<div class="vr0"><span class="fbar"><i class="rC" style="width:{max(u / mx * 100, 1):.0f}%"></i></span>'
+                     f'<span class="p">{u:.2f}%</span></div>'
+                     f'<div class="rn">よく使う5000語のうち <b>{n}語</b> に出てくる</div></div></div>')
+            body += '<div class="wl2">' + "".join(wrow3(amap, "", w, ja) for w, ja in ex) + "</div>"
+        body += "</section>"
+    big = [("รัฐบาล", "政府"), ("เศรษฐกิจ", "経済"), ("กฎหมาย", "法律"), ("ปฏิบัติ", "実行する"), ("พัฒนา", "発展する"),
+           ("วัฒนธรรม", "文化"), ("ผลิตภัณฑ์", "製品"), ("โฆษณา", "広告・CM"), ("กีฬา", "スポーツ"), ("นาฬิกา", "時計")]
+    hi = "".join(c for c, *_ in RARE)
+    seq = [word_item(amap, "偉い言葉", w, ja, hi) for w, ja in big]
+    stg = stage_html(seq, '<b class="kr">まれ字</b> が入った「偉い言葉」が、音に合わせて組み立てられます。ニュースや看板で毎日見る言葉ばかり。')
+    facts = f"""<div class="facts">
+<div><b>14字</b><span>ぜんぶ足しても<br><em>{tot:.1f}%</em></span></div>
+<div><b>8字</b><span>はインド由来の<br><em>偉い言葉</em>専用</span></div>
+<div><b>2字</b><span>は<br><em>引退</em>ずみ</span></div>
+</div>"""
+    tips = """<section class="freq"><h2>まとめ：まれ字を見たら</h2>
+<p><b>1. 「偉い言葉」のサイン。</b>ฐ ฎ ฏ ฒ ฑ ฆ ฬ ฌ が入っていたら、法律・政治・お寺・王室・人の名前などのかたい言葉。タイ人の名前（ณัฐ・วัฒนา など）にもよく使われます。日本語でいう「難しい漢字」のような字です。</p>
+<p><b>2. 音はふつうの字と同じ。</b>ฐ＝ถ、ฎ＝ด、ฏ＝ต、ฒ・ฑ＝ท、ฆ＝ค、ฬ＝ล、ฌ＝ช。新しい音はひとつもありません。声調の組（高・中・低）も、同じ音の字と同じです。</p>
+<p><b>3. ฉ ฝ ฟ ฮ は別あつかい。</b>まれでも ฉัน・ฝน・ฟัง・ไฟ は毎日使う言葉。ここだけは先に覚えておくと得です。</p>
+<p><b>4. 「たまに」組にもインド由来がいる。</b>ณ ธ ศ ษ ภ ญ もインドから来た字ですが、คุณ（あなた）・ประเทศ（国）・ภาษา（言葉）のように、よく使う単語に入っているので出番が多いのです。</p>
+</section>"""
+    return col_page("コラム03", "まれ14字の正体", f"文章にほとんど出てこない14字（使用率 0.3% 未満）。ぜんぶ合わせても子音100字のうち約{tot:.0f}字です。じゃあ、なぜあるの？ 正体は3つのグループに分かれます。", facts + '<section class="freq"><h2>まれ字入りの言葉を見てみよう</h2>' + stg + "</section>" + body + tips)
+
+
+# ── コラム04 声調記号の出現率 ──
+TONE5 = {1: "平声（まっすぐ）", 2: "低声（ひくく）", 3: "下声（上がって下がる）", 4: "高声（高く）", 5: "上声（下がって上がる）"}
+MARKJA = {"なし": "記号なし", "◌่": "マイエーク", "◌้": "マイトー", "◌๊": "マイトリー", "◌๋": "マイチャッタワー"}
+MARKEX = {"なし": [("การ", "〜すること"), ("มี", "ある"), ("ไป", "行く")], "◌่": [("ที่", "〜で・場所"), ("ไม่", "〜ない"), ("แต่", "でも")],
+          "◌้": [("ได้", "できる"), ("ให้", "あげる"), ("นี้", "この")], "◌๊": [("โต๊ะ", "机"), ("ตุ๊กตา", "人形"), ("จ๊ะ", "〜ね（やさしい語尾）")],
+          "◌๋": [("ก๋วยเตี๋ยว", "米の麺（クイッティアオ）"), ("เดี๋ยว", "ちょっと待って"), ("กระเป๋า", "かばん")]}
+
+
+def build_column_04() -> str:
+    d = json.loads((HERE / "data" / "col04.json").read_text(encoding="utf-8"))
+    amap = amap_all()
+    lex = lexicon()
+    marks = {m: p for m, p, _ in d["mark"]}
+    mx = max(marks.values())
+    rows = ""
+    for i, m in enumerate(["なし", "◌่", "◌้", "◌๊", "◌๋"]):
+        p = marks.get(m, 0)
+        rk = "S" if p > 20 else ("A" if p > 1 else "C")
+        rows += (f'<div class="vr"><span class="k">{i + 1}</span><span class="vf" lang="th">{E("—" if m == "なし" else m)}</span>'
+                 f'<span class="vrd">{E(MARKJA[m])}</span><span class="fbar"><i class="r{rk}" style="width:{max(p / mx * 100, .8):.1f}%"></i></span>'
+                 f'<span class="p">{p:.{1 if p >= 1 else 2}f}%</span></div>')
+        rows += '<div class="wl2">' + "".join(wrow3(amap, "", w, ja) for w, ja in MARKEX[m]) + "</div>"
+    tone = dict((int(t), p) for t, p in d["tone"])
+    tmx = max(tone.values())
+    trows = "".join(f'<div class="lvrow t5"><span class="lvn">{TONE5[t].split("（")[0]}</span><span class="fbar"><i style="width:{tone[t] / tmx * 100:.0f}%"></i></span>'
+                    f'<span class="p">{tone[t]:.0f}%</span></div>' for t in range(1, 6))
+    un = {c: dict((int(t), p) for t, p in v) for c, v in d["unmarked_tone"].items()}
+
+    def top2(c):
+        xs = sorted(un[c].items(), key=lambda x: -x[1])[:2]
+        return "・".join(f"{TONE5[t].split('（')[0]} {p:.0f}%" for t, p in xs)
+    seq = []
+    for c, v, s_, lab in [("ป", "◌า", "ปา", "記号なし"), ("ปา", "◌่", "ป่า", "声調"), ("ปา", "◌้", "ป้า", "声調"), ("ปา", "◌๊", "ป๊า", "声調"), ("ปา", "◌๋", "ป๋า", "声調")]:
+        seq.append({"lab": lab, "c": c, "v": v, "s": s_, "rd": roman.word(s_) + "  " + TONE5[{"ปา": 1, "ป่า": 2, "ป้า": 3, "ป๊า": 4, "ป๋า": 5}[s_]].split("（")[0], "a": amap.get(s_, "")})
+    for w in ["ไม่", "ได้", "ที่", "ให้", "แต่", "นี้", "ต้อง", "อยู่"]:
+        seq.append(word_item(amap, "よく出る順", w, WMEAN.get(w, lex.get(w, ""))))
+    stg = stage_html(seq, 'まず ปา に記号をつけて5つの声調。つぎに、記号つきでよく出る単語。<b class="kt">ピンク</b>が声調記号です。')
+    body = f"""<div class="facts">
+<div><b>記号なし</b><span>が<br><em>{marks["なし"]:.0f}%</em></span></div>
+<div><b lang="th">◌่ ◌้</b><span>の2つで<br><em>{marks["◌่"] + marks["◌้"]:.0f}%</em></span></div>
+<div><b lang="th">◌๊ ◌๋</b><span>は合わせて<br><em>{marks.get("◌๊", 0) + marks.get("◌๋", 0):.1f}%</em></span></div>
+</div>
+<section class="freq"><h2>5つの声調を聞いてみよう</h2>{stg}</section>
+<section class="freq"><h2>① 声調記号のランキング</h2>
+<p>音節（文字のかたまり）ごとに、どの記号がついているかを数えました。<b>10音節のうち7つは記号なし</b>。記号があるときは、ほぼ ◌่ か ◌้ です。</p>
+{rows}
+<p><b>まずこれだけ：</b>◌่（マイエーク）と ◌้（マイトー）の2つ。◌๊ ◌๋ は、โต๊ะ（机）・ก๋วยเตี๋ยว（麺）のような中国語や外国語から来た言葉、「จ๊ะ」のような話し言葉だけ。見たら「お、めずらしい」でOK。</p>
+</section>
+<section class="freq"><h2>② 実際に聞こえる声調の割合</h2>
+<p>記号ではなく、<b>耳に聞こえる声調</b>で数えるとこうなります。平声がいちばん多いけれど3分の1だけ。5つともちゃんと出てきます。</p>
+{trows}
+</section>
+<section class="freq"><h2>③ 記号なし ≠ 平らな声</h2>
+<p>ここが大事。記号がなくても、<b>子音の組と音節の形</b>で声調が変わります。記号なしの音節を組ごとに数えると：</p>
+<div class="tg"><div><b class="g-m">中の組</b><span>{top2("mid")}</span><small>กับ・จะ のように つまる音 は低声</small></div>
+<div><b class="g-l">低い組</b><span>{top2("low")}</span><small>รัก・นะ のように つまる音 は高声</small></div>
+<div><b class="g-h">高い組</b><span>{top2("high")}</span><small>ขา・สอง は上声、ผัก は低声</small></div></div>
+<p>つまり「記号を覚える」より先に、<b>子音の組（高・中・低）を覚えるほうが効く</b>ということ。各ページの「声調」のLEVELで練習できます。</p>
+</section>"""
+    return col_page("コラム04", "声調記号の出現率", "タイ語の声調は5つ。記号は4つ。でも実際の文章では、どれくらい記号が出てくるの？ 数えてみたら、意外とシンプルでした。", body)
+
+
+# ── コラム05 似てる字の事故ランキング ──
+LOOK = [
+    # (字A, 字B, ルール, 見分けポイント, [(単語, 意味), (単語, 意味)])
+    ("ด", "ต", "giza", "ต は頭にギザ（切れこみ）。ด は頭がつるん。", [("ดี", "良い"), ("ตี", "たたく")]),
+    ("น", "ม", "other", "น は右上がピョンと上に出る。ม は左下に丸。", [("นา", "田んぼ"), ("มา", "来る")]),
+    ("บ", "ป", "tail", "ป は右の線が上に長くのびる。", [("บ้าน", "家"), ("ป้า", "おばさん")]),
+    ("ค", "ด", "other", "ค は頭の左上にギザ。ด は左がくるんと内側に巻く。", [("คำ", "言葉"), ("ดำ", "黒い")]),
+    ("ล", "ส", "tail", "ส は右上にくるっとしっぽ。", [("ลอง", "ためす"), ("สอง", "2")]),
+    ("ข", "ช", "tail", "ช は右上にちょこんと出っぱり。ข は出っぱりなし。", [("ขาย", "売る"), ("ชาย", "男")]),
+    ("ถ", "ภ", "other", "ภ は右足の先がくるっと内側。ถ はまっすぐ。", [("ถาม", "たずねる"), ("ภาพ", "絵・画像")]),
+    ("พ", "ผ", "other", "まん中の山：พ は上まで届く（W）。ผ は低い。", [("พี่", "年上のきょうだい"), ("ผ้า", "布")]),
+    ("ช", "ซ", "giza", "ซ は頭にギザ。", [("ชื่อ", "名前"), ("ซื้อ", "買う")]),
+    ("ร", "ธ", "giza", "ธ は頭にギザ。ร は頭がつるん。", [("รถ", "車"), ("ธง", "旗")]),
+    ("ม", "ฆ", "giza", "ฆ は左上にギザ。", [("มา", "来る"), ("ฆ่า", "殺す")]),
+    ("พ", "ฟ", "tail", "ฟ は右の線が上に長くのびる。", [("พัน", "千"), ("ฟัน", "歯")]),
+    ("ผ", "ฝ", "tail", "ฝ は右の線が上に長くのびる。", [("ผ้า", "布"), ("ฝา", "ふた")]),
+    ("อ", "ฮ", "giza", "ฮ は頭にギザ。", [("อา", "おじ・おば"), ("ฮา", "笑える")]),
+    ("ญ", "ณ", "foot", "ญ は下に足がある。ณ は足なし。", [("ญี่ปุ่น", "日本"), ("คุณ", "あなた")]),
+    ("ศ", "ส", "other", "ศ は ค にしっぽ、ส は ล にしっぽ。", [("ประเทศ", "国"), ("สาม", "3")]),
+    ("ฎ", "ฏ", "foot", "ฎ＝ด に足、ฏ＝ต に足（頭にギザ）。", [("กฎ", "ルール"), ("ปรากฏ", "現れる")]),
+    ("ท", "ฑ", "giza", "ฑ は左上がギザ。", [("ทอง", "金（きん）"), ("บัณฑิต", "大学卒業生")]),
+]
+LRULE = {"giza": ("ギザがつくと別の字", "ด→ต　ช→ซ　ร→ธ　ม→ฆ　อ→ฮ　ท→ฑ"),
+         "tail": ("しっぽが上にのびると別の字", "บ→ป　ผ→ฝ　พ→ฟ　ล→ส"),
+         "foot": ("下に足がつくと別の字", "ด→ฎ　ต→ฏ")}
+
+
+def build_column_05() -> str:
+    amap = amap_all()
+    fq = {c: u for c, u, _ in FREQ}
+    rows = sorted(LOOK, key=lambda r: -min(fq[r[0]], fq[r[1]]))
+    mx = min(fq[rows[0][0]], fq[rows[0][1]])
+    body = ""
+    for i, (a, b, rule, tip, ex) in enumerate(rows):
+        sc = min(fq[a], fq[b])
+        rk = "S" if sc >= 3 else ("A" if sc >= 1 else ("B" if sc >= .3 else "C"))
+        lab = {"S": "大事故", "A": "事故注意", "B": "たまに", "C": "ほぼ平気"}[rk]
+        body += (f'<div class="lk"><span class="k">{i + 1}</span><div class="pair" lang="th"><b>{E(a)}</b><b>{E(b)}</b></div>'
+                 f'<div class="pair lp" lang="th"><b>{E(a)}</b><b>{E(b)}</b></div>'
+                 f'<div class="li"><span class="rk r{rk}">{lab}</span><span class="tip">{E(tip)}</span>'
+                 f'<span class="vr0"><span class="fbar"><i class="r{rk}" style="width:{max(sc / mx * 100, 1.5):.0f}%"></i></span><span class="p">{sc:.{1 if sc >= .1 else 2}f}%</span></span></div></div>')
+        body += '<div class="wl2">' + "".join(wrow3(amap, "", w, ja) for w, ja in ex) + "</div>"
+    nS = sum(1 for r in rows if min(fq[r[0]], fq[r[1]]) >= 3)
+    rules = "".join(f'<div class="rule"><b>{E(t)}</b><span lang="th">{E(x)}</span></div>' for t, x in LRULE.values())
+    css = """<style>@font-face { font-family: "Looped"; src: url("looped.woff2") format("woff2"); font-weight: 500; }</style>"""
+    return col_page("コラム05", "似てる字の事故ランキング", "タイ文字はそっくりさんだらけ。でも、片方がめったに出ないペアは気にしなくてOK。<b>両方よく出るペア</b>ほど読みまちがい（事故）が起きます。", css + f"""<div class="facts">
+<div><b>{len(LOOK)}組</b><span>の<br>そっくりさん</span></div>
+<div><b>上位{nS}組</b><span>が<br><em>大事故</em>ゾーン</span></div>
+<div><b>3つ</b><span>の<br><em>ルール</em>で見分け</span></div>
+</div>
+<section class="freq"><h2>見分けの3つのルール</h2>
+<p>そっくりさんの多くは、<b>同じ形に「何か」が1つ足されたもの</b>。足されるものは3種類だけです。</p>
+{rules}
+<p class="src">左がもとの字、右が足された字。</p>
+</section>
+<section class="freq"><h2>事故ランキング</h2>
+<p>「2つのうち、少ないほうの出現率」で並べました。両方よく出るほど上。左は看板・スマホの字、右は教科書の字（丸つき）。下の単語はタップで音声。</p>
+{body}</section>
+<section class="freq"><h2>コツ</h2>
+<p><b>1. 看板の字は丸がない。</b>スマホやお店の看板は、右の「教科書の字」と違って丸（頭）がない字が多いです。そのぶん <b>ギザ・しっぽ・足</b> で見分けるのが確実。</p>
+<p><b>2. ペアで1つの単語を覚える。</b>ดี（良い）と ตี（たたく）、ชื่อ（名前）と ซื้อ（買う）のように、ペアの単語をセットで覚えると、字を見た瞬間に区別がつきます。</p>
+<p><b>3. 下のほうは気にしない。</b>ランキングの下半分は、どちらかが「まれ字」。出てきたときに確認すれば十分です。</p>
+</section>""")
+
 
 
 if __name__ == "__main__":

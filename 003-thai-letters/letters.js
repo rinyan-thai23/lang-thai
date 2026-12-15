@@ -40,7 +40,7 @@
   function colorMask(w, mask) {
     const cs = [...w], ms = [...mask];
     const pick = (f) => cs.filter((ch, j) => f(ch, ms[j])).join('');
-    const top = cs.map((ch, j) => (/[ัิ-ฺ็-๎]/.test(ch) ? '' : `<span class="${{ c: 'c', v: 'vv', x: 'g' }[ms[j]] || 'x'}">${esc(ch)}</span>`)).join('');
+    const top = cs.map((ch, j) => (/[ัิ-ฺ็-๎]/.test(ch) ? '' : `<span class="${{ c: 'c', v: 'vv', x: 'g', r: 'r' }[ms[j]] || 'x'}">${esc(ch)}</span>`)).join('');
     return `<span class="l g">${esc(w)}</span><span class="l t">${esc(pick((ch) => ch !== '์'))}</span>` +
       `<span class="l v">${esc(pick((ch) => ch !== '์' && !TONE.test(ch)))}</span><span class="l">${top}</span>`;
   }
