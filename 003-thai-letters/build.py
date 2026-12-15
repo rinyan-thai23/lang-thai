@@ -275,12 +275,14 @@ def build() -> None:
         learned = {x[0] for x in LETTERS[:idx + 1]}
         no = idx + 1
         blocks = parse(HERE / "lessons" / f"{no:02d}.txt")
+        # 音声: 前のページの音声も使う（LEVEL 14 の復習など）。同じ言葉はこのページのものを優先
         AMAP.clear()
-        mp = OUT / "audio" / f"{no:02d}" / "map.json"
-        if mp.exists():
-            AMAP.update({k: f"audio/{no:02d}/{v}" for k, v in json.loads(mp.read_text(encoding="utf-8")).items()})
+        for n in range(1, no + 1):
+            mp = OUT / "audio" / f"{n:02d}" / "map.json"
+            if mp.exists():
+                AMAP.update({k: f"audio/{n:02d}/{v}" for k, v in json.loads(mp.read_text(encoding="utf-8")).items()})
         secs = drills(idx, learned)
-        cb = combo(idx)
+        cb = combo(idx) if (OUT / "audio" / f"{no:02d}" / "map.json").exists() else ""
         if cb:
             secs.insert(1, cb)
         page_items = []
