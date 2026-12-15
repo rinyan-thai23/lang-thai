@@ -250,10 +250,10 @@ def combo(idx: int) -> str:
         return ""
     data = json.dumps(seq, ensure_ascii=False).replace("</", "<\\/")
     return f"""<section class="lvl" id="combo"><h2><span class="no">LISTEN</span>音と文字の合体</h2>
-<p class="hint">子音と母音が、音に合わせてくっつきます。▶ を押したら、あとは眺めて聞くだけ。</p>
-<div class="stage" lang="th"><div class="lab"></div>
-<div class="eq"><span class="pc c"></span><span class="op">＋</span><span class="pc v"></span></div>
-<div class="res"><span class="s"></span><span class="rd"></span></div>
+<p class="hint"><b class="kc">子音</b> と <b class="kv">母音</b>（<b class="kt">声調記号</b>）が、音に合わせてくっつきます。▶ を押したら、あとは眺めて聞くだけ。「⛶ 大きく」で画面いっぱいに。</p>
+<div class="stage" lang="th"><div class="top"><span class="lab"></span><button class="full" lang="ja">⛶ 大きく</button></div>
+<div class="box"><span class="pc c"></span><span class="op">+</span><span class="pc v"></span><span class="s"></span></div>
+<div class="rd" lang="ja"></div>
 <div class="ctl"><button class="prev" aria-label="前">⏮</button><button class="play" aria-label="再生">▶</button><button class="next" aria-label="次">⏭</button><span class="cnt"></span></div></div>
 <script type="application/json" id="combo-data">{data}</script></section>"""
 
