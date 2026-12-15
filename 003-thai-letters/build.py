@@ -25,6 +25,8 @@ sys.path.insert(0, str(HERE))
 from common import foot, head  # noqa: E402
 from letters import CLASS_JA, LETTERS  # noqa: E402
 from freq import FREQ, RANKS, rank  # noqa: E402
+import hashlib  # noqa: E402
+JSV = hashlib.sha1((HERE / "letters.js").read_bytes()).hexdigest()[:8]   # JSを直したら古いキャッシュを使わせない
 import roman  # noqa: E402
 
 OUT = ROOT / "docs" / "003-thai-letters"
@@ -364,7 +366,7 @@ for (const cb of document.querySelectorAll('input.hide')) {{
 }}
 for (const t of document.querySelectorAll('.rev .tl')) t.addEventListener('click', () => t.classList.toggle('show'));
 </script>
-<script src="letters.js" defer></script>
+<script src="letters.js?v={JSV}" defer></script>
 <p class="credit">読みは目安です（平声＝記号なし、à 低声、â 下声、á 高声、ǎ 上声。aa のように2文字は長い母音）。</p>
 """ + foot()
         (OUT / f"{no:02d}.html").write_text(page, encoding="utf-8")
@@ -582,7 +584,7 @@ def build_column_02() -> str:
 <div class="wl2">{rows}</div>
 </section>
 <p class="src">データ：チュラロンコン大学の Thai National Corpus（タイ語コーパス）の上位5000語。よく使う言葉ほど多く数える「使用率」です。音節は tltk で区切り、母音の形はつづりから判定（目安）。อ ย ว が母音の一部のときは子音として数えていません。</p>
-<script src="../letters.js" defer></script>
+<script src="../letters.js?v={JSV}" defer></script>
 """ + foot()
 
 

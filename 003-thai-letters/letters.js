@@ -7,7 +7,7 @@
     if (playingEl) playingEl.classList.remove('on');
     playingEl = el || null;
     if (el) el.classList.add('on');
-    au.src = src; au.currentTime = 0;
+    au.muted = false; au.src = src; au.currentTime = 0;
     (window.__log = window.__log || []).push({ t: Date.now(), a: src });
     return au.play().catch(() => {});
   }
@@ -101,11 +101,18 @@
     if (i === 0) { stop(); return; }
     show(i, true);
   }
-  function start() { run = true; BTN.textContent = '⏸'; stage.classList.add('run'); show(i, true); }
+  // iPhone: 押した瞬間に音を1回だけ（無音で）鳴らしておかないと、少し後の再生がブロックされる
+  function unlock() {
+    const a = (seq[i] && seq[i].a) || (seq.find((x) => x.a) || {}).a;
+    if (!a || au.dataset.ok) return;
+    au.muted = true; au.src = a;
+    au.play().then(() => { au.pause(); au.muted = false; au.dataset.ok = '1'; }).catch(() => { au.muted = false; });
+  }
+  function start() { unlock(); run = true; BTN.textContent = '⏸'; stage.classList.add('run'); show(i, true); }
   function stop() { run = false; token++; clearTimeout(timer); au.pause(); BTN.textContent = '▶'; stage.classList.remove('run'); }
   BTN.addEventListener('click', () => (run ? stop() : start()));
-  $('.next').addEventListener('click', () => { i = (i + 1) % seq.length; show(i, true); });
-  $('.prev').addEventListener('click', () => { i = (i - 1 + seq.length) % seq.length; show(i, true); });
+  $('.next').addEventListener('click', () => { unlock(); i = (i + 1) % seq.length; show(i, true); });
+  $('.prev').addEventListener('click', () => { unlock(); i = (i - 1 + seq.length) % seq.length; show(i, true); });
   $('.box').addEventListener('click', () => { if (!run && seq[i].a) { show(i, true); } });
   const FULL = $('.full');
   function setBig(on) {

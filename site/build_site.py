@@ -110,7 +110,7 @@ self.addEventListener('fetch', (e) => {
     const cache = await caches.open(CACHE);
     try {
       const res = await Promise.race([
-        fetch(req),
+        fetch(req.mode === 'navigate' ? req : new Request(req, { cache: 'no-cache' })),  // ブラウザの古いキャッシュを使わない
         new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 4000)),
       ]);
       if (res.ok) cache.put(req, res.clone());

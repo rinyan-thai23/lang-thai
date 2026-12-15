@@ -1,5 +1,5 @@
 // 自動生成（site/build_site.py）。手で直さない。
-const CACHE = 'thai-pages-87f276961d';
+const CACHE = 'thai-pages-50a7e071af';
 const AUDIO = 'thai-audio-v1';  // 「オフライン用に保存」した音声。更新しても消さない
 const SHELL = [
   "./",
@@ -131,7 +131,7 @@ self.addEventListener('fetch', (e) => {
     const cache = await caches.open(CACHE);
     try {
       const res = await Promise.race([
-        fetch(req),
+        fetch(req.mode === 'navigate' ? req : new Request(req, { cache: 'no-cache' })),  // ブラウザの古いキャッシュを使わない
         new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 4000)),
       ]);
       if (res.ok) cache.put(req, res.clone());
