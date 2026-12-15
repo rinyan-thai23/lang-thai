@@ -162,16 +162,23 @@ def build_index() -> str:
     parts = []
     for sec, pages in CATALOG:
         parts.append(f'<h2 class="sec">{e(sec)}</h2>')
-        if isinstance(pages, dict):  # まとめ表示: 1枚のカードに短い行
-            parts.append('<div class="grp">')
+        if isinstance(pages, dict):  # まとめ表示: 合計時間の行 → 小見出しごとにトグル
+            groups = []
             for label, rels in pages.items():
-                parts.append(f'<div class="gl">{e(label)}</div>')
-                for rel in rels:
-                    info = page_info(rel)
+                infos = [(rel, page_info(rel)) for rel in rels]
+                groups.append((label, infos, sum(i["minutes"] for _, i in infos)))
+            parts.append('<p class="tot">' + " ／ ".join(
+                f"{e(label)} {length_of(m)}" for label, _, m in groups) + "</p>")
+            parts.append('<div class="grp">')
+            for label, infos, m in groups:
+                parts.append(f'<details class="gd"><summary>{e(label)}'
+                             f'<span class="sub">{len(infos)}巻・{length_of(m)}</span></summary>')
+                for rel, info in infos:
                     name = re.sub(r"^(初級|中級|上級)ドラマ", "", info["title"])
                     parts.append(
                         f'<a class="vol mini" href="{e(rel)}" data-audios="{e(",".join(info["audios"]))}">'
                         f'<b>{e(name)}</b><span class="sub">{length_of(info["minutes"])}</span></a>')
+                parts.append('</details>')
             parts.append('</div>')
             continue
         for rel in pages:
