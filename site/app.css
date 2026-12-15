@@ -199,7 +199,7 @@ b.f, .f { color: var(--gold); }
 .jump { flex-wrap: wrap; gap: 6px; position: sticky; top: 0; z-index: 3; background: var(--bg); padding: 6px 0; margin: 4px 0 0; }
 .jump a { padding: 2px 10px; font-size: 12.5px; }
 
-section.lvl { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 4px 16px 12px; margin: 14px 0; scroll-margin-top: 48px; }
+section.lvl { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 4px 16px 12px; margin: 14px 0; scroll-margin-top: 92px; }
 section.lvl h2 { font-size: 16px; margin: 12px 0 2px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 section.lvl h2 .no { font-size: 11px; color: var(--gold); letter-spacing: .08em; }
 section.lvl .hint { margin-bottom: 10px; }
@@ -244,3 +244,36 @@ ol.steps .st { font-size: 10.5px; color: var(--gold); letter-spacing: .08em; fon
 ol.steps .wr { border: 0; padding: 0; }
 nav.pn { display: flex; justify-content: space-between; align-items: center; margin: 20px 0; }
 nav.pn a { padding: 8px 16px; border-radius: 99px; background: var(--card); border: 1px solid var(--line); font-size: 15px; }
+
+/* 003: 音声つき・合体アニメ */
+.snd { cursor: pointer; position: relative; }
+.tl.snd::after { content: "🔊"; position: absolute; right: 4px; top: 2px; font-size: 9px; opacity: .45; }
+.wr.snd .t::after { content: " 🔊"; font-size: 11px; opacity: .45; vertical-align: middle; }
+.snd.on { outline: 2px solid var(--gold); outline-offset: -2px; border-radius: 10px; }
+.stage { text-align: center; padding: 8px 0 4px; user-select: none; }
+.stage .lab { font-size: 12px; color: var(--gold); letter-spacing: .08em; font-family: var(--jp); min-height: 1.4em; }
+.stage .eq { display: flex; justify-content: center; align-items: center; gap: 10px; height: 104px; transition: gap .5s, opacity .5s, transform .5s; }
+.stage .pc { display: inline-flex; align-items: center; justify-content: center; min-width: 84px; height: 92px; padding: 0 10px; font-size: 52px;
+  border-radius: 16px; background: var(--bg); border: 1px solid var(--line); transition: transform .5s, opacity .5s; }
+.stage .pc.c { color: var(--gold); font-weight: 600; }
+.stage .pc.v { color: var(--accent); }
+.stage .op { font-size: 26px; color: var(--sub); transition: opacity .4s; }
+.stage .pc.swap { animation: pop .45s ease; }
+@keyframes pop { 0% { transform: translateY(-14px) scale(.8); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.stage .res { height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: .12; transform: scale(.7); transition: opacity .45s, transform .45s; cursor: pointer; }
+.stage .res .s { font-size: 88px; line-height: 1.25; font-weight: 700; }
+.stage .res .rd { font-size: 17px; color: var(--accent); font-family: var(--jp); }
+.stage.merged .eq { gap: 0; transform: scale(.82); }
+.stage.merged .op { opacity: 0; }
+.stage.merged .pc.c { transform: translateX(8px); } .stage.merged .pc.v { transform: translateX(-8px); }
+.stage.merged .res { opacity: 1; transform: scale(1); }
+.stage .ctl { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 6px; font-family: var(--jp); }
+.stage .ctl button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px; font-size: 16px; width: 44px; height: 44px; }
+.stage .ctl .play { width: 58px; height: 58px; font-size: 22px; background: var(--accent); color: #fff; border: 0; }
+.stage .cnt { font-size: 12px; color: var(--sub); min-width: 4.5em; }
+body.video { padding: 40px 16px; }
+body.video section.lvl { box-shadow: none; border: 0; background: transparent; }
+body.video .ctl button:not(.play), body.video .hint { display: none; }
+body.video section.lvl { zoom: 1.55; margin-top: 12vh; }
+body.video .ctl .play { visibility: hidden; }
+body.video h2 { justify-content: center; }
