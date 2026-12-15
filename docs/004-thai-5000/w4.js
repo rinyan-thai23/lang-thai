@@ -30,12 +30,19 @@
     st.log[d][k]++;
   };
 
-  let W = [], CATS = [], HAS_AUDIO = new Set(), AUDIO_DIR = 'audio/';
+  let W = [], CATS = [], HAS_AUDIO = new Set(), HAS_EX = new Set(), AUDIO_DIR = 'audio/';
   const rankOf = (i) => i + 1;
 
   // ───── 音 ─────
   const player = new Audio();
   const audioUrl = (r) => new URL(`${AUDIO_DIR}${String(r).padStart(4, '0')}.mp3`, location.href).href;
+  const exUrl = (r) => new URL(`${AUDIO_DIR}ex/${String(r).padStart(4, '0')}.mp3`, location.href).href;
+  function playEx(r) {
+    if (!HAS_EX.has(r)) return false;
+    player.src = exUrl(r);
+    player.play().catch(() => {});
+    return true;
+  }
   function play(r) {
     if (!HAS_AUDIO.has(r)) return false;
     player.src = audioUrl(r);
@@ -133,6 +140,7 @@
         </div>`;
       const c = $('#w4-card', el);
       c.onclick = (e) => {
+        if (e.target.closest('[data-ex]')) { playEx(r); return; }
         const sp = e.target.closest('[data-play]');
         if (sp) play(r);
         if (!flipped && !(sp && st.mode === 'ear')) flip();  // 「音だけ」は🔊を押しても答えは出さない
@@ -181,7 +189,7 @@
       <p class="w4-d-rd">${esc(w[1])}</p>
       <p class="w4-d-ja">${esc(w[2])}</p>
       <p class="w4-d-meta"><span>${esc(w[3])}</span><span>${esc(CATS[w[4]] || '')}</span>${w[5] ? `<span class="w4-note">${esc(w[5])}</span>` : ''}</p>
-      ${w[6] ? `<p class="w4-ex"><span lang="th">${esc(w[6])}</span><br>${esc(w[7])}</p>` : ''}`;
+      ${w[6] ? `<p class="w4-ex">${HAS_EX.has(r) ? '<button class="w4-spk" data-ex>🔊</button> ' : ''}<span lang="th">${esc(w[6])}</span><br>${esc(w[7])}</p>` : ''}`;
   }
 
   // ═════════ 一覧 ═════════
@@ -253,7 +261,10 @@
       const nx = it.nextElementSibling;
       if (nx && nx.classList.contains('w4-more')) { nx.remove(); it.classList.remove('peek'); return; }
       it.insertAdjacentHTML('afterend', `<div class="w4-more">${detail(r)}</div>`);
-      it.nextElementSibling.onclick = (ev) => { if (ev.target.closest('[data-play]')) play(r); };
+      it.nextElementSibling.onclick = (ev) => {
+        if (ev.target.closest('[data-play]')) play(r);
+        if (ev.target.closest('[data-ex]')) playEx(r);
+      };
     };
   }
 
@@ -329,7 +340,10 @@
   }
   function blockUrls(b) {
     const out = [];
-    for (let r = b * BLOCK + 1; r <= Math.min(W.length, (b + 1) * BLOCK); r++) if (HAS_AUDIO.has(r)) out.push(audioUrl(r));
+    for (let r = b * BLOCK + 1; r <= Math.min(W.length, (b + 1) * BLOCK); r++) {
+      if (HAS_AUDIO.has(r)) out.push(audioUrl(r));
+      if (HAS_EX.has(r)) out.push(exUrl(r));
+    }
     return out;
   }
   async function markSaved() {
@@ -363,7 +377,7 @@
     const root = $('#w4');
     const res = await fetch(root.dataset.src);
     const j = await res.json();
-    W = j.w; CATS = j.cats; HAS_AUDIO = new Set(j.audio || []);
+    W = j.w; CATS = j.cats; HAS_AUDIO = new Set(j.audio || []); HAS_EX = new Set(j.exaudio || []);
     for (const b of document.querySelectorAll('.w4-tabs button')) b.onclick = () => showTab(b.dataset.t);
     showTab('today');
   }

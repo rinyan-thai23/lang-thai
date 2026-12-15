@@ -1,2 +1,5 @@
 {"step": "annotate", "batches": 1, "cost": 0.0, "sec": 37}
 {"step": "annotate", "batches": 119, "cost": 1.89019, "sec": 799}
+{"step": "audio", "range": [1, 100], "ex": true, "made": 100, "cost": 0.04379, "sec": 48}
+{"step": "audio", "range": [1, 5000], "made": 5000, "cost": 2.33772, "sec": 1893}
+{"step": "audio", "range": [101, 5000], "ex": true, "made": 4900, "cost": 2.70431, "sec": 2112}

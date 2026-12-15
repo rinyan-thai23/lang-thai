@@ -78,7 +78,8 @@ def main():
 
     OUT.mkdir(parents=True, exist_ok=True)
     audio = sorted(int(p.stem) for p in (OUT / "audio").glob("*.mp3")) if (OUT / "audio").exists() else []
-    data = {"cats": CATS, "audio": audio,
+    exa = sorted(int(p.stem) for p in (OUT / "audio" / "ex").glob("*.mp3")) if (OUT / "audio" / "ex").exists() else []
+    data = {"cats": CATS, "audio": audio, "exaudio": exa,
             "w": [[r["thai"], r["reading"], r["ja"], r["pos"], CATS.index(r["theme"]), r["note"],
                    r["example_th"], r["example_ja"], round(float(r["per_million"]), 2)] for r in rows]}
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
@@ -102,7 +103,7 @@ def main():
 参考: チュラロンコン大学 Thai National Corpus 頻出5000語リスト。日本語訳・例文・読みの直しは AI（Gemini）で作成、読みの下書きは TLTK。まちがいがあるかもしれません。</p>
 """ + foot()
     (OUT / "index.html").write_text(page, encoding="utf-8")
-    print("docs/004-thai-5000/ を作りました（音声", len(audio), "語）")
+    print("docs/004-thai-5000/ を作りました（音声", len(audio), "語・例文", len(exa), "）")
 
 
 if __name__ == "__main__":
