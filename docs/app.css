@@ -307,3 +307,29 @@ a.vol.mini { padding-left: 34px; }
 a.vol.mini b { display: inline; font-size: 15px; font-weight: 500; flex: 1; min-width: 0; }
 a.vol.mini .sub { white-space: nowrap; }
 a.vol.mini::after { font-size: 18px; }
+
+/* 003 一覧: 並べ替え・ランク・出現率 */
+.sortbar { display: flex; gap: 0; margin: 18px 0 4px; background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: 3px; }
+.sortbar button { flex: 1; border: 0; background: none; color: var(--sub); font-size: 13.5px; padding: 8px 4px; border-radius: 99px; }
+.sortbar button.on { background: var(--accent); color: #fff; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .sortbar button.on { color: #14171c; } }
+.sorthint { font-size: 12px; color: var(--sub); margin: 4px 4px 0; }
+.rk { display: inline-block; font-size: 9.5px; line-height: 1.5; padding: 0 5px; border-radius: 99px; white-space: nowrap; font-weight: 600; }
+.rk.rS { background: #e64980; color: #fff; } .rk.rA { background: #f08c00; color: #fff; }
+.rk.rB { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); } .rk.rC { background: var(--hide); color: var(--sub); }
+a.lt .rk { position: absolute; right: 4px; top: 4px; font-size: 8.5px; padding: 0 4px; }
+a.lt .c { margin-top: 6px; }
+section.freq { margin-top: 30px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 16px 14px; }
+section.freq h2 { font-size: 17px; }
+section.freq p { font-size: 13.5px; }
+section.freq .src { font-size: 11.5px; color: var(--sub); }
+h3.rkh { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font-size: 13px; margin: 18px 0 6px; }
+h3.rkh .rk { font-size: 12px; padding: 1px 10px; }
+h3.rkh small { width: 100%; font-weight: normal; color: var(--sub); font-size: 12px; }
+a.fr { display: grid; grid-template-columns: 1.8em 1.6em 1fr 3.6em; align-items: center; gap: 8px; color: inherit; padding: 2px 0; }
+a.fr .k { font-size: 11px; color: var(--sub); text-align: right; }
+a.fr .c { font-size: 20px; font-weight: 600; text-align: center; }
+a.fr .fbar { height: 12px; background: var(--bg); border-radius: 6px; overflow: hidden; }
+a.fr .fbar i { display: block; height: 100%; border-radius: 6px; }
+a.fr .fbar i.rS { background: #e64980; } a.fr .fbar i.rA { background: #f08c00; } a.fr .fbar i.rB { background: var(--accent); } a.fr .fbar i.rC { background: var(--sub); }
+a.fr .p { font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; }

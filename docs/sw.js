@@ -1,5 +1,5 @@
 // 自動生成（site/build_site.py）。手で直さない。
-const CACHE = 'thai-pages-d810f80a88';
+const CACHE = 'thai-pages-c5b606b909';
 const AUDIO = 'thai-audio-v1';  // 「オフライン用に保存」した音声。更新しても消さない
 const SHELL = [
   "./",

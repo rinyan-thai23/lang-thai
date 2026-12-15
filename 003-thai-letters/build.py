@@ -24,6 +24,7 @@ sys.path.insert(0, str(HERE))
 
 from common import foot, head  # noqa: E402
 from letters import CLASS_JA, LETTERS  # noqa: E402
+from freq import FREQ, RANKS, rank  # noqa: E402
 import roman  # noqa: E402
 
 OUT = ROOT / "docs" / "003-thai-letters"
@@ -368,21 +369,63 @@ for (const t of document.querySelectorAll('.rev .tl')) t.addEventListener('click
 """ + foot()
         (OUT / f"{no:02d}.html").write_text(page, encoding="utf-8")
 
-    # 一覧ページ
+    SHORT = {"S": "必須", "A": "よく", "B": "たまに", "C": "まれ"}
+    # 一覧ページ（並べ替え: 学習順 / コーカイ順〔ก ข ฃ …〕 / 出現率順）
+    fr = {c: (k + 1, p) for k, (c, p, _) in enumerate(FREQ)}
     cards = []
     for idx, L in enumerate(LETTERS):
         ch, cls, ini, fin, name, name_ja, kind, note = L
-        cards.append(f'<a class="lt {cls}{" old" if kind == "old" else ""}" href="{idx + 1:02d}.html"><span class="n">{idx + 1}</span>'
+        fk, fp = fr[ch]
+        rk = rank(fp)
+        kokai = ord(ch) - 0x0E00
+        cards.append(f'<a class="lt {cls}{" old" if kind == "old" else ""}" href="{idx + 1:02d}.html" '
+                     f'data-o-learn="{idx + 1}" data-o-kokai="{kokai}" data-o-freq="{fk}">'
+                     f'<span class="n"></span><span class="rk r{rk[0]}" title="{rk[1]}">{SHORT[rk[0]]}</span>'
                      f'<span class="c" lang="th">{E(ch)}</span><span class="nm" lang="th">{E(name)}</span>'
                      f'<span class="s">{E(ini if ini != "ʔ" else "–")}</span></a>')
+    # 出現率の表（ランクごと）
+    mx = FREQ[0][1]
+    no_of = {L[0]: i + 1 for i, L in enumerate(LETTERS)}
+    ftab = ""
+    for code, label, low, desc in RANKS:
+        rows = [(k + 1, c, p) for k, (c, p, _) in enumerate(FREQ) if rank(p)[0] == code]
+        tot = sum(p for _, _, p in rows)
+        ftab += (f'<h3 class="rkh"><span class="rk r{code}">{label}</span>{len(rows)}字・合計 {tot:.1f}%'
+                 f'<small>{E(desc)}</small></h3>')
+        for k, c, p in rows:
+            ftab += (f'<a class="fr" href="{no_of[c]:02d}.html"><span class="k">{k}</span><span class="c" lang="th">{E(c)}</span>'
+                     f'<span class="fbar"><i class="r{code}" style="width:{max(p / mx * 100, .6):.1f}%"></i></span>'
+                     f'<span class="p">{p:.2f}%</span></a>')
     page = head("003 タイ文字 子音44字") + f"""<p class="back"><a href="../index.html">‹ 目次</a></p>
 <h1>タイ文字 子音44字</h1>
 <p class="lead">暗記しなくてOK。同じ文字に何度も出会ううちに、いつの間にか読めるようになる教材です。<br>
-よく使う文字から順に並べています。進むほど「もう習った文字」が増えて、前の単語も何度も出てきます。</p>
+「学習順」は、この教材で学ぶ順番です。進むほど「もう習った文字」が増えて、前の単語も何度も出てきます。</p>
 <div class="howto3"><b>1ページの流れ</b>　LEVEL 1〜7 で文字と母音・声調に慣れる → 8〜11 で単語 → 12〜13 で覚えた単語に1つずつ足す → 14 で眺めて復習。<br>
 <span class="cls mid">中子音</span> <span class="cls high">高子音</span> <span class="cls low">低子音</span>　グループで声調の決まり方が変わります。</div>
+<div class="sortbar" role="group" aria-label="並べ方"><button data-k="learn">学習順</button><button data-k="kokai">コーカイ順</button><button data-k="freq">出現率順</button></div>
+<p class="sorthint"></p>
 <div class="ltgrid">{"".join(cards)}</div>
+<section class="freq" id="freq"><h2>どの文字がよく出る？（出現率）</h2>
+<p>タイ語の文章に出てくる子音を数えると、かなりかたよっています。<b>上の6字（必須）だけで約半分</b>、よく出る13字を足すと<b>約9割</b>。残りの25字は合わせても1割もありません。
+まずは「必須」と「よく出る」を読めるようにすれば、ふだんの文章のほとんどの子音が読めます。「ほとんど出ない」字は、形と名前を知っていれば十分です。</p>
+<p class="src">データ：チュラロンコン大学の Thai National Corpus（タイ語コーパス）でよく使われる上位5000語を集計。よく使う言葉ほど多く数える「使用率」です（อ ย ว は母音の一部として使われる分も含む）。PyThaiNLP の tnc.word_freqs() で集計。</p>
+{ftab}</section>
 <p class="credit">新しいこと2割・くり返し8割を目安に作っています。</p>
+<script>
+(() => {{
+  const grid = document.querySelector('.ltgrid'), btns = document.querySelectorAll('.sortbar button'), hint = document.querySelector('.sorthint');
+  const HINT = {{ learn: 'この教材で学ぶ順番（よく使う字＋教えやすさ）', kokai: 'タイの辞書・学校の順番（ก ข ฃ ค …）', freq: '文章によく出る順（下に説明とデータ）' }};
+  function sort(k) {{
+    const cards = [...grid.children].sort((a, b) => a.dataset['o' + k[0].toUpperCase() + k.slice(1)] - b.dataset['o' + k[0].toUpperCase() + k.slice(1)]);
+    cards.forEach((c, i) => {{ grid.appendChild(c); c.querySelector('.n').textContent = i + 1; }});
+    btns.forEach((b) => b.classList.toggle('on', b.dataset.k === k));
+    hint.textContent = HINT[k];
+    try {{ localStorage.setItem('lt-sort', k); }} catch (_) {{}}
+  }}
+  btns.forEach((b) => b.addEventListener('click', () => sort(b.dataset.k)));
+  sort(localStorage.getItem('lt-sort') || 'learn');
+}})();
+</script>
 """ + foot()
     (OUT / "index.html").write_text(page, encoding="utf-8")
     (HERE / "output").mkdir(exist_ok=True)
