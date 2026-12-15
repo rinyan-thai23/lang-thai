@@ -333,3 +333,23 @@ a.fr .fbar { height: 12px; background: var(--bg); border-radius: 6px; overflow: 
 a.fr .fbar i { display: block; height: 100%; border-radius: 6px; }
 a.fr .fbar i.rS { background: #e64980; } a.fr .fbar i.rA { background: #f08c00; } a.fr .fbar i.rB { background: var(--accent); } a.fr .fbar i.rC { background: var(--sub); }
 a.fr .p { font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* 003 コラム */
+.colno { font-size: 11px; color: var(--gold); letter-spacing: .1em; font-weight: 700; margin: 14px 0 0; display: block; }
+section.cols { margin-top: 30px; } section.cols h2 { font-size: 17px; }
+section.cols .colno { margin: 0 0 2px; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
+.facts > div { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 6px; text-align: center; font-size: 12px; color: var(--sub); line-height: 1.5; }
+.facts b { display: block; font-size: 22px; color: var(--ink); line-height: 1.5; }
+.facts em { font-style: normal; font-size: 20px; font-weight: 700; color: #e64980; }
+.ph { color: var(--sub); opacity: .5; font-weight: 400; }
+.vr { display: grid; grid-template-columns: 1.6em 3.6em 1fr 3em; grid-template-areas: "k f bar p" "k f rd rd"; align-items: center; gap: 0 8px; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+.vr:last-child { border-bottom: 0; }
+.vr .k { grid-area: k; font-size: 11px; color: var(--sub); text-align: right; }
+.vr .vf { grid-area: f; font-size: 26px; font-weight: 700; text-align: center; line-height: 1.5; }
+.vr .fbar { grid-area: bar; height: 12px; background: var(--bg); border-radius: 6px; overflow: hidden; }
+.vr .fbar i { display: block; height: 100%; border-radius: 6px; }
+.vr .fbar i.rS { background: #e64980; } .vr .fbar i.rA { background: #f08c00; } .vr .fbar i.rB { background: var(--accent); } .vr .fbar i.rC { background: var(--sub); }
+.vr .p { grid-area: p; font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; }
+.vr .vrd { grid-area: rd; display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--accent); }
+.vr .ex { font-size: 12px; color: var(--sub); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

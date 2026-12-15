@@ -410,6 +410,9 @@ for (const t of document.querySelectorAll('.rev .tl')) t.addEventListener('click
 まずは「必須」と「よく出る」を読めるようにすれば、ふだんの文章のほとんどの子音が読めます。「ほとんど出ない」字は、形と名前を知っていれば十分です。</p>
 <p class="src">データ：チュラロンコン大学の Thai National Corpus（タイ語コーパス）でよく使われる上位5000語を集計。よく使う言葉ほど多く数える「使用率」です（อ ย ว は母音の一部として使われる分も含む）。PyThaiNLP の tnc.word_freqs() で集計。</p>
 {ftab}</section>
+<section class="cols" id="columns"><h2>コラム</h2>
+{"".join(f'<a class="vol" href="column/{fn}"><b><span class="colno">{E(no_)}</span>{E(t)}</b><span class="sub">{E(d)}</span></a>' for fn, no_, t, d in COLUMNS)}
+</section>
 <p class="credit">新しいこと2割・くり返し8割を目安に作っています。</p>
 <script>
 (() => {{
@@ -427,10 +430,70 @@ for (const t of document.querySelectorAll('.rev .tl')) t.addEventListener('click
 }})();
 </script>
 """ + foot()
+    (OUT / "column").mkdir(exist_ok=True)
+    for fn, *_ in COLUMNS:
+        n = fn[:2]
+        (OUT / "column" / fn).write_text(globals()[f"build_column_{n}"](), encoding="utf-8")
     (OUT / "index.html").write_text(page, encoding="utf-8")
     (HERE / "output").mkdir(exist_ok=True)
     (HERE / "output" / "all_items.tsv").write_text("\n".join(tsv) + "\n", encoding="utf-8")
     print("pages:", len(LETTERS), "items:", len(tsv) - 1, "known%:", ratios)
+
+
+# ── コラム（003 一覧のいちばん下から開く別ページ）。増やすときは COLUMNS に1行＋build_column_NN を書く ──
+COLUMNS = [
+    ("01-vowels.html", "コラム01", "母音の出現率ランキング", "◌า だけで5音節に1回。上位5つで約半分。"),
+]
+VREAD = {"◌า": "aa", "◌ั": "a（後ろに子音）", "◌ี": "ii", "（書かれない）": "o / a", "◌อ": "ɔɔ", "ไ◌": "ai", "◌ะ": "a",
+         "◌ิ": "i", "ใ◌": "ai", "แ◌": "ɛɛ", "◌ู": "uu", "◌ัว": "ua", "◌ุ": "u", "◌ำ": "am", "เ◌": "ee", "เ◌็": "e（後ろに子音）",
+         "เ◌ือ": "ɯa", "◌ึ": "ɯ", "เ◌า": "aw", "◌ือ": "ɯɯ", "เ◌อ": "əə", "เ◌ีย": "ia", "โ◌": "oo", "แ◌ะ": "ɛ",
+         "◌็": "ɔ（ก็ だけ）", "เ◌าะ": "ɔ", "ฤ": "rɯ / ri", "แ◌็": "ɛ（後ろに子音）", "โ◌ะ": "o", "เ◌ะ": "e"}
+VRANKS = [("S", "必須", 4.0, "この9つで母音の約3分の2"), ("A", "よく出る", 1.5, "看板や文章でふつうに見る"),
+          ("B", "たまに", 0.3, "決まった単語で出てくる"), ("C", "まれ", 0.0, "形だけ知っていればOK")]
+
+
+def vform(f: str) -> str:
+    return E(f)  # ◌ を別の span にすると上下の記号が離れてしまうので、そのまま
+
+
+def build_column_01() -> str:
+    data = json.loads((HERE / "data" / "vowel_freq.json").read_text(encoding="utf-8"))
+    mx = data[0][1]
+    top5 = sum(x[1] for x in data[:5])
+    e_sum = sum(x[1] for x in data if x[0].startswith("เ"))
+    e_n = len([x for x in data if x[0].startswith("เ")])
+    body = ""
+    k = 0
+    for code, label, low, desc in VRANKS:
+        rows = [x for x in data if next(r for r in VRANKS if x[1] >= r[2])[0] == code]
+        body += (f'<h3 class="rkh"><span class="rk r{code}">{label}</span>{len(rows)}種類・合計 {sum(x[1] for x in rows):.1f}%'
+                 f'<small>{E(desc)}</small></h3>')
+        for f, pct, ex in rows:
+            k += 1
+            body += (f'<div class="vr"><span class="k">{k}</span><span class="vf" lang="th">{vform(f)}</span>'
+                     f'<span class="vrd">{E(VREAD.get(f, ""))}<span class="ex" lang="th">{E("・".join(ex[:3]))}</span></span><span class="fbar"><i class="r{code}" style="width:{max(pct / mx * 100, .6):.1f}%"></i></span>'
+                     f'<span class="p">{pct:.{1 if pct >= 1 else 2}f}%</span></div>')
+    return head("コラム01 母音の出現率ランキング", root="../../") + f"""<p class="back"><a href="../index.html#columns">‹ タイ文字 子音44字</a></p>
+<p class="colno">コラム01</p>
+<h1>母音の出現率ランキング</h1>
+<p class="lead">子音のつぎは母音。タイ語の文章で、どの母音の形がよく出るのかを数えてみました。</p>
+<div class="facts">
+<div><b lang="th">{vform("◌า")}</b><span>だけで<br><em>{data[0][1]:.0f}%</em>（5音節に1回）</span></div>
+<div><b>上位5つ</b><span>で<br><em>{top5:.0f}%</em>（約半分）</span></div>
+<div><b lang="th">เ{vform("◌")}…</b><span>の仲間{e_n}種類で<br><em>{e_sum:.0f}%</em></span></div>
+</div>
+<section class="freq"><h2>わかったこと</h2>
+<p><b>1. ◌า が圧倒的。</b>การ・ว่า・มา・ความ … 看板でもいちばん目にする形です。まず「◌า＝アー」を一瞬で読めるように。</p>
+<p><b>2. ◌ั と ◌ี が続く。</b>◌ั は「ア（後ろに子音がくる）」、◌ี は「イー」。上の3つだけで約37%。</p>
+<p><b>3. 母音が書かれない音節が6%。</b>คน（khon）、ผม（phǒm）のように、子音だけ並んでいたら間に「o」（ときどき「a」）をはさんで読みます。</p>
+<p><b>4. เ は「前につく目印」。</b>เ のあとに何がつくかで音が8通りに変わります（เ◌ เ◌็ เ◌ือ เ◌า เ◌อ เ◌ีย …）。เ を見たら、子音の上や後ろまでセットで見るのがコツ。</p>
+<p><b>5. ไ と ใ は同じ「アイ」。</b>合わせると約9%。ใ はよく使う20語ぐらいだけ（ใน ให้ ใช้ …）、あとは全部 ไ。</p>
+</section>
+<section class="freq"><h2>ランキング（全{len(data)}種類）</h2>
+<p class="src">◌ は子音が入る場所。読みは目安。右は例の単語。</p>
+{body}</section>
+<p class="src">データ：チュラロンコン大学の Thai National Corpus（タイ語コーパス）でよく使われる上位5000語（子音のランキングと同じ）。よく使う言葉ほど多く数える「使用率」です。音節は tltk で区切り、母音の形はつづりから判定しました（目安。ขวด・สวย の ว は ◌ัว の仲間として数えています）。</p>
+""" + foot()
 
 
 if __name__ == "__main__":
