@@ -23,14 +23,16 @@ from common import duration, foot, head
 HERE = Path(__file__).resolve().parent
 DOCS = HERE.parent / "docs"
 
-# 目次: (見出し, [ページ, ...])。ページ名は <title>、話数・長さは <audio> から自動。
+# 目次: (見出し, [ページ, ...]) または (見出し, {小見出し: [ページ]})。ページ名は <title>、話数・長さは <audio> から自動。
 DRAMA = "002-thai-word-story-tts/"
 CATALOG = [
     ("001 フレーズ300", ["001-phrase300/phrases.html"]),
-    ("002 単語ストーリー（音声ドラマ）・初級〜中級",
-     [DRAMA + "drama.html"] + [f"{DRAMA}drama_m{i}.html" for i in range(1, 8)]),
-    ("002 単語ストーリー（音声ドラマ）・上級",
-     [f"{DRAMA}drama_a{i}.html" for i in range(1, 11)]),
+    # (見出し, {小見出し: [ページ]}) の形にすると、1枚のカードに短い行で並ぶ
+    ("002 音声ドラマ", {
+        "初級": [DRAMA + "drama.html"],
+        "中級": [f"{DRAMA}drama_m{i}.html" for i in range(1, 8)],
+        "上級": [f"{DRAMA}drama_a{i}.html" for i in range(1, 11)],
+    }),
     ("003 タイ文字（子音44字）", ["003-thai-letters/index.html"]),
 ]
 
@@ -151,22 +153,36 @@ def page_info(rel: str) -> dict:
     return {"title": html.unescape(title), "audios": audios, "minutes": round(total / 60)}
 
 
+def length_of(mins: int) -> str:
+    return f"{mins // 60}時間{mins % 60}分" if mins >= 60 else f"{mins}分"
+
+
 def build_index() -> str:
     e = html.escape
     parts = []
     for sec, pages in CATALOG:
         parts.append(f'<h2 class="sec">{e(sec)}</h2>')
+        if isinstance(pages, dict):  # まとめ表示: 1枚のカードに短い行
+            parts.append('<div class="grp">')
+            for label, rels in pages.items():
+                parts.append(f'<div class="gl">{e(label)}</div>')
+                for rel in rels:
+                    info = page_info(rel)
+                    name = re.sub(r"^(初級|中級|上級)ドラマ", "", info["title"])
+                    parts.append(
+                        f'<a class="vol mini" href="{e(rel)}" data-audios="{e(",".join(info["audios"]))}">'
+                        f'<b>{e(name)}</b><span class="sub">{length_of(info["minutes"])}</span></a>')
+            parts.append('</div>')
+            continue
         for rel in pages:
             info = page_info(rel)
             n = len(info["audios"])
-            mins = info["minutes"]
-            length = f"{mins // 60}時間{mins % 60}分" if mins >= 60 else f"{mins}分"
+            length = length_of(info["minutes"])
             sub = (f"全{n}話・計{length}" if n > 1 else f"音声{length}") if n else "テキスト"
             parts.append(
                 f'<a class="vol" href="{e(rel)}" data-audios="{e(",".join(info["audios"]))}">'
                 f'<b>{e(info["title"])}</b><span class="sub">{sub}</span></a>')
     return head("タイ語リスニング", root="") + f"""<header class="brand"><img src="icons/icon-192.png" alt=""><h1>タイ語リスニング<small><span lang="th">ฟังภาษาไทยทุกวัน</span> ・ 毎日すこしずつ</small></h1></header>
-<div id="resume"></div>
 {chr(10).join(parts)}
 <details class="howto"><summary>使い方</summary>
 <p>・<b>ホーム画面に追加</b>するとアプリになります（iPhone: Safariの共有ボタン →「ホーム画面に追加」）。</p>
