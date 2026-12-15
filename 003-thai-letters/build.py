@@ -10,6 +10,8 @@ LEVEL 1〜7（母音・声調の練習）と LEVEL 14（眺める復習）は自
 その後 python3 site/build_site.py で目次と sw.js を更新。
 """
 import html
+import json
+import shutil
 import re
 import sys
 import unicodedata
@@ -131,13 +133,21 @@ def known_ratio(texts, learned) -> int:
     return round(100 * sum(c in learned for c in cs) / len(cs)) if cs else 100
 
 
+AMAP = {}  # このページの音声: タイ語 → "audio/NN/xxx.mp3"
+
+
+def snd(th: str) -> str:
+    a = AMAP.get(th)
+    return f' data-a="{E(a)}"' if a else ""
+
+
 def tile(th: str, rd: str, ja: str, learned, focus, big=False) -> str:
-    return (f'<div class="tl{" big" if big else ""}"><span class="t" lang="th">{mark(th, learned, focus)}</span>'
+    return (f'<div class="tl{" big" if big else ""}{" snd" if th in AMAP else ""}"{snd(th)}><span class="t" lang="th">{mark(th, learned, focus)}</span>'
             f'<span class="rd">{E(rd)}</span>{f"<span class=ja>{E(ja)}</span>" if ja else ""}</div>')
 
 
 def row(it, learned, focus) -> str:
-    return (f'<div class="wr"><span class="t" lang="th">{mark(it["th"], learned, focus)}</span>'
+    return (f'<div class="wr{" snd" if it["th"] in AMAP else ""}"{snd(it["th"])}><span class="t" lang="th">{mark(it["th"], learned, focus)}</span>'
             f'<span class="rd">{E(it["rd"])}</span><span class="ja">{E(it["ja"])}</span></div>')
 
 
@@ -215,6 +225,39 @@ def drills(idx: int, learned: set) -> list:
     return secs
 
 
+def combo(idx: int) -> str:
+    """音声に合わせて「子音 ＋ 母音 ＝ 音節」が合体するアニメ（音声があるページだけ）。"""
+    ch, cls, ini, fin, name, name_ja, kind, note = LETTERS[idx]
+    seq = []
+
+    def add(lab, c, v, s_, rd):
+        seq.append({"lab": lab, "c": c, "v": v, "s": s_, "rd": rd, "a": AMAP.get(s_, "")})
+    for p, v in LONG[:7]:
+        add("母音（長い）", ch, p.replace("X", "◌"), syl(ch, p), rom(ini, v, base_tone(cls, True)))
+    for sp, sv, lp, lv in PAIRS:
+        add("短い母音", ch, sp.replace("X", "◌"), syl(ch, sp), rom(ini, sv, base_tone(cls, False, True)))
+        add("長い母音", ch, lp.replace("X", "◌"), syl(ch, lp), rom(ini, lv, base_tone(cls, True)))
+    for p, v in DIPH:
+        add("二重母音", ch, p.replace("X", "◌"), syl(ch, p), rom(ini, v, base_tone(cls, True)))
+    for p, v in SPECIAL:
+        add("特別な母音", ch, p.replace("X", "◌"), syl(ch, p), rom(ini, v, base_tone(cls, True)))
+    marks = {"mid": [("่", "L"), ("้", "F"), ("๊", "H"), ("๋", "R")], "high": [("่", "L"), ("้", "F")],
+             "low": [("่", "F"), ("้", "H")]}[cls]
+    for mk, t in marks:
+        add("声調", ch + "า", "◌" + mk, ch + mk + "า", rom(ini, "aa", t) + "  " + TONE_JA[t].split("（")[0])
+    seq = [x for x in seq if x["a"]]
+    if not seq:
+        return ""
+    data = json.dumps(seq, ensure_ascii=False).replace("</", "<\\/")
+    return f"""<section class="lvl" id="combo"><h2><span class="no">LISTEN</span>音と文字の合体</h2>
+<p class="hint">子音と母音が、音に合わせてくっつきます。▶ を押したら、あとは眺めて聞くだけ。</p>
+<div class="stage" lang="th"><div class="lab"></div>
+<div class="eq"><span class="pc c"></span><span class="op">＋</span><span class="pc v"></span></div>
+<div class="res"><span class="s"></span><span class="rd"></span></div>
+<div class="ctl"><button class="prev" aria-label="前">⏮</button><button class="play" aria-label="再生">▶</button><button class="next" aria-label="次">⏭</button><span class="cnt"></span></div></div>
+<script type="application/json" id="combo-data">{data}</script></section>"""
+
+
 def nav(idx: int) -> str:
     a = f'<a href="{idx:02d}.html">‹ {E(LETTERS[idx - 1][0])}</a>' if idx > 0 else "<span></span>"
     b = f'<a href="{idx + 2:02d}.html">{E(LETTERS[idx + 1][0])} ›</a>' if idx < 43 else "<span></span>"
@@ -223,6 +266,7 @@ def nav(idx: int) -> str:
 
 def build() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(HERE / "letters.js", OUT / "letters.js")
     history = []      # これまでのページの (no, item)
     tsv = ["no\tletter\tlevel\tthai\treading\tjapanese"]
     ratios = []
@@ -231,7 +275,14 @@ def build() -> None:
         learned = {x[0] for x in LETTERS[:idx + 1]}
         no = idx + 1
         blocks = parse(HERE / "lessons" / f"{no:02d}.txt")
+        AMAP.clear()
+        mp = OUT / "audio" / f"{no:02d}" / "map.json"
+        if mp.exists():
+            AMAP.update({k: f"audio/{no:02d}/{v}" for k, v in json.loads(mp.read_text(encoding="utf-8")).items()})
         secs = drills(idx, learned)
+        cb = combo(idx)
+        if cb:
+            secs.insert(1, cb)
         page_items = []
         lv12 = []
         for b in blocks:
@@ -261,7 +312,7 @@ def build() -> None:
             # LEVEL 13 より前に置く
             pos = next((k for k, s in enumerate(secs) if 'id="lv13"' in s), len(secs))
             secs.insert(pos, level(12, body))
-        secs.sort(key=lambda s: int(re.search(r'id="lv(\d+)"', s).group(1)))
+        secs.sort(key=lambda s: int(m.group(1)) if (m := re.search(r'id="lv(\d+)"', s)) else 1)
         # LEVEL 14: このページの単語 ＋ 前のページで出た「今の文字を含む言葉」 ＋ 前の言葉いくつか
         if kind != "old" and (page_items or idx > 0):
             words = [it for lv, it in page_items if lv in (8, 9, 10, 11)]
@@ -293,7 +344,7 @@ def build() -> None:
         history += [(no, it) for lv, it in page_items if lv != 13]
 
         learned_line = "".join(f'<span class="{"f" if x[0] == ch else ""}">{E(x[0])}</span>' for x in LETTERS[:idx + 1])
-        jump = "".join(f'<a href="#lv{n}">{n}</a>' for n in sorted(int(x) for x in re.findall(r'id="lv(\d+)"', "".join(secs))))
+        jump = ('<a href="#combo">▶</a>' if cb else "") + "".join(f'<a href="#lv{n}">{n}</a>' for n in sorted(int(x) for x in re.findall(r'id="lv(\d+)"', "".join(secs))))
         stat = f'<p class="stat">このページの単語に出てくる子音のうち <b>{ratio}%</b> はもう習った文字です。</p>' if texts else ""
         page = head(f"{no:02d} {ch}（{syl(ch, 'Xอ')} {name}）") + f"""<p class="back"><a href="index.html">‹ 子音の一覧</a></p>
 <div class="lhead"><span class="num">{no} / 44</span><span class="cls {cls}">{CLASS_JA[cls]}</span></div>
@@ -310,6 +361,7 @@ for (const cb of document.querySelectorAll('input.hide')) {{
 }}
 for (const t of document.querySelectorAll('.rev .tl')) t.addEventListener('click', () => t.classList.toggle('show'));
 </script>
+<script src="letters.js" defer></script>
 <p class="credit">読みは目安です（平声＝記号なし、à 低声、â 下声、á 高声、ǎ 上声。aa のように2文字は長い母音）。</p>
 """ + foot()
         (OUT / f"{no:02d}.html").write_text(page, encoding="utf-8")
