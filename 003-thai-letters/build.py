@@ -516,6 +516,10 @@ def build_column_02() -> str:
         if mp.exists():
             for k, v in json.loads(mp.read_text(encoding="utf-8")).items():
                 amap.setdefault(k, f"../audio/{n:02d}/{v}")
+    mp = OUT / "audio" / "col02" / "map.json"     # TOP30 で足りなかった語（tools/gen_words.py）
+    if mp.exists():
+        for k, v in json.loads(mp.read_text(encoding="utf-8")).items():
+            amap.setdefault(k, f"../audio/col02/{v}")
 
     def wrow(k, w, extra):
         a = amap.get(w)
@@ -536,6 +540,19 @@ def build_column_02() -> str:
         cum += p
         rows += wrow(i + 1, w, f"{cum:.0f}%")
     c100 = sum(p for _, p, _ in tw[:100])
+    from words_combo import word_cards
+    wseq = []
+    for i, (w, p, _) in enumerate(tw[:30]):
+        cards, mask = word_cards(w)
+        wseq.append({"lab": f"TOP {i + 1}", "cards": cards, "mask": mask, "s": w,
+                     "rd": roman.word(w) + "  " + WMEAN.get(w, ""), "a": amap.get(w, "")})
+    wdata = json.dumps(wseq, ensure_ascii=False).replace("</", "<\\/")
+    stage = f"""<p class="hint"><b class="kc">子音</b>・<b class="kv">母音</b>・<b class="kt">声調記号</b> が、音に合わせて1つの単語にくっつきます。▶ で TOP1 から30まで自動で流れます。「⛶ 大きく」で画面いっぱいに。</p>
+<div class="stage" lang="th"><div class="top"><span class="lab"></span><button class="full" lang="ja">⛶ 大きく</button></div>
+<div class="box"><span class="pc c"></span><span class="op">+</span><span class="pc v"></span><span class="s"></span></div>
+<div class="rd" lang="ja"></div>
+<div class="ctl"><button class="prev" aria-label="前">⏮</button><button class="play" aria-label="再生">▶</button><button class="next" aria-label="次">⏭</button><span class="cnt"></span></div></div>
+<script type="application/json" id="combo-data">{wdata}</script>"""
     SC, SV = set("นรอกงม"), {"◌า", "◌ั", "◌ี", "（書かれない）", "◌อ", "ไ◌", "◌ะ", "◌ิ", "ใ◌", "◌่", "◌้"}
     starter = [w for w, p, s in tw if set(s) <= SC | SV][:20]
     srows = "".join(wrow(i + 1, w, "") for i, w in enumerate(starter))
@@ -560,6 +577,7 @@ def build_column_02() -> str:
 <div class="wl2">{srows}</div>
 </section>
 <section class="freq"><h2>③ これだけは読めるようになっとけ！単語 TOP30</h2>
+{stage}
 <p>タイ語の文章に出てくる単語の数で数えると、<b>上の10語で{sum(p for _, p, _ in tw[:10]):.0f}%、30語で{sum(p for _, p, _ in tw[:30]):.0f}%、100語で{c100:.0f}%</b>。看板や文章の3分の1は、この30語です。形で覚えてしまうのが近道。右の％は「ここまで読めると文章の何％か」。🔊 はタップで音声。</p>
 <div class="wl2">{rows}</div>
 </section>

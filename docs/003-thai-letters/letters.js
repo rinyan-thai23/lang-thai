@@ -36,6 +36,29 @@
     const top = [...syl.replace(MARKS, '')].map((ch) => `<span class="${ch === cons ? 'c' : 'x'}">${esc(ch)}</span>`).join('');
     return `<span class="l t">${esc(syl)}</span><span class="l v">${esc(syl.replace(/[่-๋]/g, ''))}</span><span class="l">${top}</span>`;
   }
+  // 単語用：1文字ずつの種類（c/v/t/x）で色分け。下=灰 / ピンク(์抜き) / 藍(声調も抜き) / 上=字だけ（種類の色）
+  function colorMask(w, mask) {
+    const cs = [...w], ms = [...mask];
+    const pick = (f) => cs.filter((ch, j) => f(ch, ms[j])).join('');
+    const top = cs.map((ch, j) => (/[ัิ-ฺ็-๎]/.test(ch) ? '' : `<span class="${{ c: 'c', v: 'vv', x: 'g' }[ms[j]] || 'x'}">${esc(ch)}</span>`)).join('');
+    return `<span class="l g">${esc(w)}</span><span class="l t">${esc(pick((ch) => ch !== '์'))}</span>` +
+      `<span class="l v">${esc(pick((ch) => ch !== '์' && !TONE.test(ch)))}</span><span class="l">${top}</span>`;
+  }
+  let CARDS = null;
+  function fit(el, max) {          // はみ出すときだけ字を小さく
+    el.style.fontSize = '';
+    const w = el.offsetWidth;
+    if (w > max) el.style.fontSize = `${parseFloat(getComputedStyle(el).fontSize) * max / w}px`;
+  }
+  function showCards(it) {
+    if (!CARDS) { CARDS = document.createElement('span'); CARDS.className = 'cards'; $('.box').appendChild(CARDS); }
+    CARDS.innerHTML = it.cards.map((c, j) => (c.k === 'sep' ? '<i class="sep"></i>' :
+      `${j && it.cards[j - 1].k !== 'sep' ? '<i>+</i>' : ''}<b class="k${c.k}" style="animation-delay:${j * 60}ms">${esc(c.t)}</b>`)).join('');
+    const W = $('.box').clientWidth * .94;
+    fit(CARDS, W);
+    S.innerHTML = colorMask(it.s, it.mask);
+    fit(S, W);
+  }
   function setCard(el, txt) {
     if (el.textContent === txt) return;
     el.textContent = txt;
@@ -44,22 +67,27 @@
   async function show(k, withSound) {
     const my = ++token;
     const it = seq[k];
-    const cons = [...it.c].find((x) => CONS.test(x));
+    const multi = !!it.cards;
+    stage.classList.toggle('multi', multi);
     CNT.textContent = `${k + 1} / ${seq.length}`;
     LAB.textContent = it.lab;
     stage.classList.add('reset'); stage.classList.remove('merged'); void stage.offsetWidth; stage.classList.remove('reset');
-    const toneCard = it.lab === '声調';
-    V.classList.toggle('tone', toneCard);
-    setCard(C, it.c); setCard(V, it.v);
-    if (toneCard) C.innerHTML = `<span class="s" style="position:static;opacity:1;transform:none;font-size:1em;font-weight:600">${colorize(it.c, cons)}</span>`;
-    // カードの幅に合わせて左右に離す（真ん中に小さな＋）
-    const gap = parseFloat(getComputedStyle(S).fontSize) * .12 || 16;
-    stage.style.setProperty('--cx', `${-(C.offsetWidth / 2 + gap)}px`);
-    stage.style.setProperty('--vx', `${V.offsetWidth / 2 + gap}px`);
-    S.innerHTML = colorize(it.s, cons);
+    if (multi) showCards(it);
+    else {
+      const cons = [...it.c].find((x) => CONS.test(x));
+      const toneCard = it.lab === '声調';
+      V.classList.toggle('tone', toneCard);
+      setCard(C, it.c); setCard(V, it.v);
+      if (toneCard) C.innerHTML = `<span class="s" style="position:static;opacity:1;transform:none;font-size:1em;font-weight:600">${colorize(it.c, cons)}</span>`;
+      // カードの幅に合わせて左右に離す（真ん中に小さな＋）
+      const gap = parseFloat(getComputedStyle(S).fontSize) * .12 || 16;
+      stage.style.setProperty('--cx', `${-(C.offsetWidth / 2 + gap)}px`);
+      stage.style.setProperty('--vx', `${V.offsetWidth / 2 + gap}px`);
+      S.innerHTML = colorize(it.s, cons);
+    }
     const [rd, ...rest] = it.rd.split('  ');
     R.innerHTML = esc(rd) + (rest.length ? `<small>${esc(rest.join(' '))}</small>` : '');
-    await wait(run ? 1000 : 600);
+    await wait(multi ? (run ? 1500 : 1100) : (run ? 1000 : 600));
     if (my !== token) return;
     stage.classList.add('merged');          // くっつく（音と同時）
     if (withSound && it.a) {
@@ -83,6 +111,7 @@
   function setBig(on) {
     stage.classList.toggle('big', on); document.body.classList.toggle('lock', on);
     FULL.textContent = on ? '✕ もどす' : '⛶ 大きく';
+    if (seq[i] && seq[i].cards) showCards(seq[i]);   // 大きさが変わったので字の大きさを合わせ直す
   }
   FULL.addEventListener('click', () => setBig(!stage.classList.contains('big')));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setBig(false); });

@@ -367,3 +367,16 @@ section.cols .colno { margin: 0 0 2px; }
 .wr2 .ja { font-size: 12.5px; }
 .wr2 .p { font-size: 12px; color: var(--sub); text-align: right; }
 .wr2.snd .t::after { content: " 🔊"; font-size: 11px; opacity: .45; vertical-align: middle; font-weight: 400; }
+/* 003 単語の合体アニメ（カードが2枚以上） */
+.stage.multi .pc, .stage.multi .op { display: none; }
+.stage .cards { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: .14em;
+  white-space: nowrap; font-size: calc(var(--fs) * .42); line-height: 1.3; transition: transform .45s cubic-bezier(.4,0,.2,1), opacity .45s, gap .45s; }
+.stage:not(.multi) .cards { display: none; }
+.stage .cards b { font-weight: 600; padding: 0 .1em; border-radius: .16em; background: var(--card); animation: flyin .5s cubic-bezier(.2,.8,.2,1) both; }
+.stage .cards i { font-style: normal; font-size: .38em; color: var(--sub); transition: opacity .3s; }
+.stage .cards i.sep { width: .3em; }
+.stage .cards .kc { color: var(--gold); } .stage .cards .kv { color: var(--accent); } .stage .cards .kt { color: #e64980; } .stage .cards .kx { color: #9aa0a6; }
+.stage.merged .cards { transform: translate(-50%, -50%) scale(.55); opacity: 0; gap: 0; }
+.stage.merged .cards i { opacity: 0; }
+.stage.reset .cards { transition: none; }
+.stage .s .g { color: #9aa0a6; } .stage .s .vv { color: var(--accent); }
