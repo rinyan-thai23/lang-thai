@@ -443,6 +443,7 @@ for (const t of document.querySelectorAll('.rev .tl')) t.addEventListener('click
 # ── コラム（003 一覧のいちばん下から開く別ページ）。増やすときは COLUMNS に1行＋build_column_NN を書く ──
 COLUMNS = [
     ("01-vowels.html", "コラム01", "母音の出現率ランキング", "◌า だけで5音節に1回。上位5つで約半分。"),
+    ("02-read-first.html", "コラム02", "これだけは読めるようになっとけ！", "字を1つ覚えるごとに何％読める？ 30語で文章の3割。"),
 ]
 VREAD = {"◌า": "aa", "◌ั": "a（後ろに子音）", "◌ี": "ii", "（書かれない）": "o / a", "◌อ": "ɔɔ", "ไ◌": "ai", "◌ะ": "a",
          "◌ิ": "i", "ใ◌": "ai", "แ◌": "ɛɛ", "◌ู": "uu", "◌ัว": "ua", "◌ุ": "u", "◌ำ": "am", "เ◌": "ee", "เ◌็": "e（後ろに子音）",
@@ -493,6 +494,77 @@ def build_column_01() -> str:
 <p class="src">◌ は子音が入る場所。読みは目安。右は例の単語。</p>
 {body}</section>
 <p class="src">データ：チュラロンコン大学の Thai National Corpus（タイ語コーパス）でよく使われる上位5000語（子音のランキングと同じ）。よく使う言葉ほど多く数える「使用率」です。音節は tltk で区切り、母音の形はつづりから判定しました（目安。ขวด・สวย の ว は ◌ัว の仲間として数えています）。</p>
+""" + foot()
+
+WMEAN = {"ที่": "〜で・場所・〜するところの", "การ": "〜すること（名詞を作る）", "เป็น": "〜である", "ใน": "〜の中", "ของ": "〜の・もの",
+         "มี": "ある・持っている", "จะ": "〜するつもり（未来）", "และ": "そして・〜と", "ไม่": "〜ない", "ได้": "できる・得る",
+         "ให้": "あげる・〜させる", "ว่า": "〜と（言う・思う）", "ไป": "行く", "มา": "来る", "ก็": "〜も・それなら",
+         "ความ": "〜さ（名詞を作る）", "คน": "人", "กับ": "〜と（いっしょに）", "แล้ว": "もう〜した・それから", "อยู่": "いる・ある",
+         "หรือ": "または", "จาก": "〜から", "กัน": "おたがい・いっしょに", "นี้": "この", "แต่": "でも",
+         "อย่าง": "〜のような・種類", "ต้อง": "〜しなければ", "ด้วย": "〜も・〜で", "ขึ้น": "上がる・乗る", "เขา": "彼・彼女",
+         "นั้น": "その・あの", "มาก": "とても", "อีก": "また・もっと", "ออก": "出る", "มัน": "それ", "อะไร": "何",
+         "ก่อน": "先に・前に", "งาน": "仕事", "นะ": "〜ね", "นี่": "これ", "มอง": "見る", "อัน": "〜個・もの", "น่า": "〜したくなる",
+         "กิน": "食べる", "นัก": "〜する人（専門家）", "รัก": "愛する"}
+
+
+def build_column_02() -> str:
+    d = json.loads((HERE / "data" / "coverage.json").read_text(encoding="utf-8"))
+    steps, tw = d["steps"], d["top_word"]
+    amap = {}
+    for n in range(1, 45):
+        mp = OUT / "audio" / f"{n:02d}" / "map.json"
+        if mp.exists():
+            for k, v in json.loads(mp.read_text(encoding="utf-8")).items():
+                amap.setdefault(k, f"../audio/{n:02d}/{v}")
+
+    def wrow(k, w, extra):
+        a = amap.get(w)
+        return (f'<div class="wr2{" snd" if a else ""}"{f' data-a="{E(a)}"' if a else ""}><span class="k">{k}</span>'
+                f'<span class="t" lang="th">{E(w)}</span><span class="m"><span class="rd">{E(roman.word(w))}</span>'
+                f'<span class="ja">{E(WMEAN.get(w, ""))}</span></span><span class="p">{extra}</span></div>')
+    # レベル上げ（何字で何％）
+    lv = ""
+    marks = [10, 20, 28, 30, 39, 40, 50, 60, len(steps)]
+    for n in sorted(set(marks)):
+        sym, cs, cw, _ = steps[n - 1]
+        lv += (f'<div class="lvrow"><span class="lvn">{n}字</span><span class="fbar"><i class="rS" style="width:{cs:.0f}%"></i></span>'
+               f'<span class="p">{cs:.0f}%</span></div>')
+    order = " ".join(f'<span lang="th">{E(x[0])}</span>' for x in steps[:30])
+    # 上位30語
+    cum, rows = 0.0, ""
+    for i, (w, p, _) in enumerate(tw[:30]):
+        cum += p
+        rows += wrow(i + 1, w, f"{cum:.0f}%")
+    c100 = sum(p for _, p, _ in tw[:100])
+    SC, SV = set("นรอกงม"), {"◌า", "◌ั", "◌ี", "（書かれない）", "◌อ", "ไ◌", "◌ะ", "◌ิ", "ใ◌", "◌่", "◌้"}
+    starter = [w for w, p, s in tw if set(s) <= SC | SV][:20]
+    srows = "".join(wrow(i + 1, w, "") for i, w in enumerate(starter))
+    pk = d["packs"]
+    return head("コラム02 これだけは読めるようになっとけ！", root="../../") + f"""<p class="back"><a href="../index.html#columns">‹ タイ文字 子音44字</a></p>
+<p class="colno">コラム02</p>
+<h1>これだけは読めるようになっとけ！</h1>
+<p class="lead">子音と母音のランキングを組み合わせて、「どの字から覚えると、どれだけ読めるようになるか」を計算しました。ゲームでいうと、レベル上げの最短ルートです。</p>
+<div class="facts">
+<div><b>{steps[27][0] and 28}字</b><span>で<br><em>50%</em>の音節</span></div>
+<div><b>50字</b><span>で<br><em>{steps[49][1]:.0f}%</em>の音節</span></div>
+<div><b>30語</b><span>で文章の<br><em>{sum(p for _, p, _ in tw[:30]):.0f}%</em></span></div>
+</div>
+<section class="freq"><h2>① 字を覚えるほど、読める音節が増える</h2>
+<p>子音・母音の形・声調記号をまぜて「よく出る順」に1つずつ覚えていくと、読める音節（文字のかたまり）がこう増えます。<b>最初の10字ではほとんど読めない</b>のに、<b>20字をこえたあたりから一気に</b>増えるのがポイント。子音と母音がそろって、はじめて読めるからです。</p>
+{lv}
+<p class="src">覚える順（最初の30字）：{order} …</p>
+</section>
+<section class="freq"><h2>② 必須だけで、どこまで読める？</h2>
+<p>必須の子音6字（น ร อ ก ง ม）＋必須の母音9つだけだと、読める音節は <b>{pk["必須子音6＋必須母音9"][1]:.0f}%</b>。声調記号 ◌่ ◌้ を足すと <b>{pk["＋声調記号2"][1]:.0f}%</b>、さらに「よく出る」子音13字を足すと <b>{pk["＋よく出る子音13"][1]:.0f}%</b>。<br>子音は<b>必須6字だけでは足りない</b>。ท ด ย ล ห … の「よく出る」組まで行くと、半分読めるようになります。</p>
+<p class="hint">必須だけで読める単語（よく出る順）</p>
+<div class="wl2">{srows}</div>
+</section>
+<section class="freq"><h2>③ これだけは読めるようになっとけ！単語 TOP30</h2>
+<p>タイ語の文章に出てくる単語の数で数えると、<b>上の10語で{sum(p for _, p, _ in tw[:10]):.0f}%、30語で{sum(p for _, p, _ in tw[:30]):.0f}%、100語で{c100:.0f}%</b>。看板や文章の3分の1は、この30語です。形で覚えてしまうのが近道。右の％は「ここまで読めると文章の何％か」。🔊 はタップで音声。</p>
+<div class="wl2">{rows}</div>
+</section>
+<p class="src">データ：チュラロンコン大学の Thai National Corpus（タイ語コーパス）の上位5000語。よく使う言葉ほど多く数える「使用率」です。音節は tltk で区切り、母音の形はつづりから判定（目安）。อ ย ว が母音の一部のときは子音として数えていません。</p>
+<script src="../letters.js" defer></script>
 """ + foot()
 
 
