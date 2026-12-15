@@ -34,6 +34,7 @@ CATALOG = [
         "上級": [f"{DRAMA}drama_a{i}.html" for i in range(1, 11)],
     }),
     ("003 タイ文字（子音44字）", ["003-thai-letters/index.html"]),
+    ("004 単語帳（頻出5000語）", ["004-thai-5000/index.html"]),
 ]
 
 MANIFEST = {
