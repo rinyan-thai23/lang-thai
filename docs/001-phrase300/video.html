@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>フレーズ300 動画モード</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="タイ語">
+<link rel="stylesheet" href="../app.css">
+<style>/* 001 フレーズ300 動画モード（1画面で見続ける） */
+html, body { height: 100%; }
+body.vm { margin: 0; padding: 0; max-width: none; background: #101318; color: #eceae4;
+  font-family: var(--jp); overflow: hidden; overscroll-behavior: none; }
+.vm [hidden] { display: none !important; }
+.vm * { user-select: none; -webkit-user-select: none; }
+#vm { position: fixed; inset: 0; display: flex; flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.vm-top { display: flex; align-items: center; gap: 8px; padding: 10px 12px 4px; font-size: 14px; }
+.vm-top a { color: #9aa0aa; text-decoration: none; padding: 6px 4px; }
+.vm-lv { display: flex; gap: 4px; margin-left: auto; }
+.vm-lv button { background: #1c2028; color: #9aa0aa; border: 1px solid #2c313b; border-radius: 999px;
+  padding: 6px 12px; font: inherit; font-size: 13px; }
+.vm-lv button.on { background: #3b5bdb; border-color: #3b5bdb; color: #fff; }
+.vm-meta { display: flex; justify-content: space-between; padding: 6px 16px 0; color: #9aa0aa; font-size: 13px; }
+.vm-meta b { color: #e0b45c; font-weight: 600; }
+
+.vm-stage { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  padding: 8px 16px; text-align: center; gap: 18px; min-height: 0; }
+.vm-ja { font-size: 26px; line-height: 1.5; font-weight: 700; transition: all .35s; max-width: 680px; }
+.vm-ja.small { font-size: 16px; font-weight: 400; color: #9aa0aa; }
+.vm-ja.hidden { visibility: hidden; }
+.vm-q { font-size: 28px; color: #3a404c; letter-spacing: .1em; }
+.vm-words { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 4px; max-width: 760px;
+  transition: opacity .3s; }
+.vm-w { display: flex; flex-direction: column; align-items: center; padding: 6px 7px 7px; border-radius: 12px;
+  transition: background .12s, transform .12s; }
+.vm-w .t { font-family: var(--th); font-size: var(--ts, 40px); line-height: 1.35; color: #c9ccd3; transition: color .12s; }
+.vm-w .r { font-size: 12px; color: #7d8491; margin-top: 2px; }
+.vm-w .g { font-size: 12px; color: #9aa7d6; margin-top: 1px; }
+.vm-w.done .t { color: #eceae4; }
+.vm-w.cur { background: rgba(224, 180, 92, .16); transform: translateY(-2px); }
+.vm-w.cur .t { color: #ffd479; }
+.vm.no-r .vm-w .r, .vm.no-g .vm-w .g { display: none; }
+.vm-words.dim { opacity: .0; }
+.vm-rep { display: flex; gap: 8px; align-items: center; height: 22px; color: #9aa0aa; font-size: 13px; }
+.vm-rep i { width: 9px; height: 9px; border-radius: 50%; background: #2c313b; display: inline-block; }
+.vm-rep i.on { background: #e0b45c; }
+.vm-rep i.now { background: #ffd479; box-shadow: 0 0 0 4px rgba(255, 212, 121, .2); }
+.vm-big { font-size: 30px; font-weight: 700; color: #e0b45c; }
+.vm-tap { color: #7d8491; font-size: 14px; }
+
+.vm-ctl { padding: 4px 14px 14px; }
+.vm-seek { width: 100%; accent-color: #e0b45c; margin: 0 0 4px; }
+.vm-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.vm-row button { background: none; border: 0; color: #eceae4; font: inherit; font-size: 22px;
+  min-width: 46px; height: 46px; border-radius: 50%; }
+.vm-row button.big { background: #eceae4; color: #101318; width: 60px; height: 60px; font-size: 24px; }
+.vm-row button.sm { font-size: 14px; color: #9aa0aa; border: 1px solid #2c313b; border-radius: 999px; height: 34px; min-width: 52px; }
+.vm-opt { display: flex; gap: 6px; justify-content: center; margin-top: 8px; }
+.vm-opt button { background: #1c2028; color: #7d8491; border: 1px solid #2c313b; border-radius: 999px;
+  padding: 5px 12px; font: inherit; font-size: 12px; }
+.vm-opt button.on { color: #eceae4; border-color: #586078; }
+.vm-time { display: flex; justify-content: space-between; color: #7d8491; font-size: 11px; font-variant-numeric: tabular-nums; }
+@media (min-height: 760px) { .vm-ja { font-size: 30px; } .vm-w .r, .vm-w .g { font-size: 13px; } }
+</style>
+<script src="../app.js" defer></script>
+</head>
+<body class="vm">
+<div id="vm">
+<div class="vm-top"><a href="phrases.html">‹ 一覧</a><div class="vm-lv"></div></div>
+<div class="vm-meta"></div>
+<div class="vm-stage">
+  <div class="vm-big" hidden></div>
+  <div class="vm-ja"></div>
+  <div class="vm-q">・・・</div>
+  <div class="vm-words" hidden></div>
+  <div class="vm-rep"></div>
+  <div class="vm-tap">▶ を押すとスタート</div>
+</div>
+<div class="vm-ctl">
+  <input class="vm-seek" type="range" min="0" max="1000" value="0" aria-label="位置">
+  <div class="vm-time"><span class="now">0:00</span><span class="dur">0:00</span></div>
+  <div class="vm-row">
+    <button type="button" data-a="speed" class="sm">1x</button>
+    <button type="button" data-a="prev" aria-label="前のフレーズ">⏮</button>
+    <button type="button" data-a="toggle" class="big" aria-label="再生">▶</button>
+    <button type="button" data-a="next" aria-label="次のフレーズ">⏭</button>
+    <button type="button" data-a="again" class="sm" aria-label="この文をもう一度">もう1回</button>
+  </div>
+  <div class="vm-opt"><button type="button" data-o="r">読み</button><button type="button" data-o="g">単語の意味</button><button type="button" data-o="j">日本語</button></div>
+</div>
+</div>
+<script src="video-data.js?v=ef4dccbe"></script>
+<script src="video.js?v=ef4dccbe"></script>
+</body>
+</html>

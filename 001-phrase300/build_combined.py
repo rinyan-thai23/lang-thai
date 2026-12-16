@@ -10,6 +10,8 @@
     python3 001-phrase300/build_combined.py                         # 全300フレーズ
 """
 import argparse
+import json
+import wave
 import subprocess
 import sys
 import tempfile
@@ -40,6 +42,11 @@ ANNOUNCE = {
     101: ("announce_intermediate", "中級100フレーズ"),
     201: ("announce_advanced", "上級100フレーズ"),
 }
+
+
+def wav_sec(p: Path) -> float:
+    with wave.open(str(p)) as w:
+        return w.getnframes() / w.getframerate()
 
 
 def ff(*args: str) -> None:
@@ -94,12 +101,14 @@ def main() -> None:
             make_silence(sil[key], sec)
 
         parts: list[Path] = []
+        marks: list[tuple[int, dict]] = []  # (parts の位置, 区間の情報) → 後で秒に直してタイムラインにする
         for n in range(args.start, args.end + 1):
             num = f"{n:03d}"
             if n in ANNOUNCE:
                 an_name, an_text = ANNOUNCE[n]
                 an_w = td / f"{an_name}.wav"
                 to_wav(ensure_announce(an_name, an_text), an_w, ANNOUNCE_SPEED)
+                marks.append((len(parts), {"k": "an", "text": an_text}))
                 parts += [chime, sil["se"], an_w, sil["an"]]
 
             ja_w = td / f"{num}_ja.wav"
@@ -108,8 +117,12 @@ def main() -> None:
             for sp, w in th_w.items():
                 to_wav(AUDIO / f"{num}_th.mp3", w, sp)
 
-            parts += [chime, sil["se"], ja_w, sil["ja"]]
+            marks.append((len(parts), {"k": "se", "n": n}))
+            parts += [chime, sil["se"]]
+            marks.append((len(parts), {"k": "ja", "n": n}))
+            parts += [ja_w, sil["ja"]]
             for i, sp in enumerate(TH_SPEEDS):
+                marks.append((len(parts), {"k": "th", "n": n, "i": i + 1, "sp": sp}))
                 parts.append(th_w[sp])
                 if i < len(TH_SPEEDS) - 1:
                     parts.append(sil["th"])
@@ -118,6 +131,26 @@ def main() -> None:
             # 作業中のwavを増やしすぎないよう、使い終わった中間ファイルは残す（最後に一括削除）
             if n % 50 == 0:
                 print(f"  {n}フレーズ分を準備", flush=True)
+
+        # タイムライン（各区間の開始秒・終了秒）。動画モードの文字合わせに使う
+        secs = {}
+        starts, t = [], 0.0
+        for p in parts:
+            if p not in secs:
+                secs[p] = wav_sec(p)
+            starts.append(t)
+            t += secs[p]
+        timeline = []
+        for idx, info in marks:
+            # 音のある部分の終わり = 次の区間の頭（無音を含まない）
+            end = starts[idx] + secs[parts[idx]]
+            if info["k"] in ("an", "se"):
+                end = starts[idx] + secs[parts[idx]] + (secs[parts[idx + 1]] if info["k"] == "se" else 0)
+            if info["k"] == "an":
+                end = starts[idx + 2] + secs[parts[idx + 2]]
+            timeline.append({**info, "s": round(starts[idx], 3), "e": round(end, 3)})
+        (OUT / f"{name}.json").write_text(
+            json.dumps({"total": round(t, 3), "items": timeline}, ensure_ascii=False), encoding="utf-8")
 
         lst = td / "list.txt"
         lst.write_text("".join(f"file '{p}'\n" for p in parts))
