@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>フレーズ300 動画サンプル（scene）</title>
+<!-- フォントは npm の @fontsource から（node_modules は gitignore。npm i で入る） -->
+<link rel="stylesheet" href="node_modules/@fontsource/kanit/thai-500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/kanit/thai-600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/m-plus-rounded-1c/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/m-plus-rounded-1c/800.css">
+<style>
+:root {
+  --cream: #fff7ea; --ink: #2b2118; --sub: #8a7a68; --tea: #f07a22; --tea2: #ffb15c;
+  --green: #1f8a6a; --card: #ffffff;
+  --jp: "M PLUS Rounded 1c", sans-serif; --th: "Kanit", "M PLUS Rounded 1c", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #000; overflow: hidden; }
+#stage { position: relative; overflow: hidden; font-family: var(--jp); color: var(--ink);
+  background: radial-gradient(circle at 20% 15%, #fff1d6 0, var(--cream) 45%, #fde3c2 100%); }
+.h #stage { width: 1920px; height: 1080px; }
+.v #stage { width: 1080px; height: 1920px; }
+.abs { position: absolute; }
+.blob { position: absolute; border-radius: 50%; filter: blur(2px); opacity: .55; }
+#dots { position: absolute; inset: 0; opacity: .35;
+  background-image: radial-gradient(#f3c898 2.2px, transparent 2.4px); background-size: 46px 46px; }
+
+/* 上のバー */
+#top { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; }
+.h #top { padding: 44px 64px; } .v #top { padding: 90px 56px; }
+.brand { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 34px; color: var(--ink); }
+.brand .flag { font-size: 40px; }
+.brand small { font-weight: 500; color: var(--sub); font-size: 26px; }
+.pips { display: flex; gap: 12px; }
+.pip { width: 54px; height: 12px; border-radius: 6px; background: #ecd8bd; overflow: hidden; }
+.pip i { display: block; height: 100%; background: var(--tea); width: 0; }
+
+/* オープニング */
+#intro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+#intro .l1 { font-size: 64px; font-weight: 800; color: var(--sub); }
+#intro .l2 { font-size: 120px; font-weight: 800; line-height: 1.25; }
+#intro .num { color: var(--tea); font-size: 1.45em; display: inline-block; }
+#intro .emo { font-size: 110px; letter-spacing: 30px; margin-top: 30px; }
+.v #intro .l1 { font-size: 72px; } .v #intro .l2 { font-size: 124px; } .v #intro .emo { font-size: 150px; margin-top: 60px; }
+
+/* 1フレーズのカード */
+#card { position: absolute; }
+.h #card { inset: 150px 70px 56px 70px; }
+.v #card { inset: 240px 50px 300px 50px; }
+#ill { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.h #ill { left: 30px; top: 70px; width: 470px; }
+.v #ill { left: 0; right: 0; top: 0; }
+#ill .circle { border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 18px 50px rgba(180, 110, 40, .18), inset 0 0 0 10px #ffe7c7; }
+.h #ill .circle { width: 400px; height: 400px; font-size: 220px; }
+.v #ill .circle { width: 340px; height: 340px; font-size: 190px; }
+#ill .scene { background: var(--green); color: #fff; font-weight: 800; font-size: 36px; padding: 10px 30px; border-radius: 40px; }
+#ill .no { font-size: 30px; color: var(--sub); font-weight: 500; }
+
+#txt { position: absolute; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.h #txt { left: 540px; right: 0; top: 0; bottom: 0; justify-content: center; }
+.v #txt { left: 0; right: 0; top: 480px; bottom: 0; justify-content: flex-start; padding-top: 50px; }
+
+#q { font-weight: 800; transform-origin: 50% 50%; }
+#q .lab { display: block; font-size: 30px; color: var(--sub); font-weight: 500; letter-spacing: 4px; margin-bottom: 6px; }
+#q .ja { display: block; font-size: 104px; line-height: 1.15; }
+.v #q .ja { font-size: 96px; }
+
+#cd { margin-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+#cd .ask { font-size: 46px; font-weight: 800; color: var(--green); }
+#cd .ring { width: 150px; height: 150px; position: relative; }
+#cd .ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+#cd .ring b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 84px; color: var(--tea); }
+
+#ans { position: absolute; left: 0; right: 0; display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.h #ans { top: 240px; gap: 8px 46px; }
+.v #ans { top: 230px; gap: 16px 40px; }
+.w { display: flex; flex-direction: column; align-items: center; }
+.w .th { font-family: var(--th); font-weight: 600; font-size: 156px; line-height: 1.32; color: var(--ink); position: relative; padding: 0 6px; }
+.v .w .th { font-size: 176px; } .v .w .r { font-size: 58px; } .v .w .m { font-size: 44px; }
+.w .th::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: 18px; height: 18px; border-radius: 9px;
+  background: var(--tea2); opacity: var(--hl, 0); z-index: -1; transform: scaleX(var(--hl, 0)); transform-origin: left; }
+.w .r { font-size: 48px; font-weight: 800; color: var(--tea); margin-top: -6px; }
+.w .m { margin-top: 12px; font-size: 36px; font-weight: 800; color: #fff; background: var(--green); padding: 6px 22px; border-radius: 30px; }
+
+#badge { position: absolute; left: 50%; font-weight: 800; font-size: 34px; padding: 10px 28px; border-radius: 40px;
+  background: var(--ink); color: #fff; white-space: nowrap; }
+.h #badge { top: 165px; } .v #badge { top: 160px; }
+
+#tip { position: absolute; display: flex; align-items: center; gap: 22px; background: #fff; border-radius: 28px;
+  box-shadow: 0 14px 40px rgba(150, 90, 30, .16); border: 4px solid #ffd6a6; }
+.h #tip { left: 600px; right: 60px; bottom: 0; padding: 18px 34px; }
+.v #tip { left: 10px; right: 10px; bottom: 0; padding: 30px 34px; }
+#tip .ico { font-size: 54px; }
+#tip .lab { font-size: 26px; font-weight: 800; color: var(--tea); letter-spacing: 3px; }
+#tip .body { font-size: 40px; font-weight: 800; line-height: 1.35; white-space: pre-line; }
+.v #tip .body { font-size: 42px; }
+
+/* エンディング */
+#outro { position: absolute; display: flex; flex-direction: column; align-items: center; }
+.h #outro { inset: 130px 120px 90px; } .v #outro { inset: 300px 50px 330px; } .v #outro h2 { font-size: 84px; margin-bottom: 50px; } .v .rc { margin-bottom: 34px; } .v .rc .t { font-size: 90px; } .v .rc .r { font-size: 42px; } .v #outro .cta { font-size: 48px; margin-top: 30px; }
+#outro h2 { font-size: 72px; font-weight: 800; margin-bottom: 34px; }
+#outro h2 em { font-style: normal; color: var(--tea); }
+.rc { display: flex; align-items: center; gap: 30px; background: #fff; border-radius: 30px; width: 100%;
+  box-shadow: 0 10px 30px rgba(150, 90, 30, .12); margin-bottom: 22px; }
+.h .rc { padding: 18px 40px; } .v .rc { padding: 24px 30px; flex-wrap: wrap; gap: 6px 24px; }
+.rc .e { font-size: 70px; }
+.rc .t { font-family: var(--th); font-weight: 600; font-size: 76px; }
+.rc .r { font-size: 36px; color: var(--tea); font-weight: 800; }
+.rc .j { margin-left: auto; font-size: 44px; font-weight: 800; color: var(--green); }
+.v .rc .j { margin-left: 0; width: 100%; padding-left: 100px; font-size: 40px; }
+#outro .cta { margin-top: 18px; font-size: 44px; font-weight: 800; color: var(--sub); }
+
+#bar { position: absolute; left: 0; bottom: 0; height: 10px; background: var(--tea); }
+#credit { position: absolute; right: 30px; bottom: 24px; font-size: 22px; color: #c2ab90; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="blob" id="b1" style="width:520px;height:520px;background:#ffd59a"></div>
+  <div class="blob" id="b2" style="width:380px;height:380px;background:#cfeedd"></div>
+  <div id="dots"></div>
+  <div id="top">
+    <div class="brand"><span class="flag">🇹🇭</span>タイ語ひとこと <small>フレーズ300</small></div>
+    <div class="pips" id="pips"></div>
+  </div>
+  <div id="intro">
+    <div class="l1" id="i1"></div>
+    <div class="l2" id="i2"></div>
+    <div class="emo" id="i3"></div>
+  </div>
+  <div id="card">
+    <div id="ill"><div class="circle" id="emo"></div><div class="scene" id="scene"></div></div>
+    <div id="txt">
+      <div id="q"><span class="lab">日本語</span><span class="ja" id="ja"></span></div>
+      <div id="cd"><div class="ask">タイ語で言うと？</div>
+        <div class="ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="66" fill="none" stroke="#f3dcc0" stroke-width="10"/>
+          <circle id="arc" cx="75" cy="75" r="66" fill="none" stroke="#f07a22" stroke-width="10" stroke-linecap="round" stroke-dasharray="414.7" stroke-dashoffset="0"/></svg><b id="cdn">3</b></div></div>
+      <div id="badge"></div>
+      <div id="ans"></div>
+    </div>
+    <div id="tip"><div class="ico">💡</div><div><div class="lab">ワンポイント</div><div class="body" id="tipb"></div></div></div>
+  </div>
+  <div id="outro"></div>
+  <div id="bar"></div>
+  <div id="credit"></div>
+</div>
+<script src="sample_data.js"></script>
+<script>
+// t（秒）を渡すと、その瞬間の画面を描く。アニメはすべて t だけで決まる（＝何度書き出しても同じ絵）。
+const V = window.VIDEO;
+const vert = new URLSearchParams(location.search).get("v") === "1";
+document.body.className = vert ? "v" : "h";
+const $ = (id) => document.getElementById(id);
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ramp = (t, a, d) => clamp((t - a) / d);
+const outBack = (x) => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const outCubic = (x) => 1 - Math.pow(1 - x, 3);
+const W = vert ? 1080 : 1920, H = vert ? 1920 : 1080;
+
+$("credit").textContent = V.credit;
+V.items.forEach(() => { const p = document.createElement("div"); p.className = "pip"; p.innerHTML = "<i></i>"; $("pips").appendChild(p); });
+const T = V.title;
+$("i1").textContent = T.top;
+$("i2").innerHTML = (vert ? T.main + "<br>" : T.main + " ") + `<span class="num" id="inum">${T.num}</span>${T.tail}`;
+$("i3").textContent = V.items.map((x) => x.emoji).join("");
+$("outro").innerHTML = `<h2>3つとも<em>言えた？</em></h2>` + V.items.map((x) =>
+  `<div class="rc"><span class="e">${x.emoji}</span><span class="t">${x.th}</span><span class="r">${x.reading}</span><span class="j">${x.ja}</span></div>`).join("")
+  + `<div class="cta">📌 保存して、お店で見返してね</div>`;
+
+let curItem = -1;
+function setItem(i) {
+  if (i === curItem) return;
+  curItem = i;
+  const it = V.items[i];
+  $("emo").textContent = it.emoji;
+  $("scene").textContent = it.scene;
+  $("ja").textContent = it.ja;
+  $("tipb").textContent = it.tip;
+  $("ans").innerHTML = it.words.map((w) => `<div class="w"><div class="th">${w.th}</div><div class="r">${w.r}</div><div class="m">${w.m}</div></div>`).join("");
+}
+const show = (el, o, tf) => { el.style.opacity = o; el.style.transform = tf || ""; el.style.visibility = o > 0.001 ? "visible" : "hidden"; };
+
+window.seek = function (t) {
+  // 背景はゆっくり動く
+  $("b1").style.left = (W * 0.62 + Math.sin(t * 0.35) * 60) + "px"; $("b1").style.top = (-120 + Math.cos(t * 0.3) * 40) + "px";
+  $("b2").style.left = (-120 + Math.cos(t * 0.27) * 50) + "px"; $("b2").style.top = (H * 0.62 + Math.sin(t * 0.33) * 50) + "px";
+  $("dots").style.backgroundPosition = `${t * 8}px ${t * 5}px`;
+  $("bar").style.width = (100 * t / V.total) + "%";
+
+  // オープニング
+  const io = t < V.intro_end + 0.4 ? 1 - ramp(t, V.intro_end - 0.25, 0.4) : 0;
+  show($("intro"), io);
+  if (io > 0) {
+    show($("i1"), ramp(t, 0.1, 0.35), `translateY(${(1 - outCubic(ramp(t, 0.1, 0.45))) * 40}px)`);
+    show($("i2"), ramp(t, 0.35, 0.35), `scale(${0.7 + 0.3 * outBack(ramp(t, 0.35, 0.5))})`);
+    const nb = ramp(t, 0.75, 0.35);
+    $("inum").style.transform = `scale(${0.4 + 0.6 * outBack(nb)}) rotate(${(1 - nb) * -20}deg)`;
+    show($("i3"), ramp(t, 1.0, 0.4), `translateY(${(1 - outBack(ramp(t, 1.0, 0.5))) * 50}px)`);
+  }
+  show($("top"), ramp(t, 0.1, 0.4));
+
+  // どのフレーズ中？
+  let idx = -1;
+  V.items.forEach((it, i) => { if (t >= it.start - 0.3 && t < it.end + 0.05) idx = i; });
+  V.items.forEach((it, i) => { $("pips").children[i].firstChild.style.width = (100 * clamp((t - it.start) / (it.end - it.start))) + "%"; });
+
+  if (idx < 0) { show($("card"), 0); }
+  else {
+    setItem(idx);
+    const it = V.items[idx];
+    const lt = t - it.start;
+    const cin = outCubic(ramp(t, it.start - 0.3, 0.45));
+    const cout = ramp(t, it.end - 0.3, 0.3);
+    show($("card"), cin * (1 - cout), `translateX(${(1 - cin) * 120 - cout * 120}px)`);
+    // イラスト
+    const pop = outBack(ramp(t, it.start - 0.15, 0.55));
+    $("emo").style.transform = `scale(${0.5 + 0.5 * pop}) rotate(${Math.sin(t * 2.2) * 3}deg)`;
+    show($("scene"), ramp(t, it.start + 0.1, 0.3));
+    // 日本語（問題）→ 答えが出たら上に小さく
+    const ans0 = it.plays[0].s;
+    const qup = outCubic(ramp(t, ans0 - 0.25, 0.35));
+    const qy = vert ? -70 * qup : -260 * qup;
+    show($("q"), ramp(t, it.ja_t[0] - 0.25, 0.3), `translateY(${qy}px) scale(${1 - (vert ? 0.35 : 0.42) * qup})`);
+    // カウントダウン
+    const [c0, c1] = it.cd_t;
+    const co = ramp(t, c0 - 0.2, 0.2) * (1 - ramp(t, c1 - 0.05, 0.2));
+    show($("cd"), co, `translateY(${(1 - ramp(t, c0 - 0.2, 0.3)) * 30}px)`);
+    if (co > 0) {
+      const k = clamp((t - c0) / (c1 - c0));
+      $("cdn").textContent = Math.max(1, 3 - Math.floor(k * 3));
+      $("cdn").style.transform = `scale(${1 + 0.25 * (1 - ((k * 3) % 1))})`;
+      $("arc").setAttribute("stroke-dashoffset", (414.7 * k).toFixed(1));
+    }
+    // 答え（単語ごとに光る）
+    const words = $("ans").children;
+    const p0 = it.plays[0];
+    for (let wi = 0; wi < words.length; wi++) {
+      const w = words[wi];
+      const appear = p0.w[wi][0] - 0.06;
+      const a = outBack(ramp(t, appear, 0.32));
+      w.style.opacity = clamp((t - appear) / 0.15);
+      w.style.transform = `translateY(${(1 - a) * 60}px) scale(${0.85 + 0.15 * a})`;
+      let hl = 0;
+      for (const p of it.plays) { const [s, e] = p.w[wi]; if (t >= s - 0.04 && t < e + 0.12) hl = Math.max(hl, outCubic(ramp(t, s - 0.04, 0.12))); }
+      const th = w.querySelector(".th");
+      th.style.setProperty("--hl", hl);
+      th.style.color = hl > 0.5 ? "#c2530a" : "";
+      // 読み・意味は答えのあと少し遅れて出す
+      show(w.querySelector(".r"), ramp(t, p0.w[wi][0] + 0.05, 0.25));
+      const mo = ramp(t, p0.w[wi][1], 0.3);
+      show(w.querySelector(".m"), mo, `translateY(${(1 - outBack(mo)) * 16}px) scale(${1 + 0.12 * hl})`);
+    }
+    // バッジ（今どの再生か）
+    let btxt = "", bo = 0;
+    const labels = { ans: "🔊 こたえ", slow: "🐢 ゆっくり", again: "🔁 もう一回" };
+    for (const p of it.plays) {
+      const o = ramp(t, p.s - 0.25, 0.2) * (1 - ramp(t, p.e + 0.25, 0.2));
+      if (o > bo) { bo = o; btxt = labels[p.kind]; }
+    }
+    $("badge").textContent = btxt;
+    show($("badge"), bo, `translateX(-50%) scale(${0.85 + 0.15 * outBack(bo)})`);
+    // ワンポイント
+    const tin = outBack(ramp(t, it.plays[1].s - 0.1, 0.45));
+    show($("tip"), clamp(tin), `translateY(${(1 - tin) * 80}px)`);
+  }
+
+  // エンディング
+  const oo = ramp(t, V.outro - 0.1, 0.35);
+  show($("outro"), oo);
+  if (oo > 0) {
+    show($("outro").querySelector("h2"), oo, `scale(${0.8 + 0.2 * outBack(ramp(t, V.outro, 0.45))})`);
+    [...$("outro").querySelectorAll(".rc")].forEach((el, i) => {
+      const a = outBack(ramp(t, V.outro + 0.3 + i * 0.22, 0.45));
+      show(el, clamp(a), `translateX(${(1 - a) * 160}px)`);
+    });
+    show($("outro").querySelector(".cta"), ramp(t, V.outro + 1.2, 0.4));
+  }
+};
+window.READY = document.fonts.ready.then(() => { window.seek(0); return true; });
+// ブラウザで直接開いたら、プレビューとして再生（音なし）
+if (!navigator.webdriver) {
+  const t0 = performance.now();
+  const loop = () => { window.seek(((performance.now() - t0) / 1000) % V.total); requestAnimationFrame(loop); };
+  window.READY.then(loop);
+}
+</script>
+</body>
+</html>

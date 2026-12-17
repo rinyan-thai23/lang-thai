@@ -218,7 +218,7 @@ def main() -> None:
     # sw.js: 全ページ＋共通ファイルを最初に保存。中身が変わればキャッシュ名も変わる
     files = sorted(p.relative_to(DOCS).as_posix() for p in DOCS.rglob("*")
                    if p.is_file() and p.suffix in {".html", ".js", ".css", ".png", ".webmanifest"}
-                   and p.name != "sw.js")
+                   and p.name != "sw.js" and "sandbox" not in p.parts)
     h = hashlib.sha1()
     for f in files:
         h.update(f.encode() + (DOCS / f).read_bytes())
