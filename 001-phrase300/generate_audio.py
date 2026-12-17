@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""phrase300.tsv から日本語・タイ語の音声(mp3)を生成する。
+"""台帳（phrase300.json）から日本語・タイ語の音声(mp3)を生成する。
+
+読ませる文は audio.ja / th の tts_text、保存先は audio.*.file。
 
 APIキーはネットワークシークレットでプロキシが付与するため、ダミー値で送る。
 使い方:
@@ -7,7 +9,6 @@ APIキーはネットワークシークレットでプロキシが付与する�
     python3 001-phrase300/generate_audio.py             # 全件
 """
 import argparse
-import csv
 import re
 import subprocess
 import sys
@@ -17,7 +18,6 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent
-TSV = ROOT / "phrase300.tsv"
 OUT = ROOT / "output" / "audio"
 URL = "https://openrouter.ai/api/v1/audio/speech"
 MODEL = "google/gemini-3.8-flash-lite-tts"
@@ -94,8 +94,9 @@ def main() -> int:
     args = ap.parse_args()
 
     OUT.mkdir(parents=True, exist_ok=True)
-    with TSV.open(encoding="utf-8", newline="") as f:
-        rows = list(csv.DictReader(f, delimiter="\t"))
+    sys.path.insert(0, str(ROOT))
+    import db
+    rows = db.phrases()
     if args.limit:
         rows = rows[: args.limit]
 
@@ -103,15 +104,16 @@ def main() -> int:
     ok_files = fail_files = 0
     failed = []
     for i, row in enumerate(rows, 1):
-        num = f"{int(row['番号']):03d}"
+        num = f"{row['id']:03d}"
+        a = row["audio"]
         jobs = [
-            (f"{num}_ja.mp3", clean_ja(row["日本語訳"]), INSTR_JA),
-            (f"{num}_th.mp3", clean_th(row["タイ語"]), INSTR_TH),
+            (a["ja"]["file"], a["ja"]["tts_text"], INSTR_JA),
+            (a["th"]["file"], a["th"]["tts_text"], INSTR_TH),
         ]
         done, bad = [], []
         for name, text, instr in jobs:
             try:
-                make(OUT / name, text, instr)
+                make(ROOT / name, text, instr)
                 done.append(name)
                 ok_files += 1
             except Exception as e:  # noqa: BLE001

@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
-"""各フレーズ音声（ja/th）の「声が出ている区間」を調べて output/speech_bounds.json に保存。
+"""各フレーズ音声（ja/th）の「声が出ている区間」を調べて台帳（phrase300.json）に書き込む。
 
 TTSの音声は前後に少し無音が入るので、動画モードで文字を声に合わせるために使う。
-    {"001_th": [声の始まり秒, 声の終わり秒, 全体秒], ...}
+    phrases[].audio.ja / th の speech = [声の始まり秒, 声の終わり秒]、duration = 全体秒
 """
-import json
 import re
 import subprocess
 from pathlib import Path
 
+import db
+
 ROOT = Path(__file__).resolve().parent
-AUDIO = ROOT / "output" / "audio"
-OUT = ROOT / "output" / "speech_bounds.json"
 
 
 def bounds(mp3: Path) -> list[float]:
@@ -33,11 +32,17 @@ def bounds(mp3: Path) -> list[float]:
 
 
 def main() -> None:
-    res = {}
-    for mp3 in sorted(AUDIO.glob("[0-9][0-9][0-9]_*.mp3")):
-        res[mp3.stem] = bounds(mp3)
-    OUT.write_text(json.dumps(res), encoding="utf-8")
-    print(f"{len(res)}件 → {OUT}")
+    book = db.load()
+    cnt = 0
+    for p in book["phrases"]:
+        for clip in p["audio"].values():
+            mp3 = ROOT / clip["file"]
+            if mp3.exists():
+                s, e, total = bounds(mp3)
+                clip["speech"], clip["duration"] = [s, e], total
+                cnt += 1
+    db.save(book)
+    print(f"{cnt}件 → {db.PATH}")
 
 
 if __name__ == "__main__":

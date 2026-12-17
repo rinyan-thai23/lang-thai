@@ -6,12 +6,11 @@
     video-data.js    動画モード用データ（フレーズ・単語・タイムライン）
     lv1〜3.mp3       レベルごとの音声（build_combined.py --start 1 --end 100 --name lv1 など）
 
-材料: phrase300.tsv / words.jsonl（単語分け・読み・意味） / output/combined/lv*.json（区間の秒）
-      / output/speech_bounds.json（各音声の声の出ている範囲。speech_bounds.py で作る）
+材料: phrase300.json（台帳。フレーズ・単語・音声・タイミングが全部入っている。db.py で読む）
+      / output/combined/lv*.mp3（無ければ docs にある mp3 をそのまま使う）
 目次・manifest・sw.js・アイコンは site/build_site.py が作る。
 使い方: python3 001-phrase300/build_docs.py && python3 site/build_site.py
 """
-import csv
 import html
 import json
 import shutil
@@ -21,14 +20,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "site"))
 from common import audio_tag, foot, head  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import db  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 DOCS = HERE.parent / "docs"
 SECTION = DOCS / "001-phrase300"
-TSV = HERE / "phrase300.tsv"
-WORDS = HERE / "words.jsonl"
 COMB = HERE / "output" / "combined"
-BOUNDS = HERE / "output" / "speech_bounds.json"
-LEVELS = [("初級", 1, 100), ("中級", 101, 200), ("上級", 201, 300)]
 PLAYER = HERE / "player"
 
 
@@ -37,27 +35,30 @@ def write(path: Path, text: str) -> None:
     path.write_text(text, encoding="utf-8")
 
 
-def load_rows() -> list[dict]:
-    return list(csv.DictReader(TSV.open(encoding="utf-8", newline=""), delimiter="\t"))
+def level_mp3(li: int) -> Path:
+    """レベル別音声。output/combined に無ければ（gitに入れていないので）docs のものを使う。"""
+    src = COMB / f"lv{li}.mp3"
+    return src if src.exists() else SECTION / f"lv{li}.mp3"
 
 
-def build_phrases_html(rows: list[dict]) -> str:
+def build_phrases_html(data: dict) -> str:
     e = html.escape
     body = []
-    for li, (level, a, b) in enumerate(LEVELS, 1):
-        grp = [r for r in rows if a <= int(r["番号"]) <= b]
-        mp3 = COMB / f"lv{li}.mp3"
+    for lv in data["levels"]:
+        li, level, a, b = lv["id"], lv["name"]["ja"], lv["first"], lv["last"]
+        grp = [p for p in data["phrases"] if p["level"] == li]
+        mp3 = level_mp3(li)
         body.append(f'<details class="ep" id="lv{li}"><summary>{e(level)} 100フレーズ'
                     f'<span class="sub">No.{a}〜{b}</span></summary>')
         body.append(audio_tag(mp3, f"lv{li}.mp3", f"{level} 100フレーズ"))
         body.append(f'<p class="vbtn"><a href="video.html?lv={li}">🎬 {e(level)}を動画モードで見る</a></p>')
         body.append('<div class="phr">')
-        for r in grp:
-            n = int(r["番号"])
+        for p in grp:
+            n = p["id"]
             body.append(
                 f'<a class="row" href="video.html?lv={li}&amp;n={n}"><span class="n">{n}</span><div>'
-                f'<div class="t" lang="th">{e(r["タイ語"])}</div>'
-                f'<div class="r">{e(r["読み目安"])}</div><div class="j">{e(r["日本語訳"])}</div></div></a>')
+                f'<div class="t" lang="th">{e(p["th"])}</div>'
+                f'<div class="r">{e(p["reading"]["ja"])}</div><div class="j">{e(p["ja"])}</div></div></a>')
         body.append("</div></details>")
     style = (".vbtn a{display:block;text-align:center;padding:12px;border-radius:12px;background:var(--accent);"
              "color:var(--card);text-decoration:none;font-weight:600;margin:8px 0}"
@@ -71,29 +72,25 @@ def build_phrases_html(rows: list[dict]) -> str:
 """ + foot()
 
 
-def build_data(rows: list[dict]) -> str:
-    words = {}
-    for line in WORDS.read_text(encoding="utf-8").splitlines():
-        if line.strip():
-            o = json.loads(line)
-            words[o["n"]] = o["w"]
-    bounds = json.loads(BOUNDS.read_text(encoding="utf-8"))
-    phrases = {int(r["番号"]): [r["カテゴリ"], r["タイ語"], r["読み目安"], r["日本語訳"], words[int(r["番号"])]]
-               for r in rows}
+def build_data(data: dict) -> str:
+    byid = {p["id"]: p for p in data["phrases"]}
+    phrases = {p["id"]: [p["category"]["ja"], p["th"], p["reading"]["ja"], p["ja"],
+                         [[w["th"], w["reading"]["ja"], w["meaning"]["ja"]] for w in p["words"]]]
+               for p in data["phrases"]}
     levels = []
-    for li, (level, a, b) in enumerate(LEVELS, 1):
-        tl = json.loads((COMB / f"lv{li}.json").read_text(encoding="utf-8"))
+    for lv in data["levels"]:
+        li, a, b = lv["id"], lv["first"], lv["last"]
         items = []
-        for it in tl["items"]:
+        for it in lv["timeline"]:
             k, s, e = it["k"], it["s"], it["e"]
             if k in ("ja", "th"):
                 # 区間を「声が出ている所」に縮める（TTSの前後の無音を外す）。倍速ぶんも割る
-                lead, tail, _ = bounds[f'{it["n"]:03d}_{k}']
+                lead, tail = byid[it["n"]]["audio"][k]["speech"]
                 sp = it.get("sp", 1.0)
                 s, e = s + lead / sp, min(e, s + tail / sp)
             items.append([k, it.get("n", 0), it.get("i", 0), round(s, 2), round(e, 2), it.get("sp", 1)])
-        levels.append({"name": level, "src": f"lv{li}.mp3", "first": a, "count": b - a + 1,
-                       "total": tl["total"], "items": items})
+        levels.append({"name": lv["name"]["ja"], "src": f"lv{li}.mp3", "first": a, "count": b - a + 1,
+                       "total": lv["total"], "items": items})
     data = {"levels": levels, "phrases": phrases}
     return "// 自動生成（001-phrase300/build_docs.py）\nwindow.V001 = " + json.dumps(
         data, ensure_ascii=False, separators=(",", ":")) + ";\n"
@@ -131,20 +128,20 @@ def build_video_html() -> str:
 
 
 def main() -> None:
-    rows = load_rows()
+    book = db.load()
     SECTION.mkdir(parents=True, exist_ok=True)
-    write(SECTION / "phrases.html", build_phrases_html(rows))
-    data = build_data(rows)
+    write(SECTION / "phrases.html", build_phrases_html(book))
+    data = build_data(book)
     write(SECTION / "video-data.js", data)
     js = (PLAYER / "video.js").read_text(encoding="utf-8")
     write(SECTION / "video.js", js)
     import hashlib
     ver = hashlib.sha1((data + js).encode()).hexdigest()[:8]
     write(SECTION / "video.html", build_video_html().replace("__V__", ver))
-    for li in range(1, 4):
-        src = COMB / f"lv{li}.mp3"
+    for lv in book["levels"]:
+        src = COMB / f"lv{lv['id']}.mp3"
         if src.exists():
-            shutil.copyfile(src, SECTION / f"lv{li}.mp3")
+            shutil.copyfile(src, SECTION / f"lv{lv['id']}.mp3")
     old = SECTION / "combined_all.mp3"   # レベル別に分けたので、全部入り1本は置かない
     if old.exists():
         old.unlink()

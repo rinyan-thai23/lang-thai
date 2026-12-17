@@ -7,7 +7,11 @@
 
 使い方:
     python3 001-phrase300/build_combined.py --start 1 --end 3      # テスト
-    python3 001-phrase300/build_combined.py                         # 全300フレーズ
+    python3 001-phrase300/build_combined.py --start 1 --end 100 --name lv1   # レベル別（台帳の timeline も更新）
+
+音声ファイルの場所は台帳（phrase300.json）の audio.file から取る。
+--name lv1〜3 の時は、区間の秒（タイムライン）を台帳の levels[].timeline に書き込む。
+それ以外（テスト）は output/combined/<name>.json に書くだけ。
 """
 import argparse
 import json
@@ -20,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import generate_audio as ga  # noqa: E402  (案内音声のTTSに再利用)
+import db  # noqa: E402
 
 AUDIO = ROOT / "output" / "audio"
 OUT = ROOT / "output" / "combined"
@@ -86,6 +91,8 @@ def main() -> None:
     args = ap.parse_args()
 
     OUT.mkdir(parents=True, exist_ok=True)
+    book = db.load()
+    clips = {p["id"]: p["audio"] for p in book["phrases"]}
     name = args.name or ("combined_all" if (args.start, args.end) == (1, 300)
                          else f"combined_{args.start:03d}-{args.end:03d}")
 
@@ -112,10 +119,10 @@ def main() -> None:
                 parts += [chime, sil["se"], an_w, sil["an"]]
 
             ja_w = td / f"{num}_ja.wav"
-            to_wav(AUDIO / f"{num}_ja.mp3", ja_w)
+            to_wav(ROOT / clips[n]["ja"]["file"], ja_w)
             th_w = {sp: td / f"{num}_th_{sp}.wav" for sp in set(TH_SPEEDS)}
             for sp, w in th_w.items():
-                to_wav(AUDIO / f"{num}_th.mp3", w, sp)
+                to_wav(ROOT / clips[n]["th"]["file"], w, sp)
 
             marks.append((len(parts), {"k": "se", "n": n}))
             parts += [chime, sil["se"]]
@@ -149,8 +156,15 @@ def main() -> None:
             if info["k"] == "an":
                 end = starts[idx + 2] + secs[parts[idx + 2]]
             timeline.append({**info, "s": round(starts[idx], 3), "e": round(end, 3)})
-        (OUT / f"{name}.json").write_text(
-            json.dumps({"total": round(t, 3), "items": timeline}, ensure_ascii=False), encoding="utf-8")
+        lv = next((lv for lv in book["levels"] if f"lv{lv['id']}" == name
+                   and (lv["first"], lv["last"]) == (args.start, args.end)), None)
+        if lv:
+            lv["total"], lv["timeline"] = round(t, 3), timeline
+            db.save(book)
+            print(f"台帳の {name} のタイムラインを更新")
+        else:
+            (OUT / f"{name}.json").write_text(
+                json.dumps({"total": round(t, 3), "items": timeline}, ensure_ascii=False), encoding="utf-8")
 
         lst = td / "list.txt"
         lst.write_text("".join(f"file '{p}'\n" for p in parts))
