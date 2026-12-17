@@ -8,6 +8,8 @@
 使い方:
     python3 001-phrase300/build_combined.py --start 1 --end 3      # テスト
     python3 001-phrase300/build_combined.py --start 1 --end 100 --name lv1   # レベル別（台帳の timeline も更新）
+    python3 001-phrase300/build_combined.py --start 1 --end 100 --name th_lv1 --edition th
+        # タイ人向け（日本語を学ぶ人）: チャイム → タイ語1回 → 日本語×5。台帳の levels[].th_edition を更新
 
 音声ファイルの場所は台帳（phrase300.json）の audio.file から取る。
 --name lv1〜3 の時は、区間の秒（タイムライン）を台帳の levels[].timeline に書き込む。
@@ -39,6 +41,8 @@ GAP_AFTER_ANNOUNCE = 1.2
 
 # タイ語の再生パターン（倍速）
 TH_SPEEDS = [1.0, 1.5, 1.5, 1.5, 1.5]
+# タイ人向け（--edition th）: タイ語1回 → 日本語（ふつう2回 + 1.25倍3回）
+JA_SPEEDS_FOR_TH = [1.0, 1.0, 1.25, 1.25, 1.25]
 ANNOUNCE_SPEED = 1.5
 
 # 案内音声（そのレベルの先頭フレーズ番号 → ファイル名, 読み上げ文）
@@ -88,6 +92,8 @@ def main() -> None:
     ap.add_argument("--start", type=int, default=1)
     ap.add_argument("--end", type=int, default=300)
     ap.add_argument("--name", default=None, help="出力ファイル名（拡張子なし）")
+    ap.add_argument("--edition", choices=["ja", "th"], default="ja",
+                    help="ja=日本人向け（日本語→タイ語×5）/ th=タイ人向け（タイ語→日本語×5）")
     args = ap.parse_args()
 
     OUT.mkdir(parents=True, exist_ok=True)
@@ -118,20 +124,22 @@ def main() -> None:
                 marks.append((len(parts), {"k": "an", "text": an_text}))
                 parts += [chime, sil["se"], an_w, sil["an"]]
 
-            ja_w = td / f"{num}_ja.wav"
-            to_wav(ROOT / clips[n]["ja"]["file"], ja_w)
-            th_w = {sp: td / f"{num}_th_{sp}.wav" for sp in set(TH_SPEEDS)}
-            for sp, w in th_w.items():
-                to_wav(ROOT / clips[n]["th"]["file"], w, sp)
+            # 先に1回だけ聞く言語（意味）と、5回くり返す言語（覚える方）
+            first, rep, speeds = ("ja", "th", TH_SPEEDS) if args.edition == "ja" else ("th", "ja", JA_SPEEDS_FOR_TH)
+            first_w = td / f"{num}_{first}.wav"
+            to_wav(ROOT / clips[n][first]["file"], first_w)
+            rep_w = {sp: td / f"{num}_{rep}_{sp}.wav" for sp in set(speeds)}
+            for sp, w in rep_w.items():
+                to_wav(ROOT / clips[n][rep]["file"], w, sp)
 
             marks.append((len(parts), {"k": "se", "n": n}))
             parts += [chime, sil["se"]]
-            marks.append((len(parts), {"k": "ja", "n": n}))
-            parts += [ja_w, sil["ja"]]
-            for i, sp in enumerate(TH_SPEEDS):
-                marks.append((len(parts), {"k": "th", "n": n, "i": i + 1, "sp": sp}))
-                parts.append(th_w[sp])
-                if i < len(TH_SPEEDS) - 1:
+            marks.append((len(parts), {"k": first, "n": n}))
+            parts += [first_w, sil["ja"]]
+            for i, sp in enumerate(speeds):
+                marks.append((len(parts), {"k": rep, "n": n, "i": i + 1, "sp": sp}))
+                parts.append(rep_w[sp])
+                if i < len(speeds) - 1:
                     parts.append(sil["th"])
             parts.append(sil["ph"])
 
@@ -156,9 +164,14 @@ def main() -> None:
             if info["k"] == "an":
                 end = starts[idx + 2] + secs[parts[idx + 2]]
             timeline.append({**info, "s": round(starts[idx], 3), "e": round(end, 3)})
-        lv = next((lv for lv in book["levels"] if f"lv{lv['id']}" == name
+        prefix = "lv" if args.edition == "ja" else "th_lv"
+        lv = next((lv for lv in book["levels"] if f"{prefix}{lv['id']}" == name
                    and (lv["first"], lv["last"]) == (args.start, args.end)), None)
-        if lv:
+        if lv and args.edition == "th":
+            lv["th_edition"] = {"audio": f"output/combined/{name}.mp3", "total": round(t, 3), "timeline": timeline}
+            db.save(book)
+            print(f"台帳の {name}（タイ人向け）のタイムラインを更新")
+        elif lv:
             lv["total"], lv["timeline"] = round(t, 3), timeline
             db.save(book)
             print(f"台帳の {name} のタイムラインを更新")

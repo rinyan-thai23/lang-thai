@@ -37,23 +37,25 @@ def audio_tag(mp3: Path, src: str, title: str) -> str:
             f'data-dur="{duration(mp3):.0f}"></audio>')
 
 
-def head(title: str, root: str = "../", style: str = "") -> str:
-    """<head> から <body> 開始まで。root は docs/ までの相対パス。"""
+def head(title: str, root: str = "../", style: str = "", lang: str = "ja", manifest: str = "",
+         app_title: str = "タイ語") -> str:
+    """<head> から <body> 開始まで。root は docs/ までの相対パス。
+    lang="th" にすると app.js のボタン等もタイ語になる（/th タイ人向け）。manifest で別アプリとして追加できる。"""
     e = html.escape
     return f"""<!doctype html>
-<html lang="ja">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(title)}</title>
-<link rel="manifest" href="{root}manifest.webmanifest">
+<link rel="manifest" href="{manifest or root + 'manifest.webmanifest'}">
 <link rel="apple-touch-icon" href="{root}icons/apple-touch-icon.png">
 <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="タイ語">
+<meta name="apple-mobile-web-app-title" content="{e(app_title)}">
 <link rel="stylesheet" href="{root}app.css">
 {f"<style>{style}</style>" if style else ""}
 <script src="{root}app.js" defer></script>

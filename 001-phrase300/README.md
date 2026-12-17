@@ -26,3 +26,19 @@ python3 001-phrase300/speech_bounds.py         # 声のある秒 → 台帳
 python3 001-phrase300/build_combined.py --start 1 --end 100 --name lv1   # レベル別音声＋timeline → 台帳（lv2,lv3も）
 python3 001-phrase300/build_docs.py && python3 site/build_site.py        # 台帳 → docs
 ```
+
+## タイ人向け（日本語を学ぶ人）: `docs/th/`  ภาษาญี่ปุ่น 300 วลี
+
+同じ台帳・同じ1フレーズ音声から作る（TTSの追加なし）。画面の文字はタイ語。
+
+| 場所 | 中身 |
+|---|---|
+| `phrases[].ja_words[]` | 日本語文（`audio.ja.tts_text`）の区切り。`ja` / `kana` / `romaji` / `reading.th`（タイ文字の読み）/ `meaning.th`。動画モードで光る単位（Claudeサブエージェント作） |
+| `phrases[].tips.th` | タイ人向けのひとことメモ（ことわざ・タメ口など。約40文） |
+| `category.th` / `levels[].name.th` | カテゴリ・レベル名のタイ語 |
+| `levels[].th_edition` | タイ人向けレベル別音声（チャイム → タイ語1回 → 日本語 ふつう2回＋1.25倍3回）と timeline |
+
+```
+python3 001-phrase300/build_combined.py --start 1 --end 100 --name th_lv1 --edition th   # th_lv2,3 も（並列で走らせない: 台帳を同時に書くため）
+python3 001-phrase300/build_docs_th.py && python3 site/build_site.py
+```

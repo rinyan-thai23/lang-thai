@@ -1,5 +1,5 @@
 // 自動生成（site/build_site.py）。手で直さない。
-const CACHE = 'thai-pages-c238b7970b';
+const CACHE = 'thai-pages-44cc50225c';
 const AUDIO = 'thai-audio-v1';  // 「オフライン用に保存」した音声。更新しても消さない
 const SHELL = [
   "./",
@@ -86,7 +86,12 @@ const SHELL = [
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
   "./index.html",
-  "./manifest.webmanifest"
+  "./manifest.webmanifest",
+  "./th/index.html",
+  "./th/manifest.webmanifest",
+  "./th/video-data.js",
+  "./th/video.html",
+  "./th/video.js"
 ];
 
 self.addEventListener('install', (e) => {

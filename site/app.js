@@ -10,6 +10,21 @@
   const AUDIO_CACHE = 'thai-audio-v1';                     // sw.js と同じ名前
   const SPEEDS = [0.75, 0.9, 1, 1.25, 1.5];
   const ls = window.localStorage;
+  // ボタン等の文字。<html lang="th"> のページ（/th タイ人向け）はタイ語
+  const TH = document.documentElement.lang === 'th';
+  const T = TH ? {
+    play: '▶ เล่น', pause: '⏸ หยุด', cont: 'ต่อจาก ', heard: '  ✓ฟังแล้ว', back10: 'ย้อน 10 วินาที', fwd10: 'ข้าม 10 วินาที',
+    playL: 'เล่น', artist: 'ภาษาญี่ปุ่น 300 วลี', saved: '✓ บันทึกแล้ว (ฟังได้แม้ไม่มีเน็ต)', del: 'ลบ',
+    save: (n, mb) => `⬇ บันทึกไว้ฟังออฟไลน์ (${n} ไฟล์${mb ? ' ・ประมาณ ' + mb + 'MB' : ''})`,
+    part: (n, m) => `บันทึกแล้ว ${n}/${m}`, saving: (i, m) => `กำลังบันทึก… ${i}/${m}`,
+    fail: 'บันทึกไม่สำเร็จ ลองกดอีกครั้งตอนสัญญาณดี (จะบันทึกต่อจากเดิม)', resume: '▶ ฟังต่อ', all: ' ครบ', off: '⬇บันทึกแล้ว',
+  } : {
+    play: '▶ 再生', pause: '⏸ 一時停止', cont: '続き ', heard: '  ✓聞いた', back10: '10秒戻る', fwd10: '10秒進む',
+    playL: '再生', artist: 'タイ語リスニング', saved: '✓ 保存済み（電波がなくても聞けます）', del: '削除',
+    save: (n, mb) => `⬇ オフライン用に保存（${n}本${mb ? '・約' + mb + 'MB' : ''}）`,
+    part: (n, m) => `${n}/${m} 保存済み`, saving: (i, m) => `保存中… ${i}/${m}`,
+    fail: '保存に失敗しました。電波の良い所でもう一度押してください（続きから保存します）', resume: '▶ 続きを聞く', all: ' 完了', off: '⬇保存済',
+  };
   const keyOf = (u) => new URL(u, location.href).pathname;
   const isDone = (u) => ls.getItem('done:' + keyOf(u)) === '1';
   const getPos = (u) => +ls.getItem('pos:' + keyOf(u)) || 0;
@@ -44,7 +59,7 @@
       const title = a.dataset.title || document.title;
       const row = document.createElement('div');
       row.className = 'trk';
-      row.innerHTML = '<button class="pl" type="button">▶ 再生</button><span class="st"></span>';
+      row.innerHTML = `<button class="pl" type="button">${T.play}</button><span class="st"></span>`;
       a.replaceWith(row);
       const t = { i, src, ep, title, row, dur: +a.dataset.dur || 0,
         btn: row.querySelector('.pl'), st: row.querySelector('.st') };
@@ -61,9 +76,9 @@
     bar.hidden = true;
     bar.innerHTML = '<div class="pt"></div><input class="seek" type="range" min="0" max="1000" value="0">' +
       '<div class="row"><span class="tm now">0:00</span>' +
-      '<button type="button" data-a="back" aria-label="10秒戻る">↺10</button>' +
-      '<button type="button" data-a="toggle" class="big" aria-label="再生">▶</button>' +
-      '<button type="button" data-a="fwd" aria-label="10秒進む">10↻</button>' +
+      `<button type="button" data-a="back" aria-label="${T.back10}">↺10</button>` +
+      `<button type="button" data-a="toggle" class="big" aria-label="${T.playL}">▶</button>` +
+      `<button type="button" data-a="fwd" aria-label="${T.fwd10}">10↻</button>` +
       '<button type="button" data-a="speed" class="sp">1x</button>' +
       '<span class="tm dur">0:00</span></div>';
     document.body.appendChild(bar);
@@ -119,7 +134,7 @@
       if (!('mediaSession' in navigator) || !cur) return;
       try {
         navigator.mediaSession.metadata = new MediaMetadata({
-          title: cur.title, artist: 'タイ語リスニング', album,
+          title: cur.title, artist: T.artist, album,
           artwork: [{ src: new URL('icons/icon-512.png', ROOT).href, sizes: '512x512', type: 'image/png' }] });
       } catch (_) {}
     }
@@ -149,7 +164,7 @@
       if (now - lastSave > 5000) {
         lastSave = now;
         save();
-        if (cur) cur.st.textContent = '続き ' + fmt(player.currentTime) + (cur.dur ? ' / ' + fmt(cur.dur) : '');
+        if (cur) cur.st.textContent = T.cont + fmt(player.currentTime) + (cur.dur ? ' / ' + fmt(cur.dur) : '');
         try {
           if (player.duration && navigator.mediaSession && navigator.mediaSession.setPositionState)
             navigator.mediaSession.setPositionState({ duration: player.duration, playbackRate: player.playbackRate, position: Math.min(player.currentTime, player.duration) });
@@ -179,11 +194,11 @@
       for (const t of tracks) {
         const on = t === cur;
         t.row.classList.toggle('cur', on);
-        t.btn.textContent = on && playing ? '⏸ 一時停止' : '▶ 再生';
+        t.btn.textContent = on && playing ? T.pause : T.play;
         const p = on ? player.currentTime : getPos(t.src);
         const done = isDone(t.src);
-        t.st.textContent = (p > 3 ? '続き ' + fmt(p) + (t.dur ? ' / ' + fmt(t.dur) : '')
-          : (t.dur ? fmt(t.dur) : '')) + (done ? '  ✓聞いた' : '');
+        t.st.textContent = (p > 3 ? T.cont + fmt(p) + (t.dur ? ' / ' + fmt(t.dur) : '')
+          : (t.dur ? fmt(t.dur) : '')) + (done ? T.heard : '');
         if (t.ep) t.ep.classList.toggle('done', done);
       }
     }
@@ -205,18 +220,18 @@
     const box = document.createElement('div');
     box.className = 'dl';
     const h1 = document.querySelector('h1');
-    (h1 ? h1.nextSibling : document.body.firstChild).before(box);
+    if (h1) (h1.closest('header') || h1).after(box); else document.body.prepend(box);
     let size = 0;
 
     async function show() {
       const n = await cachedCount(urls);
       box.classList.toggle('saved', n === urls.length);
       if (n === urls.length) {
-        box.innerHTML = '<span class="msg">✓ 保存済み（電波がなくても聞けます）</span><button type="button" class="rm">削除</button>';
+        box.innerHTML = `<span class="msg">${T.saved}</span><button type="button" class="rm">${T.del}</button>`;
       } else {
-        const mb = size ? `・約${Math.round(size / 1048576)}MB` : '';
-        box.innerHTML = `<button type="button" class="get">⬇ オフライン用に保存（${urls.length}本${mb}）</button>` +
-          (n ? `<span class="msg">${n}/${urls.length} 保存済み</span>` : '');
+        const mb = size ? Math.round(size / 1048576) : 0;
+        box.innerHTML = `<button type="button" class="get">${T.save(urls.length, mb)}</button>` +
+          (n ? `<span class="msg">${T.part(n, urls.length)}</span>` : '');
       }
     }
     // 合計サイズ（表示用）
@@ -239,7 +254,7 @@
       try {
         for (const u of urls) {
           i++;
-          b.textContent = `保存中… ${i}/${urls.length}`;
+          b.textContent = T.saving(i, urls.length);
           if (await c.match(u)) continue;
           const r = await fetch(u, { cache: 'no-store' });
           if (!r.ok) throw new Error(r.status);
@@ -248,7 +263,7 @@
         show();
       } catch (_) {
         await show();
-        box.insertAdjacentHTML('beforeend', '<span class="msg">保存に失敗しました。電波の良い所でもう一度押してください（続きから保存します）</span>');
+        box.insertAdjacentHTML('beforeend', `<span class="msg">${T.fail}</span>`);
       }
     });
   }
@@ -259,7 +274,7 @@
     try {
       const last = JSON.parse(ls.getItem('last') || 'null');
       if (box && last) {
-        box.innerHTML = `<a class="resume" href="${last.href}"><span>▶ 続きを聞く</span>` +
+        box.innerHTML = `<a class="resume" href="${last.href}"><span>${T.resume}</span>` +
           `<b></b><span class="al"></span></a>`;
         box.querySelector('b').textContent = last.title;
         box.querySelector('.al').textContent = last.album;
@@ -269,9 +284,9 @@
       const urls = a.dataset.audios.split(',').filter(Boolean).map((p) => new URL(p, ROOT).href);
       const done = urls.filter(isDone).length;
       if (done) a.querySelector('.sub').insertAdjacentHTML('beforeend',
-        `<span class="prog">✓ ${done}/${urls.length}${done === urls.length ? ' 完了' : ''}</span>`);
+        `<span class="prog">✓ ${done}/${urls.length}${done === urls.length ? T.all : ''}</span>`);
       cachedCount(urls).then((n) => {
-        if (n && n === urls.length) a.querySelector('.sub').insertAdjacentHTML('beforeend', '<span class="off">⬇保存済</span>');
+        if (n && n === urls.length) a.querySelector('.sub').insertAdjacentHTML('beforeend', `<span class="off">${T.off}</span>`);
       });
     }
   }

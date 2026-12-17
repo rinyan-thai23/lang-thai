@@ -35,6 +35,8 @@ CATALOG = [
     }),
     ("003 タイ文字（子音44字）", ["003-thai-letters/index.html"]),
     ("004 単語帳（頻出5000語）", ["004-thai-5000/index.html"]),
+    # タイ人向け（日本語を学ぶ）。/th 以下は画面がタイ語。作り方は 001-phrase300/build_docs_th.py
+    ("🇹🇭 タイ人向け 日本語フレーズ300", ["th/index.html"]),
 ]
 
 MANIFEST = {
