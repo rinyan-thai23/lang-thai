@@ -131,6 +131,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  if (url.pathname.endsWith('.mp4')) return;  // 動画はブラウザに任せる（Range・大きいファイル）
 
   if (url.pathname.endsWith('.mp3')) {
     e.respondWith((async () => {
