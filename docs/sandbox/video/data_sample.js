@@ -1,4 +1,5 @@
 window.VIDEO = {
+ "name": "sample",
  "total": 30.81,
  "title": {
   "top": "タイの屋台・カフェで",
@@ -6,6 +7,7 @@ window.VIDEO = {
   "num": "3",
   "tail": "フレーズ"
  },
+ "end": null,
  "intro_end": 2.75,
  "outro": 27.31,
  "items": [
@@ -15,8 +17,8 @@ window.VIDEO = {
    "emoji": "👉",
    "scene": "屋台で",
    "tip": "指さし＋これで、\n何でも買える最強フレーズ",
+   "cat": "買い物・飲食・注文",
    "ja": "これください",
-   "ja_full": "これください",
    "th": "เอาอันนี้",
    "reading": "アオ アン ニー",
    "words": [
@@ -115,8 +117,8 @@ window.VIDEO = {
    "emoji": "🧋",
    "scene": "カフェで",
    "tip": "タイのドリンクは基本あまあま。\nこれで“ちょうどいい”に",
+   "cat": "買い物・飲食・注文",
    "ja": "甘さ控えめで",
-   "ja_full": "甘さ控えめで",
    "th": "หวานน้อย",
    "reading": "ワーン ノイ",
    "words": [
@@ -198,8 +200,8 @@ window.VIDEO = {
    "emoji": "🛍️",
    "scene": "お店で",
    "tip": "直訳は「家に帰る」。\n家に帰る＝持ち帰り！",
+   "cat": "買い物・飲食・注文",
    "ja": "持ち帰りで",
-   "ja_full": "持ち帰りで",
    "th": "กลับบ้าน",
    "reading": "グラップ バーン",
    "words": [
@@ -276,5 +278,6 @@ window.VIDEO = {
    "end": 27.31
   }
  ],
+ "chapters": [],
  "credit": "フレーズ300 / Lang Thai"
 };

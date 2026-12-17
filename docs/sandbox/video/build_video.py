@@ -1,0 +1,189 @@
+"""動画の「台本（タイムライン）」と「音声トラック」を作る。
+
+台帳 001-phrase300/phrase300.json と、すでにある1フレーズ音声だけを使う（TTSの追加なし）。
+出力:
+  data_<name>.js       … scene.html が読むタイムライン（何秒に何を出すか）
+  build/audio_<name>.wav … 動画に入れる音声
+  chapters_<name>.txt  … YouTube のチャプター（カテゴリの区切りがある時）
+使い方:
+  python3 docs/sandbox/video/build_video.py sample   # 30秒サンプル（3フレーズ）
+  python3 docs/sandbox/video/build_video.py mid100   # 中級100フレーズ（約15分）
+"""
+import json
+import subprocess
+import sys
+import tempfile
+import wave
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+P300 = ROOT / "001-phrase300"
+SR = 44100
+SLOW = 0.7  # ゆっくり再生の速さ
+
+# だれ向け: タイにいる（行く）日本人。「明日お店で使える」が一番うれしい。
+CONFIGS = {
+    "sample": {
+        "title": {"top": "タイの屋台・カフェで", "main": "明日から使える", "num": "3", "tail": "フレーズ"},
+        "pick": [
+            {"id": 42, "emoji": "👉", "scene": "屋台で", "tip": "指さし＋これで、\n何でも買える最強フレーズ"},
+            {"id": 44, "emoji": "🧋", "scene": "カフェで", "tip": "タイのドリンクは基本あまあま。\nこれで“ちょうどいい”に"},
+            {"id": 46, "emoji": "🛍️", "scene": "お店で", "tip": "直訳は「家に帰る」。\n家に帰る＝持ち帰り！"},
+        ],
+        "chapters": False,
+    },
+    "mid100": {
+        "title": {"top": "クイズで覚える タイ語", "main": "中級フレーズ", "num": "100", "tail": "",
+                  "sub": "日本語 → 3秒で考える → タイ語"},
+        "range": (101, 200),
+        "extra": "mid100_extra.json",  # 絵文字・場面・ワンポイント（Claudeサブエージェント作）
+        "chapters": True,
+        "end": {"main": "中級100フレーズ", "sub": "完走！おつかれさま 🎉"},
+    },
+}
+
+
+def ff(*args):
+    p = subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *args], capture_output=True)
+    if p.returncode:
+        raise RuntimeError(p.stderr.decode(errors="replace"))
+
+
+def wav_sec(p):
+    with wave.open(str(p)) as w:
+        return w.getnframes() / w.getframerate()
+
+
+def hms(t):
+    t = int(t)
+    return f"{t // 60}:{t % 60:02d}" if t < 3600 else f"{t // 3600}:{t % 3600 // 60:02d}:{t % 60:02d}"
+
+
+def main():
+    name = sys.argv[1] if len(sys.argv) > 1 else "sample"
+    cfg = CONFIGS[name]
+    db = json.loads((P300 / "phrase300.json").read_text(encoding="utf-8"))
+    by_id = {p["id"]: p for p in db["phrases"]}
+    if "pick" in cfg:
+        pick = cfg["pick"]
+    else:
+        extra = {e["id"]: e for e in json.loads((HERE / cfg["extra"]).read_text(encoding="utf-8"))}
+        a, b = cfg["range"]
+        pick = [extra[i] for i in range(a, b + 1)]
+
+    td = Path(tempfile.mkdtemp())
+    parts, t, n = [], 0.0, 0
+
+    def add(dst):
+        nonlocal t
+        s = t
+        parts.append(dst)
+        t += wav_sec(dst)
+        return s, t
+
+    def clip(src, speed=1.0, trim=None):
+        nonlocal n
+        n += 1
+        dst = td / f"c{n:04d}.wav"
+        af = []
+        if trim:
+            af.append(f"atrim={trim[0]}:{trim[1]},asetpts=PTS-STARTPTS")
+        if speed != 1.0:
+            af.append(f"atempo={speed}")
+        af.append(f"aresample={SR}")
+        ff("-i", str(src), "-ac", "1", "-ar", str(SR), "-af", ",".join(af), str(dst))
+        return add(dst)
+
+    cache = {}
+
+    def gen(expr, d):
+        key = (expr, d)
+        if key not in cache:
+            nonlocal n
+            n += 1
+            dst = td / f"g{n:04d}.wav"
+            ff("-f", "lavfi", "-i", f"aevalsrc='{expr}':s={SR}:d={d}", "-ac", "1", str(dst))
+            cache[key] = dst
+        return add(cache[key])
+
+    def gap(sec):
+        return gen("0", round(sec, 3))
+
+    chime = "sin(2*PI*784*t)*exp(-6*t)*0.45+sin(2*PI*1568*t)*exp(-9*t)*0.12"
+    chime_up = "(sin(2*PI*659*t)*lt(t,0.12)+sin(2*PI*988*t)*gte(t,0.12))*exp(-5*(t-0.12*gte(t,0.12)))*0.4"
+    tick = "sin(2*PI*1320*t)*exp(-40*t)*0.35"
+
+    # ---- オープニング（フック） ----
+    gap(0.25)
+    gen(chime_up, 0.9)
+    gap(1.6 if not cfg["chapters"] else 2.4)
+    intro_end = t
+
+    items, chapters = [], []
+    for i, pk in enumerate(pick):
+        p = by_id[pk["id"]]
+        cat = p["category"]["ja"]
+        if cfg["chapters"] and (not chapters or chapters[-1]["name"] != cat):
+            s, _ = gen(chime_up, 0.9)
+            gap(1.3)
+            chapters.append({"no": len(chapters) + 1, "name": cat, "s": round(s, 3), "e": round(t, 3)})
+        it = {"no": i + 1, "id": p["id"], "emoji": pk["emoji"], "scene": pk["scene"], "tip": pk["tip"],
+              "cat": cat, "ja": p["audio"]["ja"]["tts_text"], "th": p["th"], "reading": p["reading"]["ja"],
+              "words": [{"th": w["th"], "r": w["reading"]["ja"], "m": w["meaning"]["ja"]} for w in p["words"]]}
+        it["start"] = t
+        gen(chime, 0.5)
+        gap(0.1)
+        ja = p["audio"]["ja"]
+        it["ja_t"] = clip(P300 / ja["file"], trim=ja["speech"])
+        gap(0.35)
+        cd0 = t
+        for _ in range(3):  # カウントダウン 3,2,1（考える時間）
+            gen(tick, 0.5)
+        it["cd_t"] = (cd0, t)
+        th = p["audio"]["th"]
+        lens = [max(1, len(w["th"])) for w in p["words"]]
+        plays = []
+        for kind, speed, after in (("ans", 1.0, 0.45), ("slow", SLOW, 0.45), ("again", 1.0, 0.8)):
+            s, e = clip(P300 / th["file"], speed=speed, trim=th["speech"])
+            tot, acc, ws = sum(lens), 0, []
+            for L in lens:  # 単語の光るタイミング: 文字数で割り振る目安
+                a = s + (e - s) * acc / tot
+                acc += L
+                ws.append((round(a, 3), round(s + (e - s) * acc / tot, 3)))
+            plays.append({"kind": kind, "speed": speed, "s": round(s, 3), "e": round(e, 3), "w": ws})
+            gap(after)
+        it["plays"] = plays
+        it["end"] = t
+        items.append(it)
+
+    # ---- エンディング ----
+    outro_s = t
+    gen(chime_up, 0.9)
+    gap(2.6)
+    total = t
+
+    for it in items:
+        for k in ("start", "end"):
+            it[k] = round(it[k], 3)
+        for k in ("ja_t", "cd_t"):
+            it[k] = [round(x, 3) for x in it[k]]
+
+    data = {"name": name, "total": round(total, 3), "title": cfg["title"], "end": cfg.get("end"),
+            "intro_end": round(intro_end, 3), "outro": round(outro_s, 3), "items": items,
+            "chapters": chapters, "credit": "フレーズ300 / Lang Thai"}
+    (HERE / f"data_{name}.js").write_text(
+        "window.VIDEO = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
+    if chapters:
+        lines = ["0:00 はじめに"] + [f"{hms(c['s'])} {c['no']}. {c['name']}" for c in chapters] + [f"{hms(outro_s)} おわりに"]
+        (HERE / f"chapters_{name}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    lst = td / "list.txt"
+    lst.write_text("".join(f"file '{p}'\n" for p in parts))
+    (HERE / "build").mkdir(exist_ok=True)
+    ff("-f", "concat", "-safe", "0", "-i", str(lst), "-c", "pcm_s16le", str(HERE / "build" / f"audio_{name}.wav"))
+    print(f"{name}: total {hms(total)} ({total:.1f}s)  items {len(items)}  chapters {len(chapters)}")
+
+
+if __name__ == "__main__":
+    main()

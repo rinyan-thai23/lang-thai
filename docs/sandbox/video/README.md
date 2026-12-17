@@ -1,6 +1,7 @@
 # サンドボックス: フレーズ300 の動画（YouTube / Shorts）試作
 
-30秒サンプル: `sample_16x9.mp4`（YouTube 横 1920x1080）/ `sample_9x16.mp4`（Shorts 縦 1080x1920）。
+- 30秒サンプル: `sample_16x9.mp4`（YouTube 横 1920x1080）/ `sample_9x16.mp4`（Shorts 縦 1080x1920）。
+- 中級100フレーズ（No.101〜200, 約18分半, 横）: `mid100_16x9.mp4`。YouTube のチャプターは `chapters_mid100.txt`。
 スマホで見る: `index.html`。
 
 ## だれ向け・なぜ見続けるか
@@ -12,17 +13,19 @@
 
 ## 仕組み（HTML → mp4）
 HyperFrames や Remotion と同じ考え方。ブラウザで画面を作り、1コマずつ時間を進めて撮影 → ffmpeg で mp4。
-1. `build_sample.py` … 台帳 `001-phrase300/phrase300.json` と既存の1フレーズ音声から、タイムライン `sample_data.js` と音声 `build/audio.wav` を作る（TTSの追加なし）。
-2. `scene.html` … `window.seek(t)` で t 秒の画面を描く。アニメは t だけで決まるので毎回同じ絵になる。ブラウザで直接開くとプレビュー再生（音なし）。
-3. `render.mjs` … Playwright（Chromium）で 30fps 撮影 → ffmpeg（H.264 + AAC）。
+1. `build_video.py <名前>` … 台帳 `001-phrase300/phrase300.json` と既存の1フレーズ音声から、タイムライン `data_<名前>.js` と音声 `build/audio_<名前>.wav` を作る（TTSの追加なし）。動画の種類は中の `CONFIGS` に書く（`sample` / `mid100`）。
+2. `scene.html?d=<名前>` … `window.seek(t)` で t 秒の画面を描く。アニメは t だけで決まるので毎回同じ絵になる。ブラウザで直接開くとプレビュー再生（音なし）。長い文は自動で文字を小さくする。6本以上ならカテゴリの区切り画面と「23 / 100」表示。
+3. `render.mjs <h|v> <名前> [並列数]` … Playwright（Chromium）で 30fps 撮影 → ffmpeg（H.264 + AAC）。並列数ぶんに分けて同時に撮り、最後につなぐ。
+- `mid100_extra.json` … 中級100の絵文字・場面・ワンポイント（Claudeサブエージェント作）。
 
 ```
 cd docs/sandbox/video && npm i          # フォント（@fontsource の Kanit / M PLUS Rounded 1c）
-python3 build_sample.py                  # どこから実行してもOK
-node render.mjs h   # 横  （約1分）
-node render.mjs v   # 縦  （約1分）
+python3 build_video.py sample            # どこから実行してもOK
+node render.mjs h sample 2               # 横（約45秒）
+node render.mjs v sample 2               # 縦
+python3 build_video.py mid100
+CRF=23 node render.mjs h mid100 3        # 約18分半の動画（GitHub の100MB制限があるので画質を少し下げる）
 ```
-使うフレーズや場面・ワンポイントは `build_sample.py` の `PICK` と `TITLE` を書きかえる。
 
 ## 調べたこと（2026-12）
 - みんなのやり方は大きく2つ。

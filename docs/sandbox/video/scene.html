@@ -12,7 +12,7 @@
 :root {
   --cream: #fff7ea; --ink: #2b2118; --sub: #8a7a68; --tea: #f07a22; --tea2: #ffb15c;
   --green: #1f8a6a; --card: #ffffff;
-  --jp: "M PLUS Rounded 1c", sans-serif; --th: "Kanit", "M PLUS Rounded 1c", sans-serif;
+  --jp: "M PLUS Rounded 1c", "Kanit", sans-serif; --th: "Kanit", "M PLUS Rounded 1c", sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: #000; overflow: hidden; }
@@ -63,8 +63,8 @@ html, body { background: #000; overflow: hidden; }
 
 #q { font-weight: 800; transform-origin: 50% 50%; }
 #q .lab { display: block; font-size: 30px; color: var(--sub); font-weight: 500; letter-spacing: 4px; margin-bottom: 6px; }
-#q .ja { display: block; font-size: 104px; line-height: 1.15; }
-.v #q .ja { font-size: 96px; }
+#q .ja { display: inline-block; font-size: calc(104px * var(--kj, 1)); line-height: 1.15; white-space: nowrap; }
+.v #q .ja { font-size: calc(96px * var(--kj, 1)); }
 
 #cd { margin-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
 #cd .ask { font-size: 46px; font-weight: 800; color: var(--green); }
@@ -73,15 +73,15 @@ html, body { background: #000; overflow: hidden; }
 #cd .ring b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 84px; color: var(--tea); }
 
 #ans { position: absolute; left: 0; right: 0; display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
-.h #ans { top: 240px; gap: 8px 46px; }
+.h #ans { top: 240px; gap: 4px calc(46px * var(--k, 1)); }
 .v #ans { top: 230px; gap: 16px 40px; }
 .w { display: flex; flex-direction: column; align-items: center; }
-.w .th { font-family: var(--th); font-weight: 600; font-size: 156px; line-height: 1.32; color: var(--ink); position: relative; padding: 0 6px; }
-.v .w .th { font-size: 176px; } .v .w .r { font-size: 58px; } .v .w .m { font-size: 44px; }
+.w .th { font-family: var(--th); font-weight: 600; font-size: calc(156px * var(--k, 1)); line-height: 1.32; color: var(--ink); position: relative; padding: 0 6px; }
+.v .w .th { font-size: calc(176px * var(--k, 1)); } .v .w .r { font-size: 58px; } .v .w .m { font-size: 44px; }
 .w .th::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: 18px; height: 18px; border-radius: 9px;
   background: var(--tea2); opacity: var(--hl, 0); z-index: -1; transform: scaleX(var(--hl, 0)); transform-origin: left; }
-.w .r { font-size: 48px; font-weight: 800; color: var(--tea); margin-top: -6px; }
-.w .m { margin-top: 12px; font-size: 36px; font-weight: 800; color: #fff; background: var(--green); padding: 6px 22px; border-radius: 30px; }
+.w .r { white-space: nowrap; font-size: calc(48px * max(var(--k, 1), .62)); font-weight: 800; color: var(--tea); margin-top: -6px; }
+.w .m { white-space: nowrap; margin-top: 12px; font-size: calc(36px * max(var(--k, 1), .62)); font-weight: 800; color: #fff; background: var(--green); padding: 6px 22px; border-radius: 30px; }
 
 #badge { position: absolute; left: 50%; font-weight: 800; font-size: 34px; padding: 10px 28px; border-radius: 40px;
   background: var(--ink); color: #fff; white-space: nowrap; }
@@ -111,6 +111,17 @@ html, body { background: #000; overflow: hidden; }
 .v .rc .j { margin-left: 0; width: 100%; padding-left: 100px; font-size: 40px; }
 #outro .cta { margin-top: 18px; font-size: 44px; font-weight: 800; color: var(--sub); }
 
+.count { font-size: 30px; font-weight: 800; color: var(--sub); }
+.count b { color: var(--tea); font-size: 40px; }
+#ill .no { background: #fff; padding: 4px 18px; border-radius: 20px; }
+#chap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+#chap .cn { font-size: 40px; font-weight: 800; color: #fff; background: var(--tea); padding: 8px 30px; border-radius: 40px; }
+#chap .ct { font-size: 110px; font-weight: 800; margin-top: 30px; }
+#chap .cs { font-size: 40px; font-weight: 800; color: var(--sub); margin-top: 20px; }
+#intro .sub { font-size: 46px; font-weight: 800; color: var(--green); margin-top: 26px; }
+#fin { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#fin .f1 { font-size: 64px; font-weight: 800; color: var(--sub); }
+#fin .f2 { font-size: 120px; font-weight: 800; margin-top: 20px; }
 #bar { position: absolute; left: 0; bottom: 0; height: 10px; background: var(--tea); }
 #credit { position: absolute; right: 30px; bottom: 24px; font-size: 22px; color: #c2ab90; }
 </style>
@@ -127,10 +138,10 @@ html, body { background: #000; overflow: hidden; }
   <div id="intro">
     <div class="l1" id="i1"></div>
     <div class="l2" id="i2"></div>
-    <div class="emo" id="i3"></div>
+    <div class="emo" id="i3"></div><div class="sub" id="i4"></div>
   </div>
   <div id="card">
-    <div id="ill"><div class="circle" id="emo"></div><div class="scene" id="scene"></div></div>
+    <div id="ill"><div class="circle" id="emo"></div><div class="scene" id="scene"></div><div class="no" id="pno"></div></div>
     <div id="txt">
       <div id="q"><span class="lab">日本語</span><span class="ja" id="ja"></span></div>
       <div id="cd"><div class="ask">タイ語で言うと？</div>
@@ -142,10 +153,12 @@ html, body { background: #000; overflow: hidden; }
     <div id="tip"><div class="ico">💡</div><div><div class="lab">ワンポイント</div><div class="body" id="tipb"></div></div></div>
   </div>
   <div id="outro"></div>
+  <div id="chap"><div class="cn" id="cn"></div><div class="ct" id="ct"></div><div class="cs" id="cs"></div></div>
+  <div id="fin"><div class="f1" id="f1"></div><div class="f2" id="f2"></div></div>
   <div id="bar"></div>
   <div id="credit"></div>
 </div>
-<script src="sample_data.js"></script>
+<script>document.write('<script src="data_' + (new URLSearchParams(location.search).get("d") || "sample") + '.js"><\/script>');</script>
 <script>
 // t（秒）を渡すと、その瞬間の画面を描く。アニメはすべて t だけで決まる（＝何度書き出しても同じ絵）。
 const V = window.VIDEO;
@@ -159,16 +172,21 @@ const outCubic = (x) => 1 - Math.pow(1 - x, 3);
 const W = vert ? 1080 : 1920, H = vert ? 1920 : 1080;
 
 $("credit").textContent = V.credit;
-V.items.forEach(() => { const p = document.createElement("div"); p.className = "pip"; p.innerHTML = "<i></i>"; $("pips").appendChild(p); });
+const many = V.items.length > 5;
+if (many) $("pips").outerHTML = '<div class="count" id="count"></div>';
+else V.items.forEach(() => { const p = document.createElement("div"); p.className = "pip"; p.innerHTML = "<i></i>"; $("pips").appendChild(p); });
 const T = V.title;
 $("i1").textContent = T.top;
 $("i2").innerHTML = (vert ? T.main + "<br>" : T.main + " ") + `<span class="num" id="inum">${T.num}</span>${T.tail}`;
-$("i3").textContent = V.items.map((x) => x.emoji).join("");
-$("outro").innerHTML = `<h2>3つとも<em>言えた？</em></h2>` + V.items.map((x) =>
+$("i3").textContent = V.items.slice(0, 3).map((x) => x.emoji).join("");
+$("i4").textContent = T.sub || "";
+if (V.end) { $("f1").textContent = V.end.main; $("f2").textContent = V.end.sub; }
+if (!V.end) $("outro").innerHTML = `<h2>3つとも<em>言えた？</em></h2>` + V.items.map((x) =>
   `<div class="rc"><span class="e">${x.emoji}</span><span class="t">${x.th}</span><span class="r">${x.reading}</span><span class="j">${x.ja}</span></div>`).join("")
   + `<div class="cta">📌 保存して、お店で見返してね</div>`;
 
 let curItem = -1;
+document.fonts.addEventListener("loadingdone", () => { curItem = -1; });  // フォントが来たら測り直す
 function setItem(i) {
   if (i === curItem) return;
   curItem = i;
@@ -177,7 +195,16 @@ function setItem(i) {
   $("scene").textContent = it.scene;
   $("ja").textContent = it.ja;
   $("tipb").textContent = it.tip;
+  $("pno").textContent = "No." + it.id;
   $("ans").innerHTML = it.words.map((w) => `<div class="w"><div class="th">${w.th}</div><div class="r">${w.r}</div><div class="m">${w.m}</div></div>`).join("");
+  if (many) $("count").innerHTML = `<b>${it.no}</b> / ${V.items.length}`;
+  // 長い文は文字を小さくして1行に収める
+  const box = $("txt").clientWidth - 20;
+  let kj = 1; $("q").style.setProperty("--kj", 1);
+  while ($("ja").offsetWidth > box && kj > 0.5) { kj -= 0.04; $("q").style.setProperty("--kj", kj); }
+  let k = 1; const A = $("ans"); A.style.setProperty("--k", 1);
+  const oneRow = () => { const c = [...A.children]; return c.every((x) => x.offsetTop === c[0].offsetTop); };
+  while (!oneRow() && k > 0.56) { k -= 0.03; A.style.setProperty("--k", k); }
 }
 const show = (el, o, tf) => { el.style.opacity = o; el.style.transform = tf || ""; el.style.visibility = o > 0.001 ? "visible" : "hidden"; };
 
@@ -203,8 +230,9 @@ window.seek = function (t) {
   // どのフレーズ中？
   let idx = -1;
   V.items.forEach((it, i) => { if (t >= it.start - 0.3 && t < it.end + 0.05) idx = i; });
-  V.items.forEach((it, i) => { $("pips").children[i].firstChild.style.width = (100 * clamp((t - it.start) / (it.end - it.start))) + "%"; });
+  if (!many) V.items.forEach((it, i) => { $("pips").children[i].firstChild.style.width = (100 * clamp((t - it.start) / (it.end - it.start))) + "%"; });
 
+  if (many) show($("count"), t < V.items[0].start - 0.3 ? 0 : 1);  // オープニング中は番号を出さない
   if (idx < 0) { show($("card"), 0); }
   else {
     setItem(idx);
@@ -265,8 +293,30 @@ window.seek = function (t) {
     show($("tip"), clamp(tin), `translateY(${(1 - tin) * 80}px)`);
   }
 
+  // カテゴリの区切り画面
+  let co2 = 0, ch = null;
+  for (const c of V.chapters || []) {
+    const o = ramp(t, c.s - 0.05, 0.3) * (1 - ramp(t, c.e - 0.25, 0.25));
+    if (o > co2) { co2 = o; ch = c; }
+  }
+  show($("chap"), co2);
+  if (ch) {
+    $("cn").textContent = `${ch.no} / ${V.chapters.length}`;
+    $("ct").textContent = ch.name;
+    $("cs").textContent = "10フレーズ";
+    const a = outBack(ramp(t, ch.s, 0.5));
+    $("ct").style.transform = `scale(${0.8 + 0.2 * a})`;
+    $("cn").style.transform = `translateY(${(1 - a) * -40}px)`;
+  }
+
   // エンディング
   const oo = ramp(t, V.outro - 0.1, 0.35);
+  if (V.end) {
+    show($("outro"), 0);
+    show($("fin"), oo);
+    show($("f2"), ramp(t, V.outro + 0.3, 0.3), `scale(${0.7 + 0.3 * outBack(ramp(t, V.outro + 0.3, 0.5))})`);
+  } else show($("fin"), 0);
+  if (!V.end) {
   show($("outro"), oo);
   if (oo > 0) {
     show($("outro").querySelector("h2"), oo, `scale(${0.8 + 0.2 * outBack(ramp(t, V.outro, 0.45))})`);
@@ -275,6 +325,7 @@ window.seek = function (t) {
       show(el, clamp(a), `translateX(${(1 - a) * 160}px)`);
     });
     show($("outro").querySelector(".cta"), ramp(t, V.outro + 1.2, 0.4));
+  }
   }
 };
 window.READY = document.fonts.ready.then(() => { window.seek(0); return true; });
