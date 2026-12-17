@@ -35,8 +35,6 @@ CATALOG = [
     }),
     ("003 タイ文字（子音44字）", ["003-thai-letters/index.html"]),
     ("004 単語帳（頻出5000語）", ["004-thai-5000/index.html"]),
-    # タイ人向け（日本語を学ぶ）。/th 以下は画面がタイ語。作り方は 001-phrase300/build_docs_th.py
-    ("🇹🇭 タイ人向け 日本語フレーズ300", ["th/index.html"]),
 ]
 
 MANIFEST = {
@@ -192,7 +190,11 @@ def build_index() -> str:
             parts.append(
                 f'<a class="vol" href="{e(rel)}" data-audios="{e(",".join(info["audios"]))}">'
                 f'<b>{e(info["title"])}</b><span class="sub">{sub}</span></a>')
-    return head("タイ語リスニング", root="") + f"""<header class="brand"><img src="icons/icon-192.png" alt=""><h1>タイ語リスニング<small><span lang="th">ฟังภาษาไทยทุกวัน</span> ・ 毎日すこしずつ</small></h1></header>
+    # 右上の言語バッジ → タイ人向け（日本語を学ぶ）版 /th。作り方は 001-phrase300/build_docs_th.py
+    badge = ('.brand{position:relative}.lang-badge{position:absolute;top:2px;right:0;font-size:13px;'
+             'padding:5px 11px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);'
+             'text-decoration:none;font-weight:600;background:var(--card)}')
+    return head("タイ語リスニング", root="", style=badge) + f"""<header class="brand"><a class="lang-badge" href="th/index.html" lang="th">ภาษาไทย</a><img src="icons/icon-192.png" alt=""><h1>タイ語リスニング<small><span lang="th">ฟังภาษาไทยทุกวัน</span> ・ 毎日すこしずつ</small></h1></header>
 {chr(10).join(parts)}
 <details class="howto"><summary>使い方</summary>
 <p>・<b>ホーム画面に追加</b>するとアプリになります（iPhone: Safariの共有ボタン →「ホーム画面に追加」）。</p>

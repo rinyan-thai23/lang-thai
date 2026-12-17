@@ -106,8 +106,11 @@ def build_index(data: dict) -> str:
              ".phr .k{font-family:var(--jp);font-size:13px;color:var(--sub,#888)}"
              ".phr .r{color:var(--accent)}.phr .tip{font-size:12px;color:var(--sub,#888);margin-top:2px}"
              ".cat{font-size:12px;color:var(--sub,#888);margin:14px 0 2px;font-weight:600}"
-             ".jp-link{text-align:center;font-size:13px;margin:28px 0 8px}")
-    return head(TITLE, style=style, **HEAD) + f"""<header class="brand"><img src="../icons/icon-192.png" alt=""><h1>{TITLE}<small><span lang="ja">日本語フレーズ300</span> ・ ฟังทุกวัน วันละนิด</small></h1></header>
+             ".brand{position:relative}.lang-badge{position:absolute;top:2px;right:0;font-size:13px;"
+             "padding:5px 11px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);"
+             "text-decoration:none;font-weight:600;background:var(--card);font-family:var(--jp)}"
+             ".brand h1{padding-right:64px}")
+    return head(TITLE, style=style, **HEAD) + f"""<header class="brand"><a class="lang-badge" href="../index.html" lang="ja">日本語</a><img src="../icons/icon-192.png" alt=""><h1>{TITLE}<small><span lang="ja">日本語フレーズ300</span> ・ ฟังทุกวัน วันละนิด</small></h1></header>
 <p class="lead">ประโยคพูดจริงในชีวิตประจำวัน ระดับต้น・กลาง・สูง อย่างละ 100 วลี<br>
 ฟังแบบนี้: 🔔 → <b>ภาษาไทย</b> 1 ครั้ง → <b>ภาษาญี่ปุ่น</b> 5 ครั้ง (ปกติ 2 ครั้ง + เร็วขึ้น 1.25x 3 ครั้ง)<br>
 ลองพูดตามเสียงภาษาญี่ปุ่นนะ!<br>
@@ -120,7 +123,6 @@ def build_index(data: dict) -> str:
 <p>・แอปจำตำแหน่งที่ฟังค้างไว้ให้อัตโนมัติ จบระดับหนึ่งแล้วจะเล่นระดับต่อไปเอง</p>
 <p>・ปรับความเร็วได้ที่ปุ่ม「1x」ในแถบเล่นด้านล่าง</p>
 </details>
-<p class="jp-link"><a href="../index.html" lang="ja">日本語版（タイ語を学ぶ）トップへ</a></p>
 """ + foot()
 
 
