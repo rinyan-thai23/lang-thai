@@ -9,7 +9,7 @@
   python3 docs/sandbox/video/build_video.py sample   # 30秒サンプル（3フレーズ）
   python3 docs/sandbox/video/build_video.py mid100   # 中級100フレーズ（約15分）
 """
-from align_words import word_fracs
+from align_words import word_fracs, mora_weight
 import json
 import subprocess
 import sys
@@ -34,6 +34,18 @@ CONFIGS = {
         ],
         "chapters": False,
         "layout": "c",  # 問題中は絵が主役 → 答えで小さく（scene.html の lay-c）
+    },
+    # タイ人向け（別チャンネル）: タイ語を聞く → 3秒考える → 日本語（ひらがな＋タイ文字の読み）を3回
+    "th_sample": {
+        "edition": "th",
+        "title": {"top": "ภาษาญี่ปุ่นใช้ได้จริงกับเพื่อนร่วมงาน", "main": "ประโยคสั้นๆ", "num": "3", "tail": " ประโยค",
+                  "sub": "ฟังภาษาไทย → คิด 3 วินาที → พูดภาษาญี่ปุ่น"},
+        "pick": [
+            {"id": 21, "img": "img_th/021.jpg", "emoji": "✋", "scene_th": "ที่ทำงาน", "tip_th": "ちょっと = นิดนึง\nใช้ได้ทั้งกับเพื่อนและหัวหน้า"},
+            {"id": 38, "img": "img_th/038.jpg", "emoji": "🐢", "scene_th": "ตอนคุย", "tip_th": "ฟังไม่ทันก็ไม่ต้องอาย\nคนญี่ปุ่นยินดีพูดช้าลงให้"},
+            {"id": 50, "img": "img_th/050.jpg", "emoji": "😋", "scene_th": "ตอนกินข้าว", "tip_th": "พูดตอนกินข้าวกับคนญี่ปุ่น\nเขาจะดีใจมาก"},
+        ],
+        "chapters": False, "layout": "c", "fonts": True,
     },
     "lv1": {
         "title": {"top": "クイズで覚える タイ語", "main": "初級フレーズ", "num": "100", "tail": "",
@@ -100,6 +112,7 @@ def short_cfg(sid):
 def main():
     name = sys.argv[1] if len(sys.argv) > 1 else "sample"
     cfg = short_cfg(name) if name[:1] == "S" and name[1:].isdigit() else CONFIGS[name]
+    TH = cfg.get("edition") == "th"
     db = json.loads((P300 / "phrase300.json").read_text(encoding="utf-8"))
     by_id = {p["id"]: p for p in db["phrases"]}
     new = P300 / "shorts" / "new_phrases.json"  # ショート用の新フレーズ（id 901〜, make_new_phrases.py）
@@ -168,22 +181,29 @@ def main():
             s, _ = gen(chime_up, 0.9)
             gap(1.3)
             chapters.append({"no": len(chapters) + 1, "name": cat, "s": round(s, 3), "e": round(t, 3)})
-        it = {"no": i + 1, "id": p["id"], "emoji": pk["emoji"], "img": pk.get("img", ""), "scene": pk["scene"], "tip": pk["tip"],
-              "cat": cat, "ja": p["audio"]["ja"]["tts_text"], "th": p["th"], "reading": p["reading"]["ja"],
-              "words": [{"th": w["th"], "r": w["reading"]["ja"], "m": w["meaning"]["ja"]} for w in p["words"]]}
+        if TH:  # 問題＝タイ語、答え＝日本語（かな）。読みはタイ文字、意味はタイ語
+            jw = p["ja_words"]
+            it = {"no": i + 1, "id": p["id"], "emoji": pk["emoji"], "img": pk.get("img", ""), "scene": pk.get("scene_th", ""),
+                  "tip": pk.get("tip_th") or p.get("tips", {}).get("th", ""), "cat": p["category"].get("th", cat),
+                  "ja": p["th"], "th": "".join(w["kana"] for w in jw), "reading": " ".join(w["reading"]["th"] for w in jw),
+                  "words": [{"th": w["kana"], "r": w["reading"]["th"], "m": w["meaning"]["th"]} for w in jw]}
+        else:
+            it = {"no": i + 1, "id": p["id"], "emoji": pk["emoji"], "img": pk.get("img", ""), "scene": pk["scene"], "tip": pk["tip"],
+                  "cat": cat, "ja": p["audio"]["ja"]["tts_text"], "th": p["th"], "reading": p["reading"]["ja"],
+                  "words": [{"th": w["th"], "r": w["reading"]["ja"], "m": w["meaning"]["ja"]} for w in p["words"]]}
         it["start"] = t
         gen(chime, 0.5)
         gap(0.1)
-        ja = p["audio"]["ja"]
-        it["ja_t"] = clip(P300 / ja["file"], trim=ja["speech"])
+        qa, aa = (p["audio"]["th"], p["audio"]["ja"]) if TH else (p["audio"]["ja"], p["audio"]["th"])
+        it["ja_t"] = clip(P300 / qa["file"], trim=qa["speech"])
         gap(0.35)
         cd0 = t
         for _ in range(3):  # カウントダウン 3,2,1（考える時間）
             gen(tick, 0.5)
         it["cd_t"] = (cd0, t)
-        th = p["audio"]["th"]
-        # 単語が光るタイミング: 声が出ている所と音節数から（align_words.py）
-        fr = word_fracs(P300 / th["file"], th["speech"], [w["th"] for w in p["words"]])
+        th = aa
+        # 単語が光るタイミング: 声が出ている所と音節数から（align_words.py）。日本語は拍の数で
+        fr = word_fracs(P300 / th["file"], th["speech"], [w["th"] for w in it["words"]], mora_weight if TH else None)
         plays = []
         for kind, speed, after in (("ans", 1.0, 0.45), ("slow", SLOW, 0.45), ("again", 1.0, 0.8)):
             s, e = clip(P300 / th["file"], speed=speed, trim=th["speech"])
@@ -206,9 +226,9 @@ def main():
         for k in ("ja_t", "cd_t"):
             it[k] = [round(x, 3) for x in it[k]]
 
-    data = {"name": name, "total": round(total, 3), "title": cfg["title"], "end": cfg.get("end"), "layout": cfg.get("layout", ""), "fonts": cfg.get("fonts", False), "short": cfg.get("short", False),
+    data = {"edition": cfg.get("edition", ""), "name": name, "total": round(total, 3), "title": cfg["title"], "end": cfg.get("end"), "layout": cfg.get("layout", ""), "fonts": cfg.get("fonts", False), "short": cfg.get("short", False),
             "intro_end": round(intro_end, 3), "outro": round(outro_s, 3), "items": items,
-            "chapters": chapters, "credit": "フレーズ300 / Lang Thai"}
+            "chapters": chapters, "credit": "ภาษาญี่ปุ่น 300 วลี" if TH else "フレーズ300 / Lang Thai"}
     (HERE / f"data_{name}.js").write_text(
         "window.VIDEO = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
     if chapters:

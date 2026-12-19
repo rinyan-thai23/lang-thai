@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="node_modules/@fontsource/mali/thai-600.css">
 <link rel="stylesheet" href="node_modules/@fontsource/m-plus-rounded-1c/500.css">
 <link rel="stylesheet" href="node_modules/@fontsource/m-plus-rounded-1c/800.css">
+<link rel="stylesheet" href="node_modules/@fontsource/klee-one/600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/yomogi/400.css">
 <style>
 :root {
   --cream: #fff7ea; --ink: #2b2118; --sub: #8a7a68; --tea: #f07a22; --tea2: #ffb15c;
@@ -179,6 +181,9 @@ html, body { background: #000; overflow: hidden; }
 .short #intro .emo img { width: 260px; height: 260px; object-fit: cover; border-radius: 36px; box-shadow: 0 10px 30px rgba(120,80,30,.18); }
 .short #intro .sub { font-size: 80px; color: var(--ink, #2b2118); margin-top: 50px; }
 .short #intro .sub .num { color: var(--tea); font-size: 1.4em; }
+.ed-th .w .th { font-weight: 600; }
+.ed-th .w .r, .ed-th .w .m, .ed-th #ja, .ed-th .rc .r, .ed-th .rc .j { font-family: "Kanit", var(--jp); }
+.ed-th .rc .t { font-family: "M PLUS Rounded 1c", var(--th); font-weight: 800; }
 </style>
 </head>
 <body>
@@ -226,12 +231,23 @@ const vert = new URLSearchParams(location.search).get("v") === "1";
 const lay = new URLSearchParams(location.search).get("lay") ?? (V.layout || "");  // ?lay= で上書きして試せる
 // 3回の再生でタイ文字のフォントを変える（いろいろな字形に慣れる）。?fonts=0/1 で上書き
 const fq = new URLSearchParams(location.search).get("fonts");
-const FONTS = (fq === null ? V.fonts : fq === "1") ? {
+const ED_TH = V.edition === "th";  // タイ人向け: 答えは日本語（ひらがな）なので日本語の3フォント
+const FONTS = (fq === null ? V.fonts : fq === "1") ? ED_TH ? {
+  ans: { f: '"M PLUS Rounded 1c"', n: "丸ゴシック" },  // いちばんよく見る形
+  slow: { f: '"Klee One"', n: "教科書体" },           // 教科書・書き順に近い形
+  again: { f: '"Yomogi"', n: "手書き風" },            // 手書きメモ
+} : {
   ans: { f: '"Kanit"', n: "ふつう体" },        // ループなし。看板・広告・スマホでよく見る
   slow: { f: '"Sarabun"', n: "教科書体" },     // ループあり。教科書・役所の書類
   again: { f: '"Mali"', n: "手書き風" },       // 手書きメモ・お店のPOP
 } : null;
-document.body.className = (vert ? "v" : "h") + (lay ? " lay-" + lay : "") + (FONTS ? " fonts3" : "") + (V.short ? " short" : "");
+document.body.className = (vert ? "v" : "h") + (lay ? " lay-" + lay : "") + (FONTS ? " fonts3" : "") + (V.short ? " short" : "") + (ED_TH ? " ed-th" : "");
+if (ED_TH) {  // 画面の言葉をタイ語に
+  document.querySelector(".brand").innerHTML = '<span class="flag">🇯🇵</span>ภาษาญี่ปุ่น <small>300 วลี</small>';
+  document.querySelector("#q .lab").textContent = "ภาษาไทย";
+  document.querySelector("#cd .ask").textContent = "ภาษาญี่ปุ่นพูดว่า?";
+  document.querySelector("#tip .lab").textContent = "เกร็ดเล็กๆ";
+}
 const $ = (id) => document.getElementById(id);
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const ramp = (t, a, d) => clamp((t - a) / d);
@@ -266,9 +282,9 @@ if (V.short) {  // ショート: フック（だれの悩みか）を主役に�
   $("i4").innerHTML = `<span class="num" id="inum">${T.num}</span>${T.tail}`;
 }
 if (V.end) { $("f1").textContent = V.end.main; $("f2").textContent = V.end.sub; }
-if (!V.end) $("outro").innerHTML = `<h2>3つとも<em>言えた？</em></h2>` + V.items.map((x) =>
+if (!V.end) $("outro").innerHTML = (ED_TH ? `<h2>พูดได้<em>ครบไหม?</em></h2>` : `<h2>3つとも<em>言えた？</em></h2>`) + V.items.map((x) =>
   `<div class="rc"><span class="e">${x.img ? `<img src="${x.img}">` : x.emoji}</span><span class="t">${x.th}</span><span class="r">${x.reading}</span><span class="j">${x.ja}</span></div>`).join("")
-  + `<div class="cta">📌 保存して、お店で見返してね</div>`;
+  + (ED_TH ? `<div class="cta">📌 กดบันทึกไว้ แล้วลองพูดที่ทำงานนะ</div>` : `<div class="cta">📌 保存して、お店で見返してね</div>`);
 
 let curItem = -1;
 document.fonts.addEventListener("loadingdone", () => { curItem = -1; });  // フォントが来たら測り直す

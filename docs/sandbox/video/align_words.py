@@ -42,9 +42,15 @@ def envelope(path, trim):
     return np.convolve(e, np.ones(3) / 3, mode="same")  # 少しなめらかに
 
 
-def word_fracs(path, trim, words):
-    """[(start_frac, end_frac), ...] を返す"""
-    ws = [syl_weight(w) for w in words]
+def mora_weight(kana):
+    """日本語（かな）の重み＝拍の数。小さいゃゅょ等は数えない。記号は無視"""
+    k = re.sub(r"[、。！？!?～〜\s（）()・]", "", kana)
+    return max(len(re.sub(r"[ゃゅょぁぃぅぇぉゎャュョァィゥェォヮ]", "", k)), 0.5)
+
+
+def word_fracs(path, trim, words, weight=None):
+    """[(start_frac, end_frac), ...] を返す。weight=mora_weight で日本語にも使える"""
+    ws = [(weight or syl_weight)(w) for w in words]
     ws[-1] += 0.5  # 文の最後の音節は長く伸びる
     tot = sum(ws)
     env = envelope(path, trim)

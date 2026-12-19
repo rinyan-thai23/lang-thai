@@ -12,8 +12,10 @@
   "dependencies": {
     "@fontsource/itim": "^5.3.1",
     "@fontsource/kanit": "^5.3.1",
+    "@fontsource/klee-one": "^5.3.2",
     "@fontsource/m-plus-rounded-1c": "^5.3.1",
     "@fontsource/mali": "^5.3.1",
-    "@fontsource/sarabun": "^5.3.1"
+    "@fontsource/sarabun": "^5.3.1",
+    "@fontsource/yomogi": "^5.3.2"
   }
 }
