@@ -42,3 +42,9 @@ python3 001-phrase300/build_docs.py && python3 site/build_site.py        # 台�
 python3 001-phrase300/build_combined.py --start 1 --end 100 --name th_lv1 --edition th   # th_lv2,3 も（並列で走らせない: 台帳を同時に書くため）
 python3 001-phrase300/build_docs_th.py && python3 site/build_site.py
 ```
+
+## ショート動画の企画: `shorts/shorts.json`
+
+300フレーズを「1本＝1つの場面×3フレーズ」に分けたショート動画（縦・30〜40秒）の企画台帳（全103本。300フレーズを全部1回ずつ＋300にない新フレーズの3本）。
+`sid`（おすすめ投稿順）/ `priority`（A すぐ作る・B 次・C 中上級ネタ）/ `series` / `hook`（最初の2秒）/ `who`（誰向け）/ `why`（なぜ喜ばれる）/ `phrases`（phrase300 の id。null は新フレーズで th/ja を直接持つ）/ `status`（idea→ready→made→posted）/ `video` / `posted`。
+`python3 001-phrase300/shorts/build_shorts.py` → `shorts/shorts.csv`（表計算用）と `docs/001-phrase300/shorts.html`（一覧ページ）。

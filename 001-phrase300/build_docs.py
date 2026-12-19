@@ -68,6 +68,7 @@ def build_phrases_html(data: dict) -> str:
 <p class="lead">初級・中級・上級 各100フレーズ。チャイム → 日本語 → タイ語（ふつう1回＋1.5倍4回）。<br>
 <b>🎬 動画モード</b>は、音声に合わせて単語が光る画面を見続けられます。フレーズを押すと、そこから動画モードで再生します。</p>
 <p class="vbtn"><a href="video.html">🎬 動画モード（続きから）</a></p>
+<p class="back"><a href="shorts.html">📱 ショート動画の企画（{len(json.loads((Path(__file__).resolve().parent / "shorts" / "shorts.json").read_text(encoding="utf-8"))["shorts"])}本）›</a></p>
 {chr(10).join(body)}
 """ + foot()
 
