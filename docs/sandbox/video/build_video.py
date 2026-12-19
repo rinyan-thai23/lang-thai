@@ -89,10 +89,8 @@ def short_cfg(sid):
     sh = json.loads((P300 / "shorts" / "shorts.json").read_text(encoding="utf-8"))
     s = next(x for x in sh["shorts"] if x["sid"] == sid)
     extra = {}
-    for f in ("lv1_extra.json", "mid100_extra.json", "lv3_extra.json"):
+    for f in ("lv1_extra.json", "mid100_extra.json", "lv3_extra.json", "new_extra.json"):
         extra.update({e["id"]: e for e in json.loads((HERE / f).read_text(encoding="utf-8"))})
-    if any(p.get("id") is None for p in s["phrases"]):
-        raise SystemExit(f"{sid}: 300にない新フレーズを含む（音声・単語分けが先に必要）")
     return {"title": {"top": s["title"], "main": s["hook"], "num": str(len(s["phrases"])), "tail": "フレーズで言える"},
             "short": True,
             "pick": [extra[p["id"]] for p in s["phrases"]], "chapters": False, "layout": "c", "fonts": True,
@@ -104,6 +102,9 @@ def main():
     cfg = short_cfg(name) if name[:1] == "S" and name[1:].isdigit() else CONFIGS[name]
     db = json.loads((P300 / "phrase300.json").read_text(encoding="utf-8"))
     by_id = {p["id"]: p for p in db["phrases"]}
+    new = P300 / "shorts" / "new_phrases.json"  # ショート用の新フレーズ（id 901〜, make_new_phrases.py）
+    if new.exists():
+        by_id.update({p["id"]: p for p in json.loads(new.read_text(encoding="utf-8"))["phrases"]})
     if "pick" in cfg:
         pick = cfg["pick"]
     else:

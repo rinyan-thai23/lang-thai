@@ -280,7 +280,7 @@ function setItem(i) {
   $("scene").textContent = it.scene;
   $("ja").textContent = it.ja;
   $("tipb").textContent = it.tip;
-  $("pno").textContent = "No." + it.id;
+  $("pno").textContent = it.id > 900 ? "ショート限定" : "No." + it.id;
   $("ans").innerHTML = it.words.map((w) => `<div class="w"><div class="th">${w.th}</div><div class="r">${w.r}</div><div class="m">${w.m}</div></div>`).join("");
   if (many) $("count").innerHTML = `<b>${it.no}</b> / ${V.items.length}`;
   // 長い文は文字を小さくして1行に収める。

@@ -1,0 +1,538 @@
+{
+ "meta": {
+  "about": "ショート用の新フレーズ。形は phrase300.json と同じ。make_new_phrases.py で音声"
+ },
+ "phrases": [
+  {
+   "id": 901,
+   "level": 1,
+   "category": {
+    "ja": "セブンのレジで"
+   },
+   "th": "ไม่รับถุงค่ะ",
+   "ja": "袋はいりません",
+   "reading": {
+    "ja": "マイ ラップ トゥン カ"
+   },
+   "words": [
+    {
+     "th": "ไม่",
+     "reading": {
+      "ja": "マイ"
+     },
+     "meaning": {
+      "ja": "〜ない"
+     }
+    },
+    {
+     "th": "รับ",
+     "reading": {
+      "ja": "ラップ"
+     },
+     "meaning": {
+      "ja": "受け取る"
+     }
+    },
+    {
+     "th": "ถุง",
+     "reading": {
+      "ja": "トゥン"
+     },
+     "meaning": {
+      "ja": "袋"
+     }
+    },
+    {
+     "th": "ค่ะ",
+     "reading": {
+      "ja": "カ"
+     },
+     "meaning": {
+      "ja": "です（女性）"
+     }
+    }
+   ],
+   "audio": {
+    "ja": {
+     "file": "output/audio/901_ja.mp3",
+     "tts_text": "袋はいりません",
+     "speech": [
+      0.0,
+      1.27
+     ],
+     "duration": 1.27
+    },
+    "th": {
+     "file": "output/audio/901_th.mp3",
+     "tts_text": "ไม่รับถุงค่ะ",
+     "speech": [
+      0.0,
+      1.18
+     ],
+     "duration": 1.18
+    }
+   },
+   "note": "ショート用の新フレーズ（300にない）。ネイティブチェック推奨"
+  },
+  {
+   "id": 902,
+   "level": 1,
+   "category": {
+    "ja": "セブンのレジで"
+   },
+   "th": "อุ่นด้วยค่ะ",
+   "ja": "温めてください",
+   "reading": {
+    "ja": "ウン ドゥアイ カ"
+   },
+   "words": [
+    {
+     "th": "อุ่น",
+     "reading": {
+      "ja": "ウン"
+     },
+     "meaning": {
+      "ja": "温める"
+     }
+    },
+    {
+     "th": "ด้วย",
+     "reading": {
+      "ja": "ドゥアイ"
+     },
+     "meaning": {
+      "ja": "お願い"
+     }
+    },
+    {
+     "th": "ค่ะ",
+     "reading": {
+      "ja": "カ"
+     },
+     "meaning": {
+      "ja": "です（女性）"
+     }
+    }
+   ],
+   "audio": {
+    "ja": {
+     "file": "output/audio/902_ja.mp3",
+     "tts_text": "温めてください",
+     "speech": [
+      0.0,
+      1.13
+     ],
+     "duration": 1.13
+    },
+    "th": {
+     "file": "output/audio/902_th.mp3",
+     "tts_text": "อุ่นด้วยค่ะ",
+     "speech": [
+      0.0,
+      0.94
+     ],
+     "duration": 0.94
+    }
+   },
+   "note": "ショート用の新フレーズ（300にない）。ネイティブチェック推奨"
+  },
+  {
+   "id": 903,
+   "level": 1,
+   "category": {
+    "ja": "セブンのレジで"
+   },
+   "th": "ขอหลอดด้วยค่ะ",
+   "ja": "ストローもください",
+   "reading": {
+    "ja": "コー ロート ドゥアイ カ"
+   },
+   "words": [
+    {
+     "th": "ขอ",
+     "reading": {
+      "ja": "コー"
+     },
+     "meaning": {
+      "ja": "ください"
+     }
+    },
+    {
+     "th": "หลอด",
+     "reading": {
+      "ja": "ロート"
+     },
+     "meaning": {
+      "ja": "ストロー"
+     }
+    },
+    {
+     "th": "ด้วย",
+     "reading": {
+      "ja": "ドゥアイ"
+     },
+     "meaning": {
+      "ja": "〜も"
+     }
+    },
+    {
+     "th": "ค่ะ",
+     "reading": {
+      "ja": "カ"
+     },
+     "meaning": {
+      "ja": "です（女性）"
+     }
+    }
+   ],
+   "audio": {
+    "ja": {
+     "file": "output/audio/903_ja.mp3",
+     "tts_text": "ストローもください",
+     "speech": [
+      0.0,
+      1.85
+     ],
+     "duration": 1.85
+    },
+    "th": {
+     "file": "output/audio/903_th.mp3",
+     "tts_text": "ขอหลอดด้วยค่ะ",
+     "speech": [
+      0.276,
+      2.02
+     ],
+     "duration": 2.02
+    }
+   },
+   "note": "ショート用の新フレーズ（300にない）。ネイティブチェック推奨"
+  },
+  {
+   "id": 904,
+   "level": 1,
+   "category": {
+    "ja": "辛さを調整する"
+   },
+   "th": "ไม่เผ็ด",
+   "ja": "辛くしないで",
+   "reading": {
+    "ja": "マイ ペット"
+   },
+   "words": [
+    {
+     "th": "ไม่",
+     "reading": {
+      "ja": "マイ"
+     },
+     "meaning": {
+      "ja": "〜ない"
+     }
+    },
+    {
+     "th": "เผ็ด",
+     "reading": {
+      "ja": "ペット"
+     },
+     "meaning": {
+      "ja": "辛い"
+     }
+    }
+   ],
+   "audio": {
+    "ja": {
+     "file": "output/audio/904_ja.mp3",
+     "tts_text": "辛くしないで",
+     "speech": [
+      0.324,
+      1.85
+     ],
+     "duration": 1.85
+    },
+    "th": {
+     "file": "output/audio/904_th.mp3",
+     "tts_text": "ไม่เผ็ด",
+     "speech": [
+      0.0,
+      0.7
+     ],
+     "duration": 0.7
+    }
+   },
+   "note": "ショート用の新フレーズ（300にない）。ネイティブチェック推奨"
+  },
+  {
+   "id": 905,
+   "level": 1,
+   "category": {
+    "ja": "辛さを調整する"
+   },
+   "th": "เผ็ดนิดหน่อย",
+   "ja": "ちょっとだけ辛く",
+   "reading": {
+    "ja": "ペット ニットノイ"
+   },
+   "words": [
+    {
+     "th": "เผ็ด",
+     "reading": {
+      "ja": "ペット"
+     },
+     "meaning": {
+      "ja": "辛い"
+     }
+    },
+    {
+     "th": "นิดหน่อย",
+     "reading": {
+      "ja": "ニットノイ"
+     },
+     "meaning": {
+      "ja": "少し"
+     }
+    }
+   ],
+   "audio": {
+    "ja": {
+     "file": "output/audio/905_ja.mp3",
+     "tts_text": "ちょっとだけ辛く",
+     "speech": [
+      0.0,
+      1.3
+     ],
+     "duration": 1.3
+    },
+    "th": {
+     "file": "output/audio/905_th.mp3",
+     "tts_text": "เผ็ดนิดหน่อย",
+     "speech": [
+      0.101,
+      1.2
+     ],
+     "duration": 1.2
+    }
+   },
+   "note": "ショート用の新フレーズ（300にない）。ネイティブチェック推奨"
+  },
+  {
+   "id": 906,
+   "level": 1,
+   "category": {
+    "ja": "辛さを調整する"
+   },
+   "th": "ไม่ใส่ผักชี",
+   "ja": "パクチー抜きで",
+   "reading": {
+    "ja": "マイ サイ パックチー"
+   },
+   "words": [
+    {
+     "th": "ไม่",
+     "reading": {
+      "ja": "マイ"
+     },
+     "meaning": {
+      "ja": "〜ない"
+     }
+    },
+    {
+     "th": "ใส่",
+     "reading": {
+      "ja": "サイ"
+     },
+     "meaning": {
+      "ja": "入れる"
+     }
+    },
+    {
+     "th": "ผักชี",
+     "reading": {
+      "ja": "パックチー"
+     },
+     "meaning": {
+      "ja": "パクチー"
+     }
+    }
+   ],
+   "audio": {
+    "ja": {
+     "file": "output/audio/906_ja.mp3",
+     "tts_text": "パクチー抜きで",
+     "speech": [
+      0.0,
+      1.01
+     ],
+     "duration": 1.01
+    },
+    "th": {
+     "file": "output/audio/906_th.mp3",
+     "tts_text": "ไม่ใส่ผักชี",
+     "speech": [
+      0.166,
+      1.39
+     ],
+     "duration": 1.39
+    }
+   },
+   "note": "ショート用の新フレーズ（300にない）。ネイティブチェック推奨"
+  },
+  {
+   "id": 907,
+   "level": 1,
+   "category": {
+    "ja": "マッサージ店で"
+   },
+   "th": "แรงอีกหน่อย",
+   "ja": "もう少し強く",
+   "reading": {
+    "ja": "レーン イーク ノイ"
+   },
+   "words": [
+    {
+     "th": "แรง",
+     "reading": {
+      "ja": "レーン"
+     },
+     "meaning": {
+      "ja": "強い"
+     }
+    },
+    {
+     "th": "อีก",
+     "reading": {
+      "ja": "イーク"
+     },
+     "meaning": {
+      "ja": "もっと"
+     }
+    },
+    {
+     "th": "หน่อย",
+     "reading": {
+      "ja": "ノイ"
+     },
+     "meaning": {
+      "ja": "ちょっと"
+     }
+    }
+   ],
+   "audio": {
+    "ja": {
+     "file": "output/audio/907_ja.mp3",
+     "tts_text": "もう少し強く",
+     "speech": [
+      0.0,
+      2.45
+     ],
+     "duration": 2.45
+    },
+    "th": {
+     "file": "output/audio/907_th.mp3",
+     "tts_text": "แรงอีกหน่อย",
+     "speech": [
+      0.0,
+      1.25
+     ],
+     "duration": 1.25
+    }
+   },
+   "note": "ショート用の新フレーズ（300にない）。ネイティブチェック推奨"
+  },
+  {
+   "id": 908,
+   "level": 1,
+   "category": {
+    "ja": "マッサージ店で"
+   },
+   "th": "เจ็บ",
+   "ja": "痛い",
+   "reading": {
+    "ja": "チェップ"
+   },
+   "words": [
+    {
+     "th": "เจ็บ",
+     "reading": {
+      "ja": "チェップ"
+     },
+     "meaning": {
+      "ja": "痛い"
+     }
+    }
+   ],
+   "audio": {
+    "ja": {
+     "file": "output/audio/908_ja.mp3",
+     "tts_text": "痛い",
+     "speech": [
+      0.168,
+      1.37
+     ],
+     "duration": 1.37
+    },
+    "th": {
+     "file": "output/audio/908_th.mp3",
+     "tts_text": "เจ็บ",
+     "speech": [
+      0.294,
+      0.86
+     ],
+     "duration": 0.86
+    }
+   },
+   "note": "ショート用の新フレーズ（300にない）。ネイティブチェック推奨"
+  },
+  {
+   "id": 909,
+   "level": 1,
+   "category": {
+    "ja": "マッサージ店で"
+   },
+   "th": "กำลังดี",
+   "ja": "ちょうどいい",
+   "reading": {
+    "ja": "ガムラン ディー"
+   },
+   "words": [
+    {
+     "th": "กำลัง",
+     "reading": {
+      "ja": "ガムラン"
+     },
+     "meaning": {
+      "ja": "ちょうど"
+     }
+    },
+    {
+     "th": "ดี",
+     "reading": {
+      "ja": "ディー"
+     },
+     "meaning": {
+      "ja": "良い"
+     }
+    }
+   ],
+   "audio": {
+    "ja": {
+     "file": "output/audio/909_ja.mp3",
+     "tts_text": "ちょうどいい",
+     "speech": [
+      0.0,
+      1.3
+     ],
+     "duration": 1.3
+    },
+    "th": {
+     "file": "output/audio/909_th.mp3",
+     "tts_text": "กำลังดี",
+     "speech": [
+      0.0,
+      1.08
+     ],
+     "duration": 1.08
+    }
+   },
+   "note": "ショート用の新フレーズ（300にない）。ネイティブチェック推奨"
+  }
+ ]
+}

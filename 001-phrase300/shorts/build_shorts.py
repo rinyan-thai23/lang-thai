@@ -20,9 +20,13 @@ def main():
     sd = json.loads((HERE / "shorts.json").read_text(encoding="utf-8"))
     db = json.loads((HERE.parent / "phrase300.json").read_text(encoding="utf-8"))
     P = {p["id"]: p for p in db["phrases"]}
+    NEW = {p["id"]: p for p in json.loads((HERE / "new_phrases.json").read_text(encoding="utf-8"))["phrases"]}
     SER = sd["meta"]["series"]
 
     def ph(x):
+        if x.get("id") in NEW:
+            p = NEW[x["id"]]
+            return {"no": "新", "th": p["th"], "r": p["reading"]["ja"], "ja": p["ja"], "new": True}
         if x.get("id"):
             p = P[x["id"]]
             return {"no": x["id"], "th": p["th"], "r": p["reading"]["ja"], "ja": p["ja"], "new": False}

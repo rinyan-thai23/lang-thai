@@ -1,0 +1,74 @@
+[
+ {
+  "id": 901,
+  "emoji": "🛍️",
+  "scene": "セブンで",
+  "tip": "รับ＝受け取る。\n「袋は受け取らない」＝袋いりません",
+  "img": "img/901.jpg",
+  "prompt": "At a 7-Eleven style convenience store counter, she smiles and waves her hand politely to decline a plastic bag the cashier is offering, holding items in her arms."
+ },
+ {
+  "id": 902,
+  "emoji": "🍱",
+  "scene": "セブンで",
+  "tip": "ด้วย をつけると\nやわらかい「お願い」になる",
+  "img": "img/902.jpg",
+  "prompt": "At a convenience store counter, she points at a microwave behind the cashier while handing over a frozen boxed meal, friendly smile."
+ },
+ {
+  "id": 903,
+  "emoji": "🥤",
+  "scene": "セブンで",
+  "tip": "ด้วย＝「〜も」。\n何でも ขอ＋もの＋ด้วย でOK",
+  "img": "img/903.jpg",
+  "prompt": "At a convenience store counter, she holds a carton of milk tea and asks the cashier for a straw, the cashier holding out a striped straw."
+ },
+ {
+  "id": 904,
+  "emoji": "🌶️",
+  "scene": "屋台で",
+  "tip": "タイの「ふつう」はかなり辛い。\n苦手なら最初にこれ",
+  "img": "img/904.jpg",
+  "prompt": "At a Thai street food stall, she makes a gentle 'no' gesture with crossed index fingers next to a red chili while the cook prepares a wok dish."
+ },
+ {
+  "id": 905,
+  "emoji": "🌶️",
+  "scene": "屋台で",
+  "tip": "นิดหน่อย＝ちょっとだけ。\n辛いのが少し好きな人に",
+  "img": "img/905.jpg",
+  "prompt": "At a Thai street food stall, she shows a tiny pinch gesture with thumb and finger next to a single small chili, the cook nodding."
+ },
+ {
+  "id": 906,
+  "emoji": "🌿",
+  "scene": "屋台で",
+  "tip": "ใส่＝入れる。\n「入れないで」で何でも抜ける",
+  "img": "img/906.jpg",
+  "prompt": "At a Thai noodle stall, she gestures 'no' toward a bunch of fresh coriander leaves the cook is about to add to a bowl of noodle soup."
+ },
+ {
+  "id": 907,
+  "emoji": "💪",
+  "scene": "マッサージで",
+  "tip": "อีกหน่อย＝もうちょっと。\n「弱く」は เบาๆ（バオバオ）",
+  "img": "img/907.jpg",
+  "prompt": "She lies face down on a Thai massage mat with a happy relaxed face while a masseuse presses her back with thumbs; she gives a small thumbs up."
+ },
+ {
+  "id": 908,
+  "emoji": "😣",
+  "scene": "マッサージで",
+  "tip": "がまんしないで言おう。\n言えばすぐ弱くしてくれる",
+  "img": "img/908.jpg",
+  "prompt": "She lies on a Thai massage mat wincing a little while a masseuse presses her leg, her hand raised to signal stop."
+ },
+ {
+  "id": 909,
+  "emoji": "😌",
+  "scene": "マッサージで",
+  "tip": "กำลังดี＝ちょうどいい。\n言うとお店の人もうれしい",
+  "img": "img/909.jpg",
+  "prompt": "She lies on a Thai massage mat with closed eyes and a blissful smile while a masseuse massages her shoulders, warm soft light."
+ }
+]

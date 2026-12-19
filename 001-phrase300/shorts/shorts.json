@@ -48,8 +48,8 @@
      "id": 45
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S001_屋台で注文する.mp4",
    "posted": "",
    "note": ""
   },
@@ -73,8 +73,8 @@
      "id": 41
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S002_カフェで注文する.mp4",
    "posted": "",
    "note": ""
   },
@@ -98,8 +98,8 @@
      "id": 47
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S003_食べ終わったら.mp4",
    "posted": "",
    "note": ""
   },
@@ -123,8 +123,8 @@
      "id": 78
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S004_Grab・タクシーで.mp4",
    "posted": "",
    "note": ""
   },
@@ -148,8 +148,8 @@
      "id": 74
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S005_待ち合わせで.mp4",
    "posted": "",
    "note": ""
   },
@@ -173,8 +173,8 @@
      "id": 36
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S006_タイ語が速すぎる時.mp4",
    "posted": "",
    "note": ""
   },
@@ -198,8 +198,8 @@
      "id": 63
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S007_困った時.mp4",
    "posted": "",
    "note": ""
   },
@@ -214,23 +214,23 @@
    "why": "毎日行く場所で使える。翌日すぐ試せる",
    "phrases": [
     {
-     "id": null,
-     "th": "ไม่รับถุงครับ/ค่ะ",
+     "id": 901,
+     "th": "ไม่รับถุงค่ะ",
      "ja": "袋はいりません"
     },
     {
-     "id": null,
-     "th": "อุ่นด้วยครับ/ค่ะ",
+     "id": 902,
+     "th": "อุ่นด้วยค่ะ",
      "ja": "温めてください"
     },
     {
-     "id": null,
-     "th": "ขอหลอดด้วยครับ/ค่ะ",
+     "id": 903,
+     "th": "ขอหลอดด้วยค่ะ",
      "ja": "ストローもください"
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S008_セブンのレジで.mp4",
    "posted": "",
    "note": "300フレーズにない言い回し。音声を作る前にネイティブチェック推奨"
   },
@@ -245,23 +245,23 @@
    "why": "辛さを言えると、タイ料理がこわくなくなる",
    "phrases": [
     {
-     "id": null,
+     "id": 904,
      "th": "ไม่เผ็ด",
      "ja": "辛くしないで"
     },
     {
-     "id": null,
+     "id": 905,
      "th": "เผ็ดนิดหน่อย",
      "ja": "ちょっとだけ辛く"
     },
     {
-     "id": null,
+     "id": 906,
      "th": "ไม่ใส่ผักชี",
      "ja": "パクチー抜きで"
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S009_辛さを調整する.mp4",
    "posted": "",
    "note": "300フレーズにない言い回し。音声を作る前にネイティブチェック推奨"
   },
@@ -276,23 +276,23 @@
    "why": "力加減を言えると、マッサージが何倍も気持ちよくなる",
    "phrases": [
     {
-     "id": null,
+     "id": 907,
      "th": "แรงอีกหน่อย",
      "ja": "もう少し強く"
     },
     {
-     "id": null,
+     "id": 908,
      "th": "เจ็บ",
      "ja": "痛い"
     },
     {
-     "id": null,
+     "id": 909,
      "th": "กำลังดี",
      "ja": "ちょうどいい"
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S010_マッサージ店で.mp4",
    "posted": "",
    "note": "300フレーズにない言い回し。音声を作る前にネイティブチェック推奨"
   },
@@ -316,8 +316,8 @@
      "id": 6
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S011_相づち3つ.mp4",
    "posted": "",
    "note": ""
   },
@@ -341,8 +341,8 @@
      "id": 59
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S012_ひま・楽しそう.mp4",
    "posted": "",
    "note": ""
   },
@@ -366,8 +366,8 @@
      "id": 27
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S013_さあ出かけよう.mp4",
    "posted": "",
    "note": ""
   },
@@ -391,8 +391,8 @@
      "id": 28
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S014_着いた時.mp4",
    "posted": "",
    "note": ""
   },
@@ -416,8 +416,8 @@
      "id": 20
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S015_相手に決めてもらう.mp4",
    "posted": "",
    "note": ""
   },
@@ -441,8 +441,8 @@
      "id": 18
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S016_まだ決められない.mp4",
    "posted": "",
    "note": ""
   },
@@ -466,8 +466,8 @@
      "id": 90
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S017_説明する.mp4",
    "posted": "",
    "note": ""
   },
@@ -491,8 +491,8 @@
      "id": 87
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S018_理由を話す.mp4",
    "posted": "",
    "note": ""
   },
@@ -516,8 +516,8 @@
      "id": 93
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S019_バイバイの時.mp4",
    "posted": "",
    "note": ""
   },
@@ -541,8 +541,8 @@
      "id": 96
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S020_相手を気づかう.mp4",
    "posted": "",
    "note": ""
   },
@@ -566,8 +566,8 @@
      "id": 164
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S021_市場で値切る.mp4",
    "posted": "",
    "note": ""
   },
@@ -591,8 +591,8 @@
      "id": 183
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S022_お店の人に頼む.mp4",
    "posted": "",
    "note": ""
   },
@@ -616,8 +616,8 @@
      "id": 68
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S023_遅れそうな時.mp4",
    "posted": "",
    "note": ""
   },
@@ -641,8 +641,8 @@
      "id": 186
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S024_道に迷った時.mp4",
    "posted": "",
    "note": ""
   },
@@ -666,8 +666,8 @@
      "id": 284
     }
    ],
-   "status": "idea",
-   "video": "",
+   "status": "made",
+   "video": "S025_売り切れの時.mp4",
    "posted": "",
    "note": ""
   },
