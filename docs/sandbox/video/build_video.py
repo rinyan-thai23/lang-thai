@@ -84,9 +84,24 @@ def hms(t):
     return f"{t // 60}:{t % 60:02d}" if t < 3600 else f"{t // 3600}:{t % 3600 // 60:02d}:{t % 60:02d}"
 
 
+def short_cfg(sid):
+    """ショート企画台帳（001-phrase300/shorts/shorts.json）の1本 → CONFIG。縦・3フレーズ・レイアウトC・3フォント。"""
+    sh = json.loads((P300 / "shorts" / "shorts.json").read_text(encoding="utf-8"))
+    s = next(x for x in sh["shorts"] if x["sid"] == sid)
+    extra = {}
+    for f in ("lv1_extra.json", "mid100_extra.json", "lv3_extra.json"):
+        extra.update({e["id"]: e for e in json.loads((HERE / f).read_text(encoding="utf-8"))})
+    if any(p.get("id") is None for p in s["phrases"]):
+        raise SystemExit(f"{sid}: 300にない新フレーズを含む（音声・単語分けが先に必要）")
+    return {"title": {"top": s["title"], "main": s["hook"], "num": str(len(s["phrases"])), "tail": "フレーズで言える"},
+            "short": True,
+            "pick": [extra[p["id"]] for p in s["phrases"]], "chapters": False, "layout": "c", "fonts": True,
+            "intro_gap": 2.4}
+
+
 def main():
     name = sys.argv[1] if len(sys.argv) > 1 else "sample"
-    cfg = CONFIGS[name]
+    cfg = short_cfg(name) if name[:1] == "S" and name[1:].isdigit() else CONFIGS[name]
     db = json.loads((P300 / "phrase300.json").read_text(encoding="utf-8"))
     by_id = {p["id"]: p for p in db["phrases"]}
     if "pick" in cfg:
@@ -141,7 +156,7 @@ def main():
     # ---- オープニング（フック） ----
     gap(0.25)
     gen(chime_up, 0.9)
-    gap(1.6 if not cfg["chapters"] else 2.4)
+    gap(cfg.get("intro_gap", 1.6 if not cfg["chapters"] else 2.4))
     intro_end = t
 
     items, chapters = [], []
@@ -190,7 +205,7 @@ def main():
         for k in ("ja_t", "cd_t"):
             it[k] = [round(x, 3) for x in it[k]]
 
-    data = {"name": name, "total": round(total, 3), "title": cfg["title"], "end": cfg.get("end"), "layout": cfg.get("layout", ""), "fonts": cfg.get("fonts", False),
+    data = {"name": name, "total": round(total, 3), "title": cfg["title"], "end": cfg.get("end"), "layout": cfg.get("layout", ""), "fonts": cfg.get("fonts", False), "short": cfg.get("short", False),
             "intro_end": round(intro_end, 3), "outro": round(outro_s, 3), "items": items,
             "chapters": chapters, "credit": "フレーズ300 / Lang Thai"}
     (HERE / f"data_{name}.js").write_text(
