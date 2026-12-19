@@ -9,6 +9,7 @@
   python3 docs/sandbox/video/build_video.py sample   # 30秒サンプル（3フレーズ）
   python3 docs/sandbox/video/build_video.py mid100   # 中級100フレーズ（約15分）
 """
+from align_words import word_fracs
 import json
 import subprocess
 import sys
@@ -153,15 +154,12 @@ def main():
             gen(tick, 0.5)
         it["cd_t"] = (cd0, t)
         th = p["audio"]["th"]
-        lens = [max(1, len(w["th"])) for w in p["words"]]
+        # 単語が光るタイミング: 声が出ている所と音節数から（align_words.py）
+        fr = word_fracs(P300 / th["file"], th["speech"], [w["th"] for w in p["words"]])
         plays = []
         for kind, speed, after in (("ans", 1.0, 0.45), ("slow", SLOW, 0.45), ("again", 1.0, 0.8)):
             s, e = clip(P300 / th["file"], speed=speed, trim=th["speech"])
-            tot, acc, ws = sum(lens), 0, []
-            for L in lens:  # 単語の光るタイミング: 文字数で割り振る目安
-                a = s + (e - s) * acc / tot
-                acc += L
-                ws.append((round(a, 3), round(s + (e - s) * acc / tot, 3)))
+            ws = [(round(s + (e - s) * a, 3), round(s + (e - s) * b, 3)) for a, b in fr]
             plays.append({"kind": kind, "speed": speed, "s": round(s, 3), "e": round(e, 3), "w": ws})
             gap(after)
         it["plays"] = plays
