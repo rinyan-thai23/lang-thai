@@ -127,9 +127,15 @@ def hms(t):
 
 
 def short_cfg(sid):
-    """ショート企画台帳（001-phrase300/shorts/shorts.json）の1本 → CONFIG。縦・3フレーズ・レイアウトC・3フォント。"""
-    sh = json.loads((P300 / "shorts" / "shorts.json").read_text(encoding="utf-8"))
+    """ショート企画台帳（001-phrase300/shorts/shorts.json、タイ人向けは T001〜 で shorts_th.json）の1本 → CONFIG。縦・3フレーズ・レイアウトC・3フォント。"""
+    th = sid[0] == "T"
+    sh = json.loads((P300 / "shorts" / ("shorts_th.json" if th else "shorts.json")).read_text(encoding="utf-8"))
     s = next(x for x in sh["shorts"] if x["sid"] == sid)
+    if th:
+        ex = {e["id"]: e for e in json.loads((HERE / "th_extra.json").read_text(encoding="utf-8"))}
+        return {"edition": "th", "title": {"top": s["title"], "main": s["hook"], "num": str(len(s["phrases"])), "tail": " ประโยค พูดได้เลย"},
+                "short": True, "pick": [ex[p["id"]] for p in s["phrases"]], "chapters": False, "layout": "c", "fonts": True,
+                "intro_gap": 2.4}
     extra = {}
     for f in ("lv1_extra.json", "mid100_extra.json", "lv3_extra.json", "new_extra.json"):
         extra.update({e["id"]: e for e in json.loads((HERE / f).read_text(encoding="utf-8"))})
@@ -141,7 +147,7 @@ def short_cfg(sid):
 
 def main():
     name = sys.argv[1] if len(sys.argv) > 1 else "sample"
-    cfg = short_cfg(name) if name[:1] == "S" and name[1:].isdigit() else CONFIGS[name]
+    cfg = short_cfg(name) if name[:1] in "ST" and name[1:].isdigit() else CONFIGS[name]
     TH = cfg.get("edition") == "th"
     db = json.loads((P300 / "phrase300.json").read_text(encoding="utf-8"))
     by_id = {p["id"]: p for p in db["phrases"]}
