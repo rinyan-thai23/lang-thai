@@ -1,6 +1,7 @@
 # サンドボックス: フレーズ300 の動画（YouTube / Shorts）試作
 
 - 30秒サンプル: `sample_16x9.mp4`（YouTube 横 1920x1080）/ `sample_9x16.mp4`（Shorts 縦 1080x1920）。
+- 初級100フレーズ（No.1〜100, 約16分, 横, AIイラスト＋レイアウトC）: `lv1_16x9.mp4`。チャプターは `chapters_lv1.txt`。
 - 中級100フレーズ（No.101〜200, 約18分半, 横）: `mid100_16x9.mp4`。YouTube のチャプターは `chapters_mid100.txt`。
 スマホで見る: `index.html`。
 
@@ -17,6 +18,7 @@ HyperFrames や Remotion と同じ考え方。ブラウザで画面を作り、1
 2. `scene.html?d=<名前>` … `window.seek(t)` で t 秒の画面を描く。アニメは t だけで決まるので毎回同じ絵になる。ブラウザで直接開くとプレビュー再生（音なし）。長い文は自動で文字を小さくする。6本以上ならカテゴリの区切り画面と「23 / 100」表示。
 3. `render.mjs <h|v> <名前> [並列数]` … Playwright（Chromium）で 30fps 撮影 → ffmpeg（H.264 + AAC）。並列数ぶんに分けて同時に撮り、最後につなぐ。
 - `gen_illust.py` … 丸枠のAIイラスト（OpenRouter の openai/gpt-image-2 low, 1枚約$0.0065）。主人公と画風は固定、場面だけ英語で書く。
+- `lv1_extra.json` … 初級100の絵文字・場面・ワンポイント・絵の指示（prompt, 英語）。`python3 gen_illust.py lv1_extra.json` で img/001〜100.jpg（既にある絵はとばす）。
 - `mid100_extra.json` … 中級100の絵文字・場面・ワンポイント（Claudeサブエージェント作）。
 
 ```

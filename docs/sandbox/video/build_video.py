@@ -34,6 +34,15 @@ CONFIGS = {
         "chapters": False,
         "layout": "c",  # 問題中は絵が主役 → 答えで小さく（scene.html の lay-c）
     },
+    "lv1": {
+        "title": {"top": "クイズで覚える タイ語", "main": "初級フレーズ", "num": "100", "tail": "",
+                  "sub": "日本語 → 3秒で考える → タイ語"},
+        "range": (1, 100),
+        "extra": "lv1_extra.json",  # 絵文字・場面・ワンポイント・絵の指示（Claude作）。絵は gen_illust.py lv1_extra.json
+        "chapters": True,
+        "layout": "c",
+        "end": {"main": "初級100フレーズ", "sub": "完走！おつかれさま 🎉"},
+    },
     "mid100": {
         "title": {"top": "クイズで覚える タイ語", "main": "中級フレーズ", "num": "100", "tail": "",
                   "sub": "日本語 → 3秒で考える → タイ語"},

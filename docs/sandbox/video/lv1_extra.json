@@ -1,0 +1,802 @@
+[
+ {
+  "id": 1,
+  "emoji": "😲",
+  "scene": "友だちと",
+  "tip": "語尾を上げて驚きを出そう。\nเหรอ＝〜なの？",
+  "img": "img/001.jpg",
+  "prompt": "She gasps with wide eyes and hands on cheeks as her Thai friend tells surprising news at a cafe table."
+ },
+ {
+  "id": 2,
+  "emoji": "👍",
+  "scene": "友だちと",
+  "tip": "เลย で「まさに！」と強くなる。\n力強くうなずこう",
+  "img": "img/002.jpg",
+  "prompt": "She nods enthusiastically and points at her Thai friend in agreement, both smiling."
+ },
+ {
+  "id": 3,
+  "emoji": "🙂",
+  "scene": "友だちと",
+  "tip": "ก็ が「まあ」の軽さを出す。\nほどよいほめ言葉だよ",
+  "img": "img/003.jpg",
+  "prompt": "She tries on a sun hat in front of a mirror at a market stall while her friend gives a relaxed thumbs up."
+ },
+ {
+  "id": 4,
+  "emoji": "🤩",
+  "scene": "友だちと",
+  "tip": "スッ・ヨーッ。\nタイ人がよく叫ぶ「最高！」",
+  "img": "img/004.jpg",
+  "prompt": "She cheers with both arms up watching colorful fireworks over a river at night with friends."
+ },
+ {
+  "id": 5,
+  "emoji": "💡",
+  "scene": "職場で",
+  "tip": "อ๋อ は「ああ！」のひらめき。\nแล้ว で「分かった」に",
+  "img": "img/005.jpg",
+  "prompt": "She has a lightbulb moment, eyes bright, while a Thai coworker explains something on a laptop screen."
+ },
+ {
+  "id": 6,
+  "emoji": "🤝",
+  "scene": "友だちと",
+  "tip": "สิ で「でしょ？」の共感。\n相づちの定番だよ",
+  "img": "img/006.jpg",
+  "prompt": "She and a Thai friend laugh and point at each other in total agreement while sitting on a bench."
+ },
+ {
+  "id": 7,
+  "emoji": "😮",
+  "scene": "友だちと",
+  "tip": "น่าเชื่อ＝信じられる。\nไม่ を付けて「信じられない」",
+  "img": "img/007.jpg",
+  "prompt": "She stares in disbelief at a giant bowl of noodles placed in front of her at a street restaurant."
+ },
+ {
+  "id": 8,
+  "emoji": "😏",
+  "scene": "友だちと",
+  "tip": "思ってた通りの時に。\nเชียว で「やっぱりね〜」",
+  "img": "img/008.jpg",
+  "prompt": "She folds her arms with a knowing smile as rain starts falling and her friend opens an umbrella."
+ },
+ {
+  "id": 9,
+  "emoji": "😢",
+  "scene": "屋台で",
+  "tip": "น่าเสียดาย は\n「もったいない」にも使えるよ",
+  "img": "img/009.jpg",
+  "prompt": "She looks sadly at a dropped mango sticky rice on the ground at a market."
+ },
+ {
+  "id": 10,
+  "emoji": "👯",
+  "scene": "友だちと",
+  "tip": "เหมือนกัน＝同じ。\nおそろいの時にも使えるよ",
+  "img": "img/010.jpg",
+  "prompt": "She and a Thai friend discover they are wearing the exact same t-shirt and laugh."
+ },
+ {
+  "id": 11,
+  "emoji": "🤲",
+  "scene": "友だちと",
+  "tip": "แล้วแต่ だけで\n「おまかせ」の便利な一言",
+  "img": "img/011.jpg",
+  "prompt": "She smiles and gestures 'up to you' with open palms while her friend holds two restaurant menus."
+ },
+ {
+  "id": 12,
+  "emoji": "🤔",
+  "scene": "職場で",
+  "tip": "แน่ใจ＝確信する。\n自信がない時の一言だよ",
+  "img": "img/012.jpg",
+  "prompt": "She tilts her head unsure, finger on chin, looking at a confusing map on a phone."
+ },
+ {
+  "id": 13,
+  "emoji": "🙆",
+  "scene": "友だちと",
+  "tip": "หมด＝全部。\n食べ物に好き嫌いがない時に",
+  "img": "img/013.jpg",
+  "prompt": "She happily spreads her arms in front of a table full of many Thai dishes."
+ },
+ {
+  "id": 14,
+  "emoji": "👀",
+  "scene": "お店で",
+  "tip": "ขอ〜ก่อน で\n「まず〜させて」。断りにも使える",
+  "img": "img/014.jpg",
+  "prompt": "At a clothing shop she looks at a dress price tag thoughtfully while the shop staff waits."
+ },
+ {
+  "id": 15,
+  "emoji": "🙅",
+  "scene": "屋台で",
+  "tip": "ดีกว่า＝〜の方がいい。\nやんわり断れるよ",
+  "img": "img/015.jpg",
+  "prompt": "She politely waves her hand declining a very spicy-looking dish offered by a vendor."
+ },
+ {
+  "id": 16,
+  "emoji": "🙌",
+  "scene": "友だちと",
+  "tip": "เอาเลย で「よし、それで！」\n勢いのある決定だよ",
+  "img": "img/016.jpg",
+  "prompt": "She enthusiastically fist-pumps agreeing to a plan as friends hold up a beach trip brochure."
+ },
+ {
+  "id": 17,
+  "emoji": "💭",
+  "scene": "友だちと",
+  "tip": "คิด＝思う。\n気持ちが合った時のひと言",
+  "img": "img/017.jpg",
+  "prompt": "She and a friend both point at the same dessert in a display case at the same moment."
+ },
+ {
+  "id": 18,
+  "emoji": "🫣",
+  "scene": "友だちと",
+  "tip": "ยังไม่ได้〜＝まだ〜してない。\n予定を聞かれた時に",
+  "img": "img/018.jpg",
+  "prompt": "She scratches her head awkwardly with a blank calendar notebook in hand."
+ },
+ {
+  "id": 19,
+  "emoji": "✅",
+  "scene": "職場で",
+  "tip": "ตามนั้น＝その通りに。\n会議のしめに便利だよ",
+  "img": "img/019.jpg",
+  "prompt": "She gives a confident nod and OK sign at the end of a small office meeting with Thai coworkers."
+ },
+ {
+  "id": 20,
+  "emoji": "📅",
+  "scene": "職場で",
+  "tip": "สะดวก＝都合がいい。\n相手を立てる言い方だよ",
+  "img": "img/020.jpg",
+  "prompt": "She politely offers a calendar on a tablet to a Thai client, gesturing for them to choose."
+ },
+ {
+  "id": 21,
+  "emoji": "✋",
+  "scene": "街で",
+  "tip": "เดี๋ยว＝ちょっと。\nタイで一番よく聞く言葉の一つ",
+  "img": "img/021.jpg",
+  "prompt": "She holds up her palm saying wait while running after a friend on a sidewalk."
+ },
+ {
+  "id": 22,
+  "emoji": "🎯",
+  "scene": "友だちと",
+  "tip": "พอดี＝ちょうど。\nタイミングが合った時に",
+  "img": "img/022.jpg",
+  "prompt": "A songthaew truck bus arrives just as she reaches the stop, she smiles with relief."
+ },
+ {
+  "id": 23,
+  "emoji": "😅",
+  "scene": "家で",
+  "tip": "เกือบ＝危うく〜。\nเกือบ＋動詞 で使えるよ",
+  "img": "img/023.jpg",
+  "prompt": "She grabs her forgotten phone from the table at the door just before leaving the apartment."
+ },
+ {
+  "id": 24,
+  "emoji": "⏳",
+  "scene": "職場で",
+  "tip": "ใกล้＝近い。\n「終わりに近い」＝もうすぐ終わる",
+  "img": "img/024.jpg",
+  "prompt": "She types on a laptop showing a nearly full progress bar, giving a thumbs up to a coworker."
+ },
+ {
+  "id": 25,
+  "emoji": "⏰",
+  "scene": "駅で",
+  "tip": "ทัน＝間に合う。\nไหม を付けて質問に",
+  "img": "img/025.jpg",
+  "prompt": "She looks anxiously at her wristwatch while running toward a BTS skytrain platform."
+ },
+ {
+  "id": 26,
+  "emoji": "🏃",
+  "scene": "友だちと",
+  "tip": "หน่อย で\nお願いがやわらかくなるよ",
+  "img": "img/026.jpg",
+  "prompt": "She waves urgently for her friend to hurry as a boat is about to leave the pier."
+ },
+ {
+  "id": 27,
+  "emoji": "🐢",
+  "scene": "友だちと",
+  "tip": "ไม่ต้อง＝〜しなくていい。\n優しい気づかいの一言",
+  "img": "img/027.jpg",
+  "prompt": "She gently smiles telling her flustered friend to take it easy, holding two coffees."
+ },
+ {
+  "id": 28,
+  "emoji": "🤏",
+  "scene": "職場で",
+  "tip": "แป๊บ＝ちょっと。\nแป๊บเดียว だけでも使えるよ",
+  "img": "img/028.jpg",
+  "prompt": "She pinches fingers together signing 'just a little more' while finishing a drawing."
+ },
+ {
+  "id": 29,
+  "emoji": "🚪",
+  "scene": "カフェで",
+  "tip": "เพิ่ง＝〜したばかり。\n動詞の前に置くよ",
+  "img": "img/029.jpg",
+  "prompt": "She arrives at a cafe slightly out of breath with a backpack, waving to a friend at a table."
+ },
+ {
+  "id": 30,
+  "emoji": "🔜",
+  "scene": "友だちと",
+  "tip": "ไว้＝取っておく。\n誘いをやんわり断る時にも",
+  "img": "img/030.jpg",
+  "prompt": "She smiles apologetically with hands together, declining an invitation from friends going out."
+ },
+ {
+  "id": 31,
+  "emoji": "🙏",
+  "scene": "家で",
+  "tip": "ช่วย＝手伝う。\nได้ไหม で丁寧なお願いに",
+  "img": "img/031.jpg",
+  "prompt": "She struggles to carry a big heavy box and asks a Thai friend for help."
+ },
+ {
+  "id": 32,
+  "emoji": "✏️",
+  "scene": "職場で",
+  "tip": "ยืม＝借りる。\n返すものを借りる時に",
+  "img": "img/032.jpg",
+  "prompt": "She asks to borrow a pen from a smiling Thai coworker at the next desk."
+ },
+ {
+  "id": 33,
+  "emoji": "📄",
+  "scene": "職場で",
+  "tip": "ให้ で「〜してあげる」\nお願いの形になるよ",
+  "img": "img/033.jpg",
+  "prompt": "She shows her phone screen to a Thai friend asking them to take a look."
+ },
+ {
+  "id": 34,
+  "emoji": "🙋",
+  "scene": "教室で",
+  "tip": "ถาม＝尋ねる。\n質問の前のひと言だよ",
+  "img": "img/034.jpg",
+  "prompt": "She raises her hand politely in a small Thai language class with a smiling teacher."
+ },
+ {
+  "id": 35,
+  "emoji": "🍳",
+  "scene": "料理教室で",
+  "tip": "แบบนี้＝こんな感じ。\n見せながら聞こう",
+  "img": "img/035.jpg",
+  "prompt": "She shows a pan of stir-fry to a Thai cooking teacher asking if it is right."
+ },
+ {
+  "id": 36,
+  "emoji": "🗣️",
+  "scene": "友だちと",
+  "tip": "語尾の ไหม で質問に。\n通じたか確かめたい時に",
+  "img": "img/036.jpg",
+  "prompt": "She explains something with hand gestures to a Thai friend who nods."
+ },
+ {
+  "id": 37,
+  "emoji": "🔁",
+  "scene": "お店で",
+  "tip": "อีกที＝もう一回。\n聞き返す時の必須フレーズ",
+  "img": "img/037.jpg",
+  "prompt": "She leans in with a hand behind her ear, asking a fast-talking Thai vendor to repeat."
+ },
+ {
+  "id": 38,
+  "emoji": "🐌",
+  "scene": "お店で",
+  "tip": "ช้าๆ＝ゆっくり。\n同じ語を2回で意味が強まる",
+  "img": "img/038.jpg",
+  "prompt": "She makes a calm slow-down gesture with both hands to a Thai shopkeeper talking quickly."
+ },
+ {
+  "id": 39,
+  "emoji": "🙇",
+  "scene": "受付で",
+  "tip": "รบกวน＝迷惑をかける。\n丁寧に頼む時の言葉",
+  "img": "img/039.jpg",
+  "prompt": "She politely bows slightly with hands together at a hotel reception desk."
+ },
+ {
+  "id": 40,
+  "emoji": "🔍",
+  "scene": "職場で",
+  "tip": "เช็ค は英語の check から。\nดู で「〜してみて」",
+  "img": "img/040.jpg",
+  "prompt": "She points to a document asking a coworker to double check it with a magnifying glass."
+ },
+ {
+  "id": 41,
+  "emoji": "☕",
+  "scene": "カフェで",
+  "tip": "เดิม＝元の・いつもの。\n常連さんの一言",
+  "img": "img/041.jpg",
+  "prompt": "She greets a familiar Thai barista who already starts making her usual iced coffee."
+ },
+ {
+  "id": 42,
+  "emoji": "👉",
+  "scene": "屋台で",
+  "tip": "指さし＋これで、\n何でも買える最強フレーズ",
+  "img": "img/042.jpg",
+  "prompt": "At a Thai street food stall, she smiles and points at one grilled pork skewer, the vendor auntie holds it up with tongs."
+ },
+ {
+  "id": 43,
+  "emoji": "🥬",
+  "scene": "屋台で",
+  "tip": "ใส่＝入れる。\nไม่ใส่〜 で「〜抜き」",
+  "img": "img/043.jpg",
+  "prompt": "She waves no to vegetables while a vendor prepares a bowl of noodle soup."
+ },
+ {
+  "id": 44,
+  "emoji": "🧋",
+  "scene": "カフェで",
+  "tip": "タイのドリンクは基本あまあま。\nこれで“ちょうどいい”に",
+  "img": "img/044.jpg",
+  "prompt": "She makes a small 'just a little' pinch gesture with thumb and finger while a vendor pours orange Thai milk tea into a cup."
+ },
+ {
+  "id": 45,
+  "emoji": "🍽️",
+  "scene": "食堂で",
+  "tip": "ที่นี่＝ここ。\n持ち帰りと聞かれたら",
+  "img": "img/045.jpg",
+  "prompt": "She sits down at a small table in a Thai local eatery pointing to the table."
+ },
+ {
+  "id": 46,
+  "emoji": "🛍️",
+  "scene": "お店で",
+  "tip": "直訳は「家に帰る」。\n家に帰る＝持ち帰り！",
+  "img": "img/046.jpg",
+  "prompt": "She happily receives a plastic bag with takeaway food boxes from a Thai vendor."
+ },
+ {
+  "id": 47,
+  "emoji": "💸",
+  "scene": "食堂で",
+  "tip": "ตังค์＝お金（くだけた言い方）。\n手を上げて言おう",
+  "img": "img/047.jpg",
+  "prompt": "She raises her hand calling a waiter to pay the bill after a meal."
+ },
+ {
+  "id": 48,
+  "emoji": "💰",
+  "scene": "市場で",
+  "tip": "ลด＝値引く。\n笑顔で言うのがコツ",
+  "img": "img/048.jpg",
+  "prompt": "She bargains with a smiling market vendor holding a colorful elephant-print bag."
+ },
+ {
+  "id": 49,
+  "emoji": "📋",
+  "scene": "食堂で",
+  "tip": "ขอ〜หน่อย で\n「〜ください」の丁寧形",
+  "img": "img/049.jpg",
+  "prompt": "She asks a waitress for a menu at a Thai restaurant."
+ },
+ {
+  "id": 50,
+  "emoji": "😋",
+  "scene": "食堂で",
+  "tip": "อร่อย＝美味しい。\nタイ人がいちばん喜ぶ言葉",
+  "img": "img/050.jpg",
+  "prompt": "She tastes a spoonful of green curry with a delighted face as the cook watches proudly."
+ },
+ {
+  "id": 51,
+  "emoji": "😩",
+  "scene": "家で",
+  "tip": "เหนื่อย＝疲れた。\nมาก で「すごく」",
+  "img": "img/051.jpg",
+  "prompt": "She collapses tiredly on a sofa after work, bag dropped on the floor."
+ },
+ {
+  "id": 52,
+  "emoji": "😪",
+  "scene": "職場で",
+  "tip": "ง่วง だけでもOK。\n午後の会議の定番",
+  "img": "img/052.jpg",
+  "prompt": "She yawns sleepily at her desk in the afternoon with a coffee mug."
+ },
+ {
+  "id": 53,
+  "emoji": "🍜",
+  "scene": "友だちと",
+  "tip": "หิว＝空腹。\nแล้ว で「もう〜になった」",
+  "img": "img/053.jpg",
+  "prompt": "She holds her stomach hungrily, staring at a noodle stall."
+ },
+ {
+  "id": 54,
+  "emoji": "🤰",
+  "scene": "食堂で",
+  "tip": "อิ่ม＝満腹。\n食べすぎた時に",
+  "img": "img/054.jpg",
+  "prompt": "Sitting at a restaurant table full of empty plates, she leans back with a blissful satisfied smile, one hand lightly on her stomach, a spoon in the other hand. Slim figure, flat stomach."
+ },
+ {
+  "id": 55,
+  "emoji": "🥱",
+  "scene": "家で",
+  "tip": "จัง＝すごく（話し言葉）。\n感情を強めるよ",
+  "img": "img/055.jpg",
+  "prompt": "She lies bored on a bed scrolling a phone on a rainy day."
+ },
+ {
+  "id": 56,
+  "emoji": "🎉",
+  "scene": "友だちと",
+  "tip": "ดีใจ＝嬉しい。\nด้วย で「私も嬉しい」",
+  "img": "img/056.jpg",
+  "prompt": "She congratulates a Thai friend holding a graduation certificate, clapping."
+ },
+ {
+  "id": 57,
+  "emoji": "😱",
+  "scene": "友だちと",
+  "tip": "ตกใจ＝驚く。\nหมดเลย で「すっかり」",
+  "img": "img/057.jpg",
+  "prompt": "She jumps in surprise as a friend pops out from behind a pillar."
+ },
+ {
+  "id": 58,
+  "emoji": "🎡",
+  "scene": "友だちと",
+  "tip": "น่า＋動詞＝〜そう。\nน่ากิน＝美味しそう",
+  "img": "img/058.jpg",
+  "prompt": "She looks excitedly at a flyer for a lantern festival with a friend."
+ },
+ {
+  "id": 59,
+  "emoji": "🧐",
+  "scene": "市場で",
+  "tip": "แปลก＝変な。\nดี を付けるとほめ言葉に",
+  "img": "img/059.jpg",
+  "prompt": "She curiously examines an unusual spiky fruit at a market stall."
+ },
+ {
+  "id": 60,
+  "emoji": "😌",
+  "scene": "街で",
+  "tip": "สบาย＝快適・楽。\nสบายดี＝元気だよ",
+  "img": "img/060.jpg",
+  "prompt": "She relaxes in a hammock under palm trees with a coconut drink."
+ },
+ {
+  "id": 61,
+  "emoji": "🤷",
+  "scene": "友だちと",
+  "tip": "ช่างมัน＝放っておけ。\n気持ちを切り替える時に",
+  "img": "img/061.jpg",
+  "prompt": "She shrugs with a relaxed smile after missing a bus, letting it go."
+ },
+ {
+  "id": 62,
+  "emoji": "😊",
+  "scene": "友だちと",
+  "tip": "หรอก で\n「全然〜ないよ」とやわらかく",
+  "img": "img/062.jpg",
+  "prompt": "She smiles warmly reassuring a friend who apologizes for spilling a drink."
+ },
+ {
+  "id": 63,
+  "emoji": "🩹",
+  "scene": "職場で",
+  "tip": "นิดหน่อย＝少し。\n相手のミスをフォローする時に",
+  "img": "img/063.jpg",
+  "prompt": "She kindly comforts a worried coworker pointing to a small mistake on paper."
+ },
+ {
+  "id": 64,
+  "emoji": "🤦",
+  "scene": "職場で",
+  "tip": "ไป＋เลย で\n「すっかり〜しちゃった」",
+  "img": "img/064.jpg",
+  "prompt": "She facepalms at her desk realizing she forgot something important."
+ },
+ {
+  "id": 65,
+  "emoji": "🔑",
+  "scene": "家で",
+  "tip": "เจอ＝見つかる。\nหา＝探す とセットで覚えよう",
+  "img": "img/065.jpg",
+  "prompt": "She searches through her bag looking for her keys in front of a door."
+ },
+ {
+  "id": 66,
+  "emoji": "📱",
+  "scene": "家で",
+  "tip": "เสีย は壊れる・腐るの両方。\n食べ物にも使うよ",
+  "img": "img/066.jpg",
+  "prompt": "She holds a cracked smartphone with a shocked face."
+ },
+ {
+  "id": 67,
+  "emoji": "🈵",
+  "scene": "屋台で",
+  "tip": "หมด＝なくなる。\n屋台でよく聞く言葉",
+  "img": "img/067.jpg",
+  "prompt": "A vendor shows an empty tray apologetically to her at a dessert stall."
+ },
+ {
+  "id": 68,
+  "emoji": "🏃",
+  "scene": "駅で",
+  "tip": "ทัน＝間に合う。\nไม่ทัน で間に合わない",
+  "img": "img/068.jpg",
+  "prompt": "She watches a train leave the platform with a disappointed face."
+ },
+ {
+  "id": 69,
+  "emoji": "🧘",
+  "scene": "友だちと",
+  "tip": "直訳は「心が涼しい」。\nタイでは＝落ち着いて、だよ",
+  "img": "img/069.jpg",
+  "prompt": "She gently calms a panicking friend by placing hands on their shoulders."
+ },
+ {
+  "id": 70,
+  "emoji": "🔄",
+  "scene": "友だちと",
+  "tip": "ใหม่＝新しく。\nゲームや練習のやり直しに",
+  "img": "img/070.jpg",
+  "prompt": "She cheerfully restarts building a fallen tower of blocks with a friend."
+ },
+ {
+  "id": 71,
+  "emoji": "🚶",
+  "scene": "友だちと",
+  "tip": "เถอะ で「〜しよう」と誘う。\nกัน＝一緒に",
+  "img": "img/071.jpg",
+  "prompt": "She waves her friends forward eagerly with a backpack, ready to go explore."
+ },
+ {
+  "id": 72,
+  "emoji": "🛺",
+  "scene": "街で",
+  "tip": "กำลัง＝〜している最中。\n電話でよく使うよ",
+  "img": "img/072.jpg",
+  "prompt": "She talks on her phone while riding in a tuk-tuk on a busy street."
+ },
+ {
+  "id": 73,
+  "emoji": "📍",
+  "scene": "街で",
+  "tip": "ถึง＝着く。\nแล้ว で「もう着いた」",
+  "img": "img/073.jpg",
+  "prompt": "She waves happily arriving at a meeting spot in front of a cafe."
+ },
+ {
+  "id": 74,
+  "emoji": "🗺️",
+  "scene": "街で",
+  "tip": "แถว＝辺り。\nแถวนี้＝この辺",
+  "img": "img/074.jpg",
+  "prompt": "She talks on a phone looking around a street corner to find her friend."
+ },
+ {
+  "id": 75,
+  "emoji": "🚕",
+  "scene": "タクシーで",
+  "tip": "จอด＝停める。\nตรงนี้＝ここ",
+  "img": "img/075.jpg",
+  "prompt": "She points to the roadside from the back seat of a taxi talking to the driver."
+ },
+ {
+  "id": 76,
+  "emoji": "😵",
+  "scene": "街で",
+  "tip": "หลง＝迷う、ทาง＝道。\n助けを呼ぶ時に",
+  "img": "img/076.jpg",
+  "prompt": "She looks lost holding a paper map in a maze of narrow alleys."
+ },
+ {
+  "id": 77,
+  "emoji": "📏",
+  "scene": "街で",
+  "tip": "ไกล＝遠い。\nใกล้（近い）と声調が違うよ",
+  "img": "img/077.jpg",
+  "prompt": "She asks a Thai local for directions, pointing far down a road."
+ },
+ {
+  "id": 78,
+  "emoji": "👟",
+  "scene": "街で",
+  "tip": "เดิน＝歩く。\nได้ で「できる」",
+  "img": "img/078.jpg",
+  "prompt": "She walks cheerfully on a sidewalk with a Thai friend pointing ahead."
+ },
+ {
+  "id": 79,
+  "emoji": "👋",
+  "scene": "職場で",
+  "tip": "กลับก่อน＝先に帰る。\n職場を出る時の定番",
+  "img": "img/079.jpg",
+  "prompt": "She waves goodbye to coworkers at the office door with her bag."
+ },
+ {
+  "id": 80,
+  "emoji": "🔙",
+  "scene": "カフェで",
+  "tip": "เดี๋ยว＝すぐ。\nกลับมา＝戻ってくる",
+  "img": "img/080.jpg",
+  "prompt": "She signals she will be right back while stepping away from a cafe table."
+ },
+ {
+  "id": 81,
+  "emoji": "🗨️",
+  "scene": "友だちと",
+  "tip": "คือว่า で話を切り出す。\n言いにくい時にも",
+  "img": "img/081.jpg",
+  "prompt": "She starts telling a secret, leaning in toward a curious Thai friend."
+ },
+ {
+  "id": 82,
+  "emoji": "🤫",
+  "scene": "友だちと",
+  "tip": "本音を言う前のひと言。\nจริงๆ＝本当に",
+  "img": "img/082.jpg",
+  "prompt": "She confesses something with a shy smile, hand on her chest."
+ },
+ {
+  "id": 83,
+  "emoji": "📝",
+  "scene": "教室で",
+  "tip": "อย่างเช่น の後に\n例を続けよう",
+  "img": "img/083.jpg",
+  "prompt": "She explains using a whiteboard with simple drawings to a classmate."
+ },
+ {
+  "id": 84,
+  "emoji": "📌",
+  "scene": "職場で",
+  "tip": "สรุป＝まとめる。\n会議のまとめに",
+  "img": "img/084.jpg",
+  "prompt": "She points to a summary on a whiteboard during a meeting."
+ },
+ {
+  "id": 85,
+  "emoji": "❗",
+  "scene": "友だちと",
+  "tip": "思い出した時の「あ！」\nเออ は軽い感じ",
+  "img": "img/085.jpg",
+  "prompt": "She suddenly remembers something, finger raised, eyes wide."
+ },
+ {
+  "id": 86,
+  "emoji": "🔀",
+  "scene": "カフェで",
+  "tip": "話題を変える時に。\nว่าแต่ のあとに質問",
+  "img": "img/086.jpg",
+  "prompt": "She casually changes topic over coffee with a friend, gesturing."
+ },
+ {
+  "id": 87,
+  "emoji": "🫡",
+  "scene": "職場で",
+  "tip": "ตรง＝まっすぐ。\nตามตรง で「正直に」",
+  "img": "img/087.jpg",
+  "prompt": "She speaks honestly with a serious but kind expression to a coworker."
+ },
+ {
+  "id": 88,
+  "emoji": "➡️",
+  "scene": "友だちと",
+  "tip": "ก็เลย＝だから。\n理由のあとに続けよう",
+  "img": "img/088.jpg",
+  "prompt": "She explains a story with hand gestures, showing a wet umbrella."
+ },
+ {
+  "id": 89,
+  "emoji": "✋",
+  "scene": "職場で",
+  "tip": "แต่＝でも。\nว่า を付けると柔らかい",
+  "img": "img/089.jpg",
+  "prompt": "She raises a finger politely adding a point during a discussion."
+ },
+ {
+  "id": 90,
+  "emoji": "📐",
+  "scene": "職場で",
+  "tip": "ประมาณ＝約・だいたい。\n数字の前にも使えるよ",
+  "img": "img/090.jpg",
+  "prompt": "She shows a rough sketch on paper with a so-so hand gesture."
+ },
+ {
+  "id": 91,
+  "emoji": "💬",
+  "scene": "友だちと",
+  "tip": "ค่อย＝それから・後で。\nあとで話そうの合図",
+  "img": "img/091.jpg",
+  "prompt": "She waves while walking away, holding a phone, to a friend."
+ },
+ {
+  "id": 92,
+  "emoji": "🤗",
+  "scene": "友だちと",
+  "tip": "เจอกัน＝会おう。\n別れ際の定番",
+  "img": "img/092.jpg",
+  "prompt": "She hugs a Thai friend goodbye in front of a train station."
+ },
+ {
+  "id": 93,
+  "emoji": "🛡️",
+  "scene": "友だちと",
+  "tip": "ปลอดภัย＝安全。\n旅立つ人への言葉",
+  "img": "img/093.jpg",
+  "prompt": "She waves goodbye to a friend leaving in a taxi at night."
+ },
+ {
+  "id": 94,
+  "emoji": "📲",
+  "scene": "友だちと",
+  "tip": "บอก＝伝える。\nด้วย でお願いの形に",
+  "img": "img/094.jpg",
+  "prompt": "She mimes a phone call gesture while seeing a friend off."
+ },
+ {
+  "id": 95,
+  "emoji": "🛌",
+  "scene": "友だちと",
+  "tip": "พักผ่อน＝休む。\nเยอะๆ＝たくさん",
+  "img": "img/095.jpg",
+  "prompt": "She hands a cup of tea to a tired friend resting on a sofa with a blanket."
+ },
+ {
+  "id": 96,
+  "emoji": "🧣",
+  "scene": "友だちと",
+  "tip": "ดูแล＝世話する。\n自分を大事にしてね",
+  "img": "img/096.jpg",
+  "prompt": "She wraps a scarf around a sniffling friend with a caring smile."
+ },
+ {
+  "id": 97,
+  "emoji": "💪",
+  "scene": "友だちと",
+  "tip": "สู้＝戦う。\n2回くり返して応援に",
+  "img": "img/097.jpg",
+  "prompt": "She cheers for a friend before an exam with a fist pump."
+ },
+ {
+  "id": 98,
+  "emoji": "🍀",
+  "scene": "友だちと",
+  "tip": "โชค＝運、ดี＝良い。\n旅立ちや挑戦の前に",
+  "img": "img/098.jpg",
+  "prompt": "She hands a small lucky charm to a friend about to go to a job interview."
+ },
+ {
+  "id": 99,
+  "emoji": "🌙",
+  "scene": "家で",
+  "tip": "ฝัน＝夢。\n寝る前のLINEにも",
+  "img": "img/099.jpg",
+  "prompt": "She says goodnight in pajamas waving from her bed with a moon outside the window."
+ },
+ {
+  "id": 100,
+  "emoji": "😊",
+  "scene": "友だちと",
+  "tip": "ยินดี＝喜んで。\nお礼への返事だよ",
+  "img": "img/100.jpg",
+  "prompt": "She smiles warmly as a Thai friend thanks her with a wai gesture."
+ }
+]

@@ -22,6 +22,8 @@ SCENES = {
 
 
 def gen(pid):
+    if (HERE / "img" / f"{pid:03d}.jpg").exists() and "--force" not in sys.argv:
+        return pid, "skip"
     body = {"model": "openai/gpt-image-2", "size": "1024x1024", "quality": "low", "n": 1, "prompt": STYLE + SCENES[pid]}
     req = urllib.request.Request("https://openrouter.ai/api/v1/images/generations", data=json.dumps(body).encode(),
                                  headers={"Authorization": "Bearer " + os.environ.get("OPENROUTER_API_KEY", "x"),
@@ -34,7 +36,13 @@ def gen(pid):
 
 
 if __name__ == "__main__":
-    ids = [int(x) for x in sys.argv[1:]] or list(SCENES)
-    with cf.ThreadPoolExecutor(5) as ex:
+    # python3 gen_illust.py lv1_extra.json  → その json の prompt から作る（既にある絵はとばす。--force で作り直し）
+    args = [a for a in sys.argv[1:] if a != "--force"]
+    if args and args[0].endswith(".json"):
+        SCENES.update({e["id"]: e["prompt"] for e in json.loads((HERE / args[0]).read_text(encoding="utf-8")) if e.get("prompt")})
+        ids = sorted({e["id"] for e in json.loads((HERE / args[0]).read_text(encoding="utf-8"))})
+    else:
+        ids = [int(x) for x in args] or list(SCENES)
+    with cf.ThreadPoolExecutor(8) as ex:
         for r in ex.map(gen, ids):
             print(r)
