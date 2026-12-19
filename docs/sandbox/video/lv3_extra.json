@@ -5,7 +5,8 @@
   "scene": "友だちと",
   "tip": "เอาเข้าไป＝またやってる。\nあきれた時の口ぐせだよ",
   "img": "img/201.jpg",
-  "prompt": "She rolls her eyes with an exasperated smile as a friend orders yet another huge dessert."
+  "prompt": "She rolls her eyes with an exasperated smile as a friend orders yet another huge dessert.",
+  "prompt_th": "She rolls her eyes with an exasperated smile as a friend orders yet another huge dessert."
  },
  {
   "id": 202,
@@ -13,7 +14,8 @@
   "scene": "友だちと",
   "tip": "ไม่มีผิด＝間違いない。\n予想が当たった時に",
   "img": "img/202.jpg",
-  "prompt": "She points knowingly as a friend arrives late again, checking her watch."
+  "prompt": "She points knowingly as a friend arrives late again, checking her watch.",
+  "prompt_th": "She points knowingly as a friend arrives late again, checking her watch."
  },
  {
   "id": 203,
@@ -21,7 +23,8 @@
   "scene": "友だちと",
   "tip": "อยู่แล้ว＝もちろん。\n当然だという気持ち",
   "img": "img/203.jpg",
-  "prompt": "She shrugs matter-of-factly as rain pours after a cloudy sky."
+  "prompt": "She shrugs matter-of-factly as rain pours after a cloudy sky.",
+  "prompt_th": "She shrugs matter-of-factly as rain pours after a cloudy sky."
  },
  {
   "id": 204,
@@ -29,7 +32,8 @@
   "scene": "友だちと",
   "tip": "เล่น＝遊び。\n「遊びで言ってるでしょ」",
   "img": "img/204.jpg",
-  "prompt": "She laughs in disbelief at a friend's wild claim, hand waving."
+  "prompt": "She laughs in disbelief at a friend's wild claim, hand waving.",
+  "prompt_th": "She laughs in disbelief at a friend's wild claim, hand waving."
  },
  {
   "id": 205,
@@ -37,7 +41,8 @@
   "scene": "友だちと",
   "tip": "ว่ากันไป＝言わせておけ。\n流す時の大人の一言",
   "img": "img/205.jpg",
-  "prompt": "She calmly sips tea letting gossip pass, relaxed face."
+  "prompt": "She calmly sips tea letting gossip pass, relaxed face.",
+  "prompt_th": "She calmly sips tea letting gossip pass, relaxed face."
  },
  {
   "id": 206,
@@ -45,7 +50,8 @@
   "scene": "職場で",
   "tip": "ธรรมดา＝普通。\nไม่ธรรมดา＝普通じゃない！",
   "img": "img/206.jpg",
-  "prompt": "She is impressed clapping at a coworker's amazing presentation."
+  "prompt": "She is impressed clapping at a coworker's amazing presentation.",
+  "prompt_th": "She is impressed clapping at a coworker's amazing presentation."
  },
  {
   "id": 207,
@@ -53,7 +59,8 @@
   "scene": "友だちと",
   "tip": "เข้าท่า＝なかなか良い。\nアイデアをほめる時に",
   "img": "img/207.jpg",
-  "prompt": "She nods approvingly at a friend's creative idea sketch."
+  "prompt": "She nods approvingly at a friend's creative idea sketch.",
+  "prompt_th": "She nods approvingly at a friend's creative idea sketch."
  },
  {
   "id": 208,
@@ -61,7 +68,8 @@
   "scene": "友だちと",
   "tip": "ใช่เลย をさらに強めた形。\n「それそれ！」",
   "img": "img/208.jpg",
-  "prompt": "She excitedly points at a friend who said exactly the right thing."
+  "prompt": "She excitedly points at a friend who said exactly the right thing.",
+  "prompt_th": "She excitedly points at a friend who said exactly the right thing."
  },
  {
   "id": 209,
@@ -69,7 +77,8 @@
   "scene": "友だちと",
   "tip": "ถูไถ＝なんとかこする。\nギリギリやってる感じ",
   "img": "img/209.jpg",
-  "prompt": "She rides an old squeaky bicycle cheerfully, getting by."
+  "prompt": "She rides an old squeaky bicycle cheerfully, getting by.",
+  "prompt_th": "She rides an old squeaky bicycle cheerfully, getting by."
  },
  {
   "id": 210,
@@ -77,7 +86,8 @@
   "scene": "友だちと",
   "tip": "ทัน＝追いつく。\n相手の考えを見抜く時に",
   "img": "img/210.jpg",
-  "prompt": "She smiles slyly catching a friend hiding a cake behind their back."
+  "prompt": "She smiles slyly catching a friend hiding a cake behind their back.",
+  "prompt_th": "She smiles slyly catching a friend hiding a cake behind their back."
  },
  {
   "id": 211,
@@ -85,7 +95,8 @@
   "scene": "職場で",
   "tip": "ง่าย＝簡単、ยาก＝難しい。\n対になる言葉で覚えよう",
   "img": "img/211.jpg",
-  "prompt": "She looks at a huge pile of work with a wry smile while a coworker gives easy advice."
+  "prompt": "She looks at a huge pile of work with a wry smile while a coworker gives easy advice.",
+  "prompt_th": "She looks at a huge pile of work with a wry smile while a coworker gives easy advice."
  },
  {
   "id": 212,
@@ -93,7 +104,8 @@
   "scene": "友だちと",
   "tip": "แก้ตัว＝言い訳する。\nอย่า＝〜しないで",
   "img": "img/212.jpg",
-  "prompt": "She holds up a hand stopping a friend's excuses, playful stern face."
+  "prompt": "She holds up a hand stopping a friend's excuses, playful stern face.",
+  "prompt_th": "She holds up a hand stopping a friend's excuses, playful stern face."
  },
  {
   "id": 213,
@@ -101,7 +113,8 @@
   "scene": "友だちと",
   "tip": "คิดไปเอง＝勝手に思い込む。\n優しいツッコミ",
   "img": "img/213.jpg",
-  "prompt": "She tilts her head gently questioning a worried friend."
+  "prompt": "She tilts her head gently questioning a worried friend.",
+  "prompt_th": "She tilts her head gently questioning a worried friend."
  },
  {
   "id": 214,
@@ -109,7 +122,8 @@
   "scene": "職場で",
   "tip": "ข้ออ้าง＝口実。\nแค่＝ただ〜だけ",
   "img": "img/214.jpg",
-  "prompt": "She raises an eyebrow at a coworker's flimsy excuse."
+  "prompt": "She raises an eyebrow at a coworker's flimsy excuse.",
+  "prompt_th": "She raises an eyebrow at a coworker's flimsy excuse."
  },
  {
   "id": 215,
@@ -117,7 +131,8 @@
   "scene": "職場で",
   "tip": "ด่วน＝急いで。\nสรุป＝結論を出す",
   "img": "img/215.jpg",
-  "prompt": "She calmly stops a coworker from jumping to conclusions, hand out."
+  "prompt": "She calmly stops a coworker from jumping to conclusions, hand out.",
+  "prompt_th": "She calmly stops a coworker from jumping to conclusions, hand out."
  },
  {
   "id": 216,
@@ -125,7 +140,8 @@
   "scene": "友だちと",
   "tip": "ดีแต่〜＝〜だけは得意。\n皮肉の形だよ",
   "img": "img/216.jpg",
-  "prompt": "She teases a friend who talks big while lounging on a sofa."
+  "prompt": "She teases a friend who talks big while lounging on a sofa.",
+  "prompt_th": "She teases a friend who talks big while lounging on a sofa."
  },
  {
   "id": 217,
@@ -133,7 +149,8 @@
   "scene": "友だちと",
   "tip": "ยังไงดี＝どうしたら。\n言葉に詰まった時に",
   "img": "img/217.jpg",
-  "prompt": "She is at a loss for words, mouth open, hands in the air."
+  "prompt": "She is at a loss for words, mouth open, hands in the air.",
+  "prompt_th": "She is at a loss for words, mouth open, hands in the air."
  },
  {
   "id": 218,
@@ -141,7 +158,8 @@
   "scene": "友だちと",
   "tip": "โซเชียล＝SNS。\nネットだけ強気な人に",
   "img": "img/218.jpg",
-  "prompt": "She laughs looking at a smartphone with angry comments from a shy person."
+  "prompt": "She laughs looking at a smartphone with angry comments from a shy person.",
+  "prompt_th": "She laughs looking at a smartphone with angry comments from a shy person."
  },
  {
   "id": 219,
@@ -149,7 +167,8 @@
   "scene": "友だちと",
   "tip": "直訳「耳で聞いて耳に残す」。\n話は半分で聞こう",
   "img": "img/219.jpg",
-  "prompt": "She listens to gossip with one hand cupping her ear and a skeptical smile."
+  "prompt": "She listens to gossip with one hand cupping her ear and a skeptical smile.",
+  "prompt_th": "She listens to gossip with one hand cupping her ear and a skeptical smile."
  },
  {
   "id": 220,
@@ -157,7 +176,8 @@
   "scene": "友だちと",
   "tip": "แล้วกัน＝〜ということで。\n話を締める一言",
   "img": "img/220.jpg",
-  "prompt": "She shrugs with a gentle smile letting a friend do as they like."
+  "prompt": "She shrugs with a gentle smile letting a friend do as they like.",
+  "prompt_th": "She shrugs with a gentle smile letting a friend do as they like."
  },
  {
   "id": 221,
@@ -165,7 +185,8 @@
   "scene": "友だちと",
   "tip": "บอกไม่ถูก＝うまく言えない。\nモヤモヤした時に",
   "img": "img/221.jpg",
-  "prompt": "She sits thoughtfully with a vague, complicated expression."
+  "prompt": "She sits thoughtfully with a vague, complicated expression.",
+  "prompt_th": "She sits thoughtfully with a vague, complicated expression."
  },
  {
   "id": 222,
@@ -173,7 +194,8 @@
   "scene": "職場で",
   "tip": "ตะหงิดๆ＝なんか引っかかる。\n違和感がある時に",
   "img": "img/222.jpg",
-  "prompt": "She frowns slightly at a document feeling something is off."
+  "prompt": "She frowns slightly at a document feeling something is off.",
+  "prompt_th": "She frowns slightly at a document feeling something is off."
  },
  {
   "id": 223,
@@ -181,7 +203,8 @@
   "scene": "職場で",
   "tip": "อึดอัด＝窮屈・気まずい。\n居心地が悪い時に",
   "img": "img/223.jpg",
-  "prompt": "She sits awkwardly in a tense silent meeting room."
+  "prompt": "She sits awkwardly in a tense silent meeting room.",
+  "prompt_th": "She sits awkwardly in a tense silent meeting room."
  },
  {
   "id": 224,
@@ -189,7 +212,8 @@
   "scene": "友だちと",
   "tip": "เสียความรู้สึก＝気持ちが傷つく。\n強いがっかり",
   "img": "img/224.jpg",
-  "prompt": "She looks heartbroken reading a message on her phone."
+  "prompt": "She looks heartbroken reading a message on her phone.",
+  "prompt_th": "She looks heartbroken reading a message on her phone."
  },
  {
   "id": 225,
@@ -197,7 +221,8 @@
   "scene": "街で",
   "tip": "ใจหาย＝心がなくなる。\nヒヤッ・さみしい両方に",
   "img": "img/225.jpg",
-  "prompt": "She gasps as a vase nearly falls off a shelf."
+  "prompt": "She gasps as a vase nearly falls off a shelf.",
+  "prompt_th": "She gasps as a vase nearly falls off a shelf."
  },
  {
   "id": 226,
@@ -205,7 +230,8 @@
   "scene": "家で",
   "tip": "ค้างคา＝ひっかかったまま。\n気持ちが残る時に",
   "img": "img/226.jpg",
-  "prompt": "She looks out a window lost in thought holding a letter."
+  "prompt": "She looks out a window lost in thought holding a letter.",
+  "prompt_th": "She looks out a window lost in thought holding a letter."
  },
  {
   "id": 227,
@@ -213,7 +239,8 @@
   "scene": "友だちと",
   "tip": "อารมณ์＝気分。\nหมด＝なくなる",
   "img": "img/227.jpg",
-  "prompt": "She looks deflated as a long-awaited outdoor concert is cancelled."
+  "prompt": "She looks deflated as a long-awaited outdoor concert is cancelled.",
+  "prompt_th": "She looks deflated as a long-awaited outdoor concert is cancelled."
  },
  {
   "id": 228,
@@ -221,7 +248,8 @@
   "scene": "職場で",
   "tip": "โล่งใจ＝心がスッとする。\nเยอะ＝たくさん",
   "img": "img/228.jpg",
-  "prompt": "She breathes out happily after finishing a big exam."
+  "prompt": "She breathes out happily after finishing a big exam.",
+  "prompt_th": "She breathes out happily after finishing a big exam."
  },
  {
   "id": 229,
@@ -229,7 +257,8 @@
   "scene": "パーティで",
   "tip": "ทำตัว＝ふるまう。\nไม่ถูก＝正しくできない",
   "img": "img/229.jpg",
-  "prompt": "She stands awkwardly at a fancy party not knowing how to act."
+  "prompt": "She stands awkwardly at a fancy party not knowing how to act.",
+  "prompt_th": "She stands awkwardly at a fancy party not knowing how to act."
  },
  {
   "id": 230,
@@ -237,7 +266,8 @@
   "scene": "友だちと",
   "tip": "น้ำตา＝涙。\nไหล＝流れる",
   "img": "img/230.jpg",
-  "prompt": "She has teary eyes watching a moving movie with popcorn."
+  "prompt": "She has teary eyes watching a moving movie with popcorn.",
+  "prompt_th": "She has teary eyes watching a moving movie with popcorn."
  },
  {
   "id": 231,
@@ -245,7 +275,8 @@
   "scene": "ことわざ",
   "tip": "直訳「髪の毛が山を隠す」。\n＝灯台下暗し",
   "img": "img/231.jpg",
-  "prompt": "She searches everywhere for glasses that are on top of her head."
+  "prompt": "She searches everywhere for glasses that are on top of her head.",
+  "prompt_th": "She searches everywhere for glasses that are on top of her head."
  },
  {
   "id": 232,
@@ -253,7 +284,8 @@
   "scene": "ことわざ",
   "tip": "直訳「トラから逃げてワニに会う」。\n＝一難去ってまた一難",
   "img": "img/232.jpg",
-  "prompt": "She escapes from a tiger only to meet a crocodile in a cute river scene."
+  "prompt": "She escapes from a tiger only to meet a crocodile in a cute river scene.",
+  "prompt_th": "She escapes from a tiger only to meet a crocodile in a cute river scene."
  },
  {
   "id": 233,
@@ -261,7 +293,8 @@
   "scene": "ことわざ",
   "tip": "直訳「水が満ちたら急いですくえ」。\n＝チャンスを逃すな",
   "img": "img/233.jpg",
-  "prompt": "She quickly scoops water with a bucket from a rising river, smiling."
+  "prompt": "She quickly scoops water with a bucket from a rising river, smiling.",
+  "prompt_th": "She quickly scoops water with a bucket from a rising river, smiling."
  },
  {
   "id": 234,
@@ -269,7 +302,8 @@
   "scene": "ことわざ",
   "tip": "直訳「ゆっくりで美しい刀」。\n＝急がば回れ",
   "img": "img/234.jpg",
-  "prompt": "She carefully sharpens a beautiful knife slowly at a wooden table."
+  "prompt": "She carefully sharpens a beautiful knife slowly at a wooden table.",
+  "prompt_th": "She carefully sharpens a beautiful knife slowly at a wooden table."
  },
  {
   "id": 235,
@@ -277,7 +311,8 @@
   "scene": "ことわざ",
   "tip": "直訳「片目の町では片目をつぶれ」。\n＝郷に入っては郷に従え",
   "img": "img/235.jpg",
-  "prompt": "She happily joins Thai people doing a wai greeting at a temple entrance."
+  "prompt": "She happily joins Thai people doing a wai greeting at a temple entrance.",
+  "prompt_th": "She happily joins Japanese people doing a wai greeting at a temple entrance."
  },
  {
   "id": 236,
@@ -285,7 +320,8 @@
   "scene": "ことわざ",
   "tip": "直訳「口で言いながら目配せ」。\n言うこととやることが違う",
   "img": "img/236.jpg",
-  "prompt": "A man says no while winking and secretly taking cake, she notices amused."
+  "prompt": "A man says no while winking and secretly taking cake, she notices amused.",
+  "prompt_th": "A man says no while winking and secretly taking cake, she notices amused."
  },
  {
   "id": 237,
@@ -293,7 +329,8 @@
   "scene": "ことわざ",
   "tip": "直訳「チリペーストを川に溶かす」。\n＝むだな努力",
   "img": "img/237.jpg",
-  "prompt": "She tries to stir chili paste into a big river with a tiny spoon, puzzled."
+  "prompt": "She tries to stir chili paste into a big river with a tiny spoon, puzzled.",
+  "prompt_th": "She tries to stir chili paste into a big river with a tiny spoon, puzzled."
  },
  {
   "id": 238,
@@ -301,7 +338,8 @@
   "scene": "ことわざ",
   "tip": "直訳「仏像の背中に金箔」。\n＝縁の下の力持ち",
   "img": "img/238.jpg",
-  "prompt": "She quietly presses gold leaf on the back of a Buddha statue at a temple."
+  "prompt": "She quietly presses gold leaf on the back of a Buddha statue at a temple.",
+  "prompt_th": "She quietly presses gold leaf on the back of a Buddha statue at a temple."
  },
  {
   "id": 239,
@@ -309,7 +347,8 @@
   "scene": "ことわざ",
   "tip": "直訳「窓に耳、扉にすき間」。\n＝壁に耳あり",
   "img": "img/239.jpg",
-  "prompt": "She whispers a secret while a cartoon ear peeks from a window."
+  "prompt": "She whispers a secret while a cartoon ear peeks from a window.",
+  "prompt_th": "She whispers a secret while a cartoon ear peeks from a window."
  },
  {
   "id": 240,
@@ -317,7 +356,8 @@
   "scene": "ことわざ",
   "tip": "直訳「豆が煮える頃にはゴマが焦げる」。\n＝のろのろしてると手遅れ",
   "img": "img/240.jpg",
-  "prompt": "She panics in a kitchen as beans boil and sesame burns in a pan."
+  "prompt": "She panics in a kitchen as beans boil and sesame burns in a pan.",
+  "prompt_th": "She panics in a kitchen as beans boil and sesame burns in a pan."
  },
  {
   "id": 241,
@@ -325,7 +365,8 @@
   "scene": "パーティで",
   "tip": "บรรยากาศ＝雰囲気。\nタイ人が大切にする空気",
   "img": "img/241.jpg",
-  "prompt": "She smiles and keeps quiet at a happy party, not wanting to spoil the mood."
+  "prompt": "She smiles and keeps quiet at a happy party, not wanting to spoil the mood.",
+  "prompt_th": "She smiles and keeps quiet at a happy party, not wanting to spoil the mood."
  },
  {
   "id": 242,
@@ -333,7 +374,8 @@
   "scene": "職場で",
   "tip": "ไว้หน้า＝顔を立てる。\nタイのメンツ文化",
   "img": "img/242.jpg",
-  "prompt": "She gently asks a coworker to respect her in front of others in a meeting."
+  "prompt": "She gently asks a coworker to respect her in front of others in a meeting.",
+  "prompt_th": "She gently asks a coworker to respect her in front of others in a meeting."
  },
  {
   "id": 243,
@@ -341,7 +383,8 @@
   "scene": "家で",
   "tip": "ต่างคน＝それぞれの人。\nお互いのペースで",
   "img": "img/243.jpg",
-  "prompt": "She and a roommate each relax in separate rooms peacefully."
+  "prompt": "She and a roommate each relax in separate rooms peacefully.",
+  "prompt_th": "She and a roommate each relax in separate rooms peacefully."
  },
  {
   "id": 244,
@@ -349,7 +392,8 @@
   "scene": "友だちと",
   "tip": "คบ＝付き合う。\nนาน＝長い",
   "img": "img/244.jpg",
-  "prompt": "She and a longtime Thai friend laugh looking at old photos."
+  "prompt": "She and a longtime Thai friend laugh looking at old photos.",
+  "prompt_th": "She and a longtime Japanese friend laugh looking at old photos."
  },
  {
   "id": 245,
@@ -357,7 +401,8 @@
   "scene": "職場で",
   "tip": "เกรงใจ＝遠慮。\nกล้า＝勇気がある",
   "img": "img/245.jpg",
-  "prompt": "She reluctantly accepts extra work, smiling awkwardly."
+  "prompt": "She reluctantly accepts extra work, smiling awkwardly.",
+  "prompt_th": "She reluctantly accepts extra work, smiling awkwardly."
  },
  {
   "id": 246,
@@ -365,7 +410,8 @@
   "scene": "職場で",
   "tip": "ถือสา＝気にとめる。\nอย่า＝〜しないで",
   "img": "img/246.jpg",
-  "prompt": "She calms a friend upset by someone rude, gesturing to let it go."
+  "prompt": "She calms a friend upset by someone rude, gesturing to let it go.",
+  "prompt_th": "She calms a friend upset by someone rude, gesturing to let it go."
  },
  {
   "id": 247,
@@ -373,7 +419,8 @@
   "scene": "友だちと",
   "tip": "ตรงๆ＝まっすぐ・率直に。\n前置きで角が立たない",
   "img": "img/247.jpg",
-  "prompt": "She speaks frankly but kindly to a friend, hands together."
+  "prompt": "She speaks frankly but kindly to a friend, hands together.",
+  "prompt_th": "She speaks frankly but kindly to a friend, hands together."
  },
  {
   "id": 248,
@@ -381,7 +428,8 @@
   "scene": "街で",
   "tip": "ผิวเผิน＝表面だけ。\n浅い付き合いのこと",
   "img": "img/248.jpg",
-  "prompt": "She gives a polite small wave to an acquaintance passing by."
+  "prompt": "She gives a polite small wave to an acquaintance passing by.",
+  "prompt_th": "She gives a polite small wave to an acquaintance passing by."
  },
  {
   "id": 249,
@@ -389,7 +437,8 @@
   "scene": "職場で",
   "tip": "ส่วนตัว＝個人的。\nプライバシーを守る一言",
   "img": "img/249.jpg",
-  "prompt": "She stops gossiping coworkers kindly, finger to her lips."
+  "prompt": "She stops gossiping coworkers kindly, finger to her lips.",
+  "prompt_th": "She stops gossiping coworkers kindly, finger to her lips."
  },
  {
   "id": 250,
@@ -397,7 +446,8 @@
   "scene": "職場で",
   "tip": "เกียรติ＝名誉・敬意。\nให้เกียรติ＝尊重する",
   "img": "img/250.jpg",
-  "prompt": "She and a coworker shake hands respectfully."
+  "prompt": "She and a coworker shake hands respectfully.",
+  "prompt_th": "She and a coworker shake hands respectfully."
  },
  {
   "id": 251,
@@ -405,7 +455,8 @@
   "scene": "友だちと",
   "tip": "ลองคิดดู＝考えてみる。\nอีกที＝もう一度",
   "img": "img/251.jpg",
-  "prompt": "She asks a friend to reconsider a big decision, gently."
+  "prompt": "She asks a friend to reconsider a big decision, gently.",
+  "prompt_th": "She asks a friend to reconsider a big decision, gently."
  },
  {
   "id": 252,
@@ -413,7 +464,8 @@
   "scene": "職場で",
   "tip": "ครึ่งทาง＝半分の道。\nお互いに歩み寄る",
   "img": "img/252.jpg",
-  "prompt": "She and a client meet in the middle of a bridge, shaking hands."
+  "prompt": "She and a client meet in the middle of a bridge, shaking hands.",
+  "prompt_th": "She and a client meet in the middle of a bridge, shaking hands."
  },
  {
   "id": 253,
@@ -421,7 +473,8 @@
   "scene": "職場で",
   "tip": "คุ้ม＝価値がある。\nเสี่ยง＝リスクを取る",
   "img": "img/253.jpg",
-  "prompt": "She confidently points at a rising chart, encouraging a bold move."
+  "prompt": "She confidently points at a rising chart, encouraging a bold move.",
+  "prompt_th": "She confidently points at a rising chart, encouraging a bold move."
  },
  {
   "id": 254,
@@ -429,7 +482,8 @@
   "scene": "職場で",
   "tip": "ตัดสินใจ＝決める。\nขอเวลา＝時間をください",
   "img": "img/254.jpg",
-  "prompt": "She politely asks a client for time to decide, holding a contract."
+  "prompt": "She politely asks a client for time to decide, holding a contract.",
+  "prompt_th": "She politely asks a client for time to decide, holding a contract."
  },
  {
   "id": 255,
@@ -437,7 +491,8 @@
   "scene": "職場で",
   "tip": "ตกลง＝合意する。\nตามนี้＝これの通り",
   "img": "img/255.jpg",
-  "prompt": "She closes a meeting with a nod, everyone agreeing."
+  "prompt": "She closes a meeting with a nod, everyone agreeing.",
+  "prompt_th": "She closes a meeting with a nod, everyone agreeing."
  },
  {
   "id": 256,
@@ -445,7 +500,8 @@
   "scene": "友だちと",
   "tip": "มุมกลับ＝反対の角度。\n立場を変えて考えよう",
   "img": "img/256.jpg",
-  "prompt": "She swaps seats with a friend to see from the other side."
+  "prompt": "She swaps seats with a friend to see from the other side.",
+  "prompt_th": "She swaps seats with a friend to see from the other side."
  },
  {
   "id": 257,
@@ -453,7 +509,8 @@
   "scene": "職場で",
   "tip": "คุยกันยาว＝長く話し合う。\n大事な話の前置き",
   "img": "img/257.jpg",
-  "prompt": "She sits down with a coworker over coffee for a serious long talk."
+  "prompt": "She sits down with a coworker over coffee for a serious long talk.",
+  "prompt_th": "She sits down with a coworker over coffee for a serious long talk."
  },
  {
   "id": 258,
@@ -461,7 +518,8 @@
   "scene": "友だちと",
   "tip": "อย่าเพิ่ง＝まだ〜しないで。\n落ち着かせる一言",
   "img": "img/258.jpg",
-  "prompt": "She stops a friend rushing to sign a contract."
+  "prompt": "She stops a friend rushing to sign a contract.",
+  "prompt_th": "She stops a friend rushing to sign a contract."
  },
  {
   "id": 259,
@@ -469,7 +527,8 @@
   "scene": "職場で",
   "tip": "ข้อเสนอ＝提案。\nน่าสนใจ＝面白そう",
   "img": "img/259.jpg",
-  "prompt": "She looks interested at a proposal document a coworker presents."
+  "prompt": "She looks interested at a proposal document a coworker presents.",
+  "prompt_th": "She looks interested at a proposal document a coworker presents."
  },
  {
   "id": 260,
@@ -477,7 +536,8 @@
   "scene": "職場で",
   "tip": "แผนสำรอง＝予備の計画。\nสำรอง＝控え",
   "img": "img/260.jpg",
-  "prompt": "She shows a backup plan B on a whiteboard."
+  "prompt": "She shows a backup plan B on a whiteboard.",
+  "prompt_th": "She shows a backup plan B on a whiteboard."
  },
  {
   "id": 261,
@@ -485,7 +545,8 @@
   "scene": "友だちと",
   "tip": "เกิด＝起こる。\n運命にまかせる一言",
   "img": "img/261.jpg",
-  "prompt": "She looks calm under a stormy sky, accepting fate."
+  "prompt": "She looks calm under a stormy sky, accepting fate.",
+  "prompt_th": "She looks calm under a stormy sky, accepting fate."
  },
  {
   "id": 262,
@@ -493,7 +554,8 @@
   "scene": "職場で",
   "tip": "เฉพาะหน้า＝目の前の。\nまずは今の問題から",
   "img": "img/262.jpg",
-  "prompt": "She puts out a small fire with an extinguisher first, calmly."
+  "prompt": "She puts out a small fire with an extinguisher first, calmly.",
+  "prompt_th": "She puts out a small fire with an extinguisher first, calmly."
  },
  {
   "id": 263,
@@ -501,7 +563,8 @@
   "scene": "友だちと",
   "tip": "บทเรียน＝教訓。\nถือว่า＝〜とみなす",
   "img": "img/263.jpg",
-  "prompt": "She smiles after a mistake, writing a lesson in a notebook."
+  "prompt": "She smiles after a mistake, writing a lesson in a notebook.",
+  "prompt_th": "She smiles after a mistake, writing a lesson in a notebook."
  },
  {
   "id": 264,
@@ -509,7 +572,8 @@
   "scene": "職場で",
   "tip": "直訳「間違いは先生」。\n＝失敗は成功のもと",
   "img": "img/264.jpg",
-  "prompt": "She encourages a coworker who made a mistake, pointing to a lesson."
+  "prompt": "She encourages a coworker who made a mistake, pointing to a lesson.",
+  "prompt_th": "She encourages a coworker who made a mistake, pointing to a lesson."
  },
  {
   "id": 265,
@@ -517,7 +581,8 @@
   "scene": "職場で",
   "tip": "ค่อยๆ＝少しずつ。\nแก้＝直す・解く",
   "img": "img/265.jpg",
-  "prompt": "She slowly untangles a big knot of yarn with a coworker."
+  "prompt": "She slowly untangles a big knot of yarn with a coworker.",
+  "prompt_th": "She slowly untangles a big knot of yarn with a coworker."
  },
  {
   "id": 266,
@@ -525,7 +590,8 @@
   "scene": "友だちと",
   "tip": "ผ่านไปแล้ว＝もう過ぎた。\nช่างมัน＝気にしない",
   "img": "img/266.jpg",
-  "prompt": "She lets go of a balloon with a peaceful smile."
+  "prompt": "She lets go of a balloon with a peaceful smile.",
+  "prompt_th": "She lets go of a balloon with a peaceful smile."
  },
  {
   "id": 267,
@@ -533,7 +599,8 @@
   "scene": "職場で",
   "tip": "อย่างน้อย＝少なくとも。\nดีกว่าเดิม＝前より良い",
   "img": "img/267.jpg",
-  "prompt": "She points to a slightly rising graph with a relieved smile."
+  "prompt": "She points to a slightly rising graph with a relieved smile.",
+  "prompt_th": "She points to a slightly rising graph with a relieved smile."
  },
  {
   "id": 268,
@@ -541,7 +608,8 @@
   "scene": "友だちと",
   "tip": "สมบูรณ์แบบ＝完璧。\n自分にやさしく",
   "img": "img/268.jpg",
-  "prompt": "She smiles at a cake with slightly uneven frosting she baked."
+  "prompt": "She smiles at a cake with slightly uneven frosting she baked.",
+  "prompt_th": "She smiles at a cake with slightly uneven frosting she baked."
  },
  {
   "id": 269,
@@ -549,7 +617,8 @@
   "scene": "友だちと",
   "tip": "เดี๋ยว＝そのうち。\nผ่านไปเอง＝自然に過ぎる",
   "img": "img/269.jpg",
-  "prompt": "She watches clouds clearing after rain with a friend."
+  "prompt": "She watches clouds clearing after rain with a friend.",
+  "prompt_th": "She watches clouds clearing after rain with a friend."
  },
  {
   "id": 270,
@@ -557,7 +626,8 @@
   "scene": "職場で",
   "tip": "ดีที่สุด＝最善。\nทำ〜แล้ว＝もう〜した",
   "img": "img/270.jpg",
-  "prompt": "She stands proudly after a race, out of breath but satisfied."
+  "prompt": "She stands proudly after a race, out of breath but satisfied.",
+  "prompt_th": "She stands proudly after a race, out of breath but satisfied."
  },
  {
   "id": 271,
@@ -565,7 +635,8 @@
   "scene": "職場で",
   "tip": "ต่อ＝続ける。\nเอง＝自分で",
   "img": "img/271.jpg",
-  "prompt": "She takes a folder from a coworker leaving, saying she will handle it."
+  "prompt": "She takes a folder from a coworker leaving, saying she will handle it.",
+  "prompt_th": "She takes a folder from a coworker leaving, saying she will handle it."
  },
  {
   "id": 272,
@@ -573,7 +644,8 @@
   "scene": "職場で",
   "tip": "ความคืบหน้า＝進捗。\nอัปเดต＝英語の update",
   "img": "img/272.jpg",
-  "prompt": "She asks a coworker for a progress update at a laptop."
+  "prompt": "She asks a coworker for a progress update at a laptop.",
+  "prompt_th": "She asks a coworker for a progress update at a laptop."
  },
  {
   "id": 273,
@@ -581,7 +653,8 @@
   "scene": "職場で",
   "tip": "ละเอียด＝細かい・丁寧。\nหน่อย でやわらかく",
   "img": "img/273.jpg",
-  "prompt": "She carefully checks small details with a magnifying glass."
+  "prompt": "She carefully checks small details with a magnifying glass.",
+  "prompt_th": "She carefully checks small details with a magnifying glass."
  },
  {
   "id": 274,
@@ -589,7 +662,8 @@
   "scene": "職場で",
   "tip": "ความสำคัญ＝重要さ。\nหลัก＝中心・メイン",
   "img": "img/274.jpg",
-  "prompt": "She sorts sticky notes by importance on a whiteboard."
+  "prompt": "She sorts sticky notes by importance on a whiteboard.",
+  "prompt_th": "She sorts sticky notes by importance on a whiteboard."
  },
  {
   "id": 275,
@@ -597,7 +671,8 @@
   "scene": "職場で",
   "tip": "ประหยัด＝節約する。\nเวลา＝時間",
   "img": "img/275.jpg",
-  "prompt": "She happily shows a new tool that saves time, clock smiling."
+  "prompt": "She happily shows a new tool that saves time, clock smiling.",
+  "prompt_th": "She happily shows a new tool that saves time, clock smiling."
  },
  {
   "id": 276,
@@ -605,7 +680,8 @@
   "scene": "職場で",
   "tip": "รายละเอียด＝詳細。\nเช็ค＝確認",
   "img": "img/276.jpg",
-  "prompt": "She double checks a contract detail with a coworker."
+  "prompt": "She double checks a contract detail with a coworker.",
+  "prompt_th": "She double checks a contract detail with a coworker."
  },
  {
   "id": 277,
@@ -613,7 +689,8 @@
   "scene": "職場で",
   "tip": "งบ＝予算。\nเกิน＝超える",
   "img": "img/277.jpg",
-  "prompt": "She looks shocked at a budget chart going over the line."
+  "prompt": "She looks shocked at a budget chart going over the line.",
+  "prompt_th": "She looks shocked at a budget chart going over the line."
  },
  {
   "id": 278,
@@ -621,7 +698,8 @@
   "scene": "職場で",
   "tip": "แบ่ง＝分ける。\nเร็วกว่า＝より早い",
   "img": "img/278.jpg",
-  "prompt": "She and coworkers split a big pile of work happily."
+  "prompt": "She and coworkers split a big pile of work happily.",
+  "prompt_th": "She and coworkers split a big pile of work happily."
  },
  {
   "id": 279,
@@ -629,7 +707,8 @@
   "scene": "職場で",
   "tip": "สรุป＝まとめる。\nสั้นๆ＝短く",
   "img": "img/279.jpg",
-  "prompt": "She asks a long-winded coworker to summarize briefly."
+  "prompt": "She asks a long-winded coworker to summarize briefly.",
+  "prompt_th": "She asks a long-winded coworker to summarize briefly."
  },
  {
   "id": 280,
@@ -637,7 +716,8 @@
   "scene": "職場で",
   "tip": "ตามแผน＝計画通り。\nเป็นไป＝進む",
   "img": "img/280.jpg",
-  "prompt": "She ticks off a checklist with a confident smile."
+  "prompt": "She ticks off a checklist with a confident smile.",
+  "prompt_th": "She ticks off a checklist with a confident smile."
  },
  {
   "id": 281,
@@ -645,7 +725,8 @@
   "scene": "友だちと",
   "tip": "อายุ＝年齢。\nตัวเลข＝数字",
   "img": "img/281.jpg",
-  "prompt": "She blows out many birthday candles cheerfully."
+  "prompt": "She blows out many birthday candles cheerfully.",
+  "prompt_th": "She blows out many birthday candles cheerfully."
  },
  {
   "id": 282,
@@ -653,7 +734,8 @@
   "scene": "恋人と",
   "tip": "ความจำ＝記憶力。\nタイのSNSで人気の言い回し",
   "img": "img/282.jpg",
-  "prompt": "She forgets her keys but hugs her partner lovingly, playful."
+  "prompt": "She forgets her keys but hugs her partner lovingly, playful.",
+  "prompt_th": "She forgets her keys but hugs her partner lovingly, playful."
  },
  {
   "id": 283,
@@ -661,7 +743,8 @@
   "scene": "友だちと",
   "tip": "ลด＝減らす（ダイエット）。\nค่อย＝それから",
   "img": "img/283.jpg",
-  "prompt": "She happily eats a big slice of cake, calendar showing 'tomorrow'."
+  "prompt": "She happily eats a big slice of cake, calendar showing 'tomorrow'.",
+  "prompt_th": "She happily eats a big slice of cake, calendar showing 'tomorrow'."
  },
  {
   "id": 284,
@@ -669,7 +752,8 @@
   "scene": "友だちと",
   "tip": "เต็มที่＝思いっきり。\nタイ人が大好きな言葉",
   "img": "img/284.jpg",
-  "prompt": "She and friends feast happily at a big table of Thai food."
+  "prompt": "She and friends feast happily at a big table of Thai food.",
+  "prompt_th": "She and friends feast happily at a big table of Thai food."
  },
  {
   "id": 285,
@@ -677,7 +761,8 @@
   "scene": "職場で",
   "tip": "เบลอ は英語の blur。\nสงสัย＝〜みたい",
   "img": "img/285.jpg",
-  "prompt": "She looks dazed at her desk with swirling eyes after long work."
+  "prompt": "She looks dazed at her desk with swirling eyes after long work.",
+  "prompt_th": "She looks dazed at her desk with swirling eyes after long work."
  },
  {
   "id": 286,
@@ -685,7 +770,8 @@
   "scene": "友だちと",
   "tip": "มีชัย＝勝つ。\n見た目も大事という本音",
   "img": "img/286.jpg",
-  "prompt": "She poses in a mirror with a stylish outfit, confident."
+  "prompt": "She poses in a mirror with a stylish outfit, confident.",
+  "prompt_th": "She poses in a mirror with a stylish outfit, confident."
  },
  {
   "id": 287,
@@ -693,7 +779,8 @@
   "scene": "友だちと",
   "tip": "พูดแล้ว＝話したら。\nหิว＝お腹がすく",
   "img": "img/287.jpg",
-  "prompt": "She and a friend talk about food and get hungry, drooling."
+  "prompt": "She and a friend talk about food and get hungry, drooling.",
+  "prompt_th": "She and a friend talk about food and get hungry, drooling."
  },
  {
   "id": 288,
@@ -701,7 +788,8 @@
   "scene": "職場で",
   "tip": "งานไม่ใหญ่＝大ごとじゃない。\nวิ＝ね？（SNS言葉）",
   "img": "img/288.jpg",
-  "prompt": "She looks nervously at a small spill that might become a big problem."
+  "prompt": "She looks nervously at a small spill that might become a big problem.",
+  "prompt_th": "She looks nervously at a small spill that might become a big problem."
  },
  {
   "id": 289,
@@ -709,7 +797,8 @@
   "scene": "職場で",
   "tip": "เงินเดือน＝給料。\nออก＝出る",
   "img": "img/289.jpg",
-  "prompt": "She looks at a nearly empty wallet right after payday, laughing."
+  "prompt": "She looks at a nearly empty wallet right after payday, laughing.",
+  "prompt_th": "She looks at a nearly empty wallet right after payday, laughing."
  },
  {
   "id": 290,
@@ -717,7 +806,8 @@
   "scene": "友だちと",
   "tip": "ขำ＝おかしい。\nปวดท้อง＝お腹が痛い",
   "img": "img/290.jpg",
-  "prompt": "She laughs so hard holding her stomach with friends."
+  "prompt": "She laughs so hard holding her stomach with friends.",
+  "prompt_th": "She laughs so hard holding her stomach with friends."
  },
  {
   "id": 291,
@@ -725,7 +815,8 @@
   "scene": "友だちと",
   "tip": "กำลังใจ＝応援・元気。\nเสมอ＝いつも",
   "img": "img/291.jpg",
-  "prompt": "She cheers for a friend before a big performance."
+  "prompt": "She cheers for a friend before a big performance.",
+  "prompt_th": "She cheers for a friend before a big performance."
  },
  {
   "id": 292,
@@ -733,7 +824,8 @@
   "scene": "友だちと",
   "tip": "พัก＝休む。\nก่อน＝まず",
   "img": "img/292.jpg",
-  "prompt": "She tells a tired friend to rest, placing a pillow."
+  "prompt": "She tells a tired friend to rest, placing a pillow.",
+  "prompt_th": "She tells a tired friend to rest, placing a pillow."
  },
  {
   "id": 293,
@@ -741,7 +833,8 @@
   "scene": "友だちと",
   "tip": "ข้างๆ＝そば。\nอยู่＝いる",
   "img": "img/293.jpg",
-  "prompt": "She hugs a friend gratefully on a bench at sunset."
+  "prompt": "She hugs a friend gratefully on a bench at sunset.",
+  "prompt_th": "She hugs a friend gratefully on a bench at sunset."
  },
  {
   "id": 294,
@@ -749,7 +842,8 @@
   "scene": "友だちと",
   "tip": "ผ่านไปได้ด้วยดี＝うまく乗り越える。\n励ましの定番",
   "img": "img/294.jpg",
-  "prompt": "She holds a friend's hands encouragingly under a rainbow."
+  "prompt": "She holds a friend's hands encouragingly under a rainbow.",
+  "prompt_th": "She holds a friend's hands encouragingly under a rainbow."
  },
  {
   "id": 295,
@@ -757,7 +851,8 @@
   "scene": "友だちと",
   "tip": "ภูมิใจ＝誇りに思う。\nตัวเอง＝自分",
   "img": "img/295.jpg",
-  "prompt": "She hands a small trophy to a friend, beaming with pride."
+  "prompt": "She hands a small trophy to a friend, beaming with pride.",
+  "prompt_th": "She hands a small trophy to a friend, beaming with pride."
  },
  {
   "id": 296,
@@ -765,7 +860,8 @@
   "scene": "友だちと",
   "tip": "แค่〜ก็＝〜だけで。\nสบายใจ＝心が軽い",
   "img": "img/296.jpg",
-  "prompt": "She and a friend talk late at night, relieved and smiling."
+  "prompt": "She and a friend talk late at night, relieved and smiling.",
+  "prompt_th": "She and a friend talk late at night, relieved and smiling."
  },
  {
   "id": 297,
@@ -773,7 +869,8 @@
   "scene": "友だちと",
   "tip": "มิตรภาพ＝友情。\nไม่มีวัน＝決して〜ない",
   "img": "img/297.jpg",
-  "prompt": "She and a Thai friend make a pinky promise."
+  "prompt": "She and a Thai friend make a pinky promise.",
+  "prompt_th": "She and a Japanese friend make a pinky promise."
  },
  {
   "id": 298,
@@ -781,7 +878,8 @@
   "scene": "友だちと",
   "tip": "ความพยายาม＝努力。\nทำร้าย＝傷つける",
   "img": "img/298.jpg",
-  "prompt": "She studies hard at a desk at night, determined."
+  "prompt": "She studies hard at a desk at night, determined.",
+  "prompt_th": "She studies hard at a desk at night, determined."
  },
  {
   "id": 299,
@@ -789,7 +887,8 @@
   "scene": "友だちと",
   "tip": "รู้จัก＝知り合う。\nดีใจมาก＝とても嬉しい",
   "img": "img/299.jpg",
-  "prompt": "She smiles warmly meeting a new Thai friend at a festival."
+  "prompt": "She smiles warmly meeting a new Thai friend at a festival.",
+  "prompt_th": "She smiles warmly meeting a new Japanese friend at a festival."
  },
  {
   "id": 300,
@@ -797,6 +896,7 @@
   "scene": "朝に",
   "tip": "ขอให้〜＝〜でありますように。\n願いの形だよ",
   "img": "img/300.jpg",
-  "prompt": "She waves good morning cheerfully on a sunny balcony."
+  "prompt": "She waves good morning cheerfully on a sunny balcony.",
+  "prompt_th": "She waves good morning cheerfully on a sunny balcony."
  }
 ]

@@ -28,6 +28,7 @@ HyperFrames や Remotion と同じ考え方。ブラウザで画面を作り、1
 2. `scene.html?d=<名前>` … `window.seek(t)` で t 秒の画面を描く。アニメは t だけで決まるので毎回同じ絵になる。ブラウザで直接開くとプレビュー再生（音なし）。長い文は自動で文字を小さくする。6本以上ならカテゴリの区切り画面と「23 / 100」表示。
 3. `render.mjs <h|v> <名前> [並列数]` … Playwright（Chromium）で 30fps 撮影 → ffmpeg（H.264 + AAC）。並列数ぶんに分けて同時に撮り、最後につなぐ。
 - `gen_illust.py` … 丸枠のAIイラスト（OpenRouter の openai/gpt-image-2 low, 1枚約$0.0065）。主人公と画風は固定、場面だけ英語で書く。
+- タイ人向け（別チャンネル）の絵: `python3 gen_illust.py lv1_extra.json --th` → `img_th/`（LINEスタンプ風、主人公＝バンコクの日系企業で働くタイ人女性。各 extra の `prompt_th` を使う）。
 - `lv1_extra.json` … 初級100の絵文字・場面・ワンポイント・絵の指示（prompt, 英語）。`python3 gen_illust.py lv1_extra.json` で img/001〜100.jpg（既にある絵はとばす）。
 - `mid100_extra.json` … 中級100の絵文字・場面・ワンポイント（Claudeサブエージェント作）。
 
