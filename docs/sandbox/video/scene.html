@@ -126,6 +126,45 @@ html, body { background: #000; overflow: hidden; }
 #fin .f2 { font-size: 120px; font-weight: 800; margin-top: 20px; }
 #bar { position: absolute; left: 0; bottom: 0; height: 10px; background: var(--tea); }
 #credit { position: absolute; right: 30px; bottom: 24px; font-size: 22px; color: #c2ab90; }
+
+/* ===== レイアウト案（?lay=a|b|c）。どれも「ゆっくり」等の表示は小さく ===== */
+[class*="lay-"] #badge { font-size: 24px; padding: 5px 16px; background: rgba(43,33,24,.07); color: var(--sub); font-weight: 800; }
+.h[class*="lay-"] #badge { top: 190px; } .v[class*="lay-"] #badge { top: 150px; }
+[class*="lay-"] #ill .circle { border-radius: 40px; background: #fff; overflow: hidden; }
+[class*="lay-"] #ill .circle img { border-radius: 30px; padding: 0; transform: scale(1.2); }  /* 絵のまわりの丸いぼかしを隠す */
+.v[class*="lay-"] .w .th { font-size: calc(150px * var(--k, 1)); }
+[class*="lay-"] #ill .scene { position: absolute; left: 24px; bottom: 24px; font-size: 32px; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+[class*="lay-"] #ill .no { position: absolute; right: 24px; top: 24px; font-size: 26px; display: block; }
+/* A: 大きい角丸カード */
+.h.lay-a #ill { left: 0; top: 10px; width: 760px; height: 760px; }
+.h.lay-a #ill .circle { width: 760px; height: 760px; }
+.h.lay-a #txt { left: 800px; }
+.h.lay-a #tip { left: 820px; }
+.v.lay-a #ill { left: 0; right: 0; top: -40px; height: 600px; }
+.v.lay-a #ill .circle { width: 980px; height: 600px; }
+.v.lay-a #ill .circle img { object-position: 50% 35%; }
+.v.lay-a #txt { top: 640px; padding-top: 0; }
+.v.lay-a #tip { bottom: -150px; }
+/* B: 絵を背景いっぱいに、ふんわり溶かす */
+.lay-b #ill .circle { border-radius: 0; background: transparent; box-shadow: none; }
+.lay-b #ill .circle img { border-radius: 0; }
+.h.lay-b #ill { left: -70px; top: -150px; width: 1000px; height: 1080px; }
+.h.lay-b #ill .circle { width: 1000px; height: 1080px;
+  -webkit-mask-image: linear-gradient(to right, #000 62%, transparent 98%); mask-image: linear-gradient(to right, #000 62%, transparent 98%); }
+.h.lay-b #ill .scene { left: 90px; bottom: 90px; } .h.lay-b #ill .no { display: none; }
+.h.lay-b #txt { left: 880px; } .h.lay-b #tip { left: 900px; }
+.v.lay-b #ill { left: -50px; top: -240px; width: 1080px; height: 900px; }
+.v.lay-b #ill .circle { width: 1080px; height: 900px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent 97%); mask-image: linear-gradient(to bottom, #000 66%, transparent 97%); }
+.v.lay-b #ill .scene { left: 60px; bottom: 150px; } .v.lay-b #ill .no { display: none; }
+.v.lay-b #txt { top: 640px; padding-top: 0; }
+.v.lay-b #tip { bottom: -150px; }
+.lay-b #top { z-index: 2; } .lay-b #top .brand { background: rgba(255,247,234,.85); padding: 8px 20px; border-radius: 30px; }
+/* C: 問題中は絵が主役 → 答えで小さくなって横（上）へ */
+.lay-c #ill { width: auto; right: auto; }
+.lay-c #ill .circle { width: 100%; height: 100%; }
+.h.lay-c #txt { left: 760px; } .h.lay-c #tip { left: 780px; }
+.v.lay-c #txt { top: 0; padding-top: 0; }
 </style>
 </head>
 <body>
@@ -170,7 +209,8 @@ const imgReady = Promise.all(V.items.filter((x) => x.img).map((x) => {
   const im = new Image(); im.src = x.img; IMGS[x.img] = im; return im.decode().catch(() => {});
 }));
 const vert = new URLSearchParams(location.search).get("v") === "1";
-document.body.className = vert ? "v" : "h";
+const lay = new URLSearchParams(location.search).get("lay") || "";
+document.body.className = (vert ? "v" : "h") + (lay ? " lay-" + lay : "");
 const $ = (id) => document.getElementById(id);
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const ramp = (t, a, d) => clamp((t - a) / d);
@@ -250,13 +290,20 @@ window.seek = function (t) {
     show($("card"), cin * (1 - cout), `translateX(${(1 - cin) * 120 - cout * 120}px)`);
     // イラスト
     const pop = outBack(ramp(t, it.start - 0.15, 0.55));
-    $("emo").style.transform = `scale(${0.5 + 0.5 * pop}) rotate(${Math.sin(t * 2.2) * 3}deg)`;
+    $("emo").style.transform = `scale(${0.5 + 0.5 * pop}) rotate(${lay ? 0 : Math.sin(t * 2.2) * 3}deg)`;
     show($("scene"), ramp(t, it.start + 0.1, 0.3));
     // 日本語（問題）→ 答えが出たら上に小さく
     const ans0 = it.plays[0].s;
     const qup = outCubic(ramp(t, ans0 - 0.25, 0.35));
     const qy = vert ? -70 * qup : -260 * qup;
     show($("q"), ramp(t, it.ja_t[0] - 0.25, 0.3), `translateY(${qy}px) scale(${1 - (vert ? 0.35 : 0.42) * qup})`);
+    if (lay === "c") {
+      const L = (a, b) => a + (b - a) * qup;  // 問題中(a) → 答え(b)
+      const g = vert ? { x: L(40, 270), y: L(-40, -70), s: L(900, 440) } : { x: L(-20, 0), y: L(-30, 0), s: L(860, 540) };
+      Object.assign($("ill").style, { left: g.x + "px", top: g.y + "px", width: g.s + "px", height: g.s + "px" });
+      if (vert) $("txt").style.transform = `translateY(${L(900, 420)}px)`;
+      else { $("txt").style.left = L(880, 560) + "px"; $("tip").style.left = L(900, 580) + "px"; }
+    }
     // カウントダウン
     const [c0, c1] = it.cd_t;
     const co = ramp(t, c0 - 0.2, 0.2) * (1 - ramp(t, c1 - 0.05, 0.2));
