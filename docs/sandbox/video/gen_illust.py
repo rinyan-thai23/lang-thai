@@ -2,7 +2,7 @@
 python3 gen_illust.py  → img/<id 3桁>.jpg（640px）。1枚 約$0.0065（openai/gpt-image-2, low, 1024x1024）。
 主人公（茶色ボブ・からし色Tシャツの日本人女性）と画風を STYLE で固定。場面は SCENES に英語で書く。
 """
-import base64, io, json, os, sys, urllib.request, concurrent.futures as cf
+import urllib.error, base64, io, json, os, sys, urllib.request, concurrent.futures as cf
 from pathlib import Path
 from PIL import Image
 
@@ -28,7 +28,10 @@ def gen(pid):
     req = urllib.request.Request("https://openrouter.ai/api/v1/images/generations", data=json.dumps(body).encode(),
                                  headers={"Authorization": "Bearer " + os.environ.get("OPENROUTER_API_KEY", "x"),
                                           "Content-Type": "application/json"})
-    d = json.load(urllib.request.urlopen(req, timeout=300))
+    try:
+        d = json.load(urllib.request.urlopen(req, timeout=300))
+    except urllib.error.HTTPError as ex:  # 1枚失敗しても止めない（安全フィルタ等）
+        return pid, f"error {ex.code}: {ex.read()[:200]!r}"
     im = Image.open(io.BytesIO(base64.b64decode(d["data"][0]["b64_json"]))).convert("RGB")
     (HERE / "img").mkdir(exist_ok=True)
     im.resize((640, 640), Image.LANCZOS).save(HERE / "img" / f"{pid:03d}.jpg", quality=88)

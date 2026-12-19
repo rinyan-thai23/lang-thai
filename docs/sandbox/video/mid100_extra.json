@@ -3,600 +3,800 @@
   "id": 101,
   "emoji": "💭",
   "scene": "会議で",
-  "tip": "男性は ฉัน を ผม に\nかえると自然だよ"
+  "tip": "男性は ฉัน を ผม に\nかえると自然だよ",
+  "img": "img/101.jpg",
+  "prompt": "In a small office meeting, she raises her hand and shares her opinion confidently while Thai coworkers listen."
  },
  {
   "id": 102,
   "emoji": "👀",
   "scene": "屋台で",
-  "tip": "ลอง＝試す。\n食べ物にも服にも使えるよ"
+  "tip": "ลอง＝試す。\n食べ物にも服にも使えるよ",
+  "img": "img/102.jpg",
+  "prompt": "At a street food stall she curiously offers a friend a bite of an unusual Thai snack on a stick, inviting them to try."
  },
  {
   "id": 103,
   "emoji": "👍",
   "scene": "職場で",
-  "tip": "น่าจะ＝〜そう・たぶん。\n柔らかく提案できるよ"
+  "tip": "น่าจะ＝〜そう・たぶん。\n柔らかく提案できるよ",
+  "img": "img/103.jpg",
+  "prompt": "At an office desk she points to one of two design sketches suggesting it looks better, coworker nodding."
  },
  {
   "id": 104,
   "emoji": "🙌",
   "scene": "友だちと",
-  "tip": "เห็นด้วย＝賛成する。\nเลย で強い同意になるよ"
+  "tip": "เห็นด้วย＝賛成する。\nเลย で強い同意になるよ",
+  "img": "img/104.jpg",
+  "prompt": "She claps her hands together enthusiastically agreeing with a Thai friend at a cafe table."
  },
  {
   "id": 105,
   "emoji": "🤨",
   "scene": "会議で",
-  "tip": "相手を立ててから\n反論できる便利な形だよ"
+  "tip": "相手を立ててから\n反論できる便利な形だよ",
+  "img": "img/105.jpg",
+  "prompt": "In a meeting she politely raises a finger with a thoughtful 'yes, but' expression, a coworker presenting a chart."
  },
  {
   "id": 106,
   "emoji": "🤷",
   "scene": "職場で",
-  "tip": "ไม่ค่อย＝あまり〜ない。\n自信がない時の一言だよ"
+  "tip": "ไม่ค่อย＝あまり〜ない。\n自信がない時の一言だよ",
+  "img": "img/106.jpg",
+  "prompt": "At her desk she shrugs uncertainly looking at a complicated document."
  },
  {
   "id": 107,
   "emoji": "🧭",
   "scene": "相談で",
-  "tip": "はっきり言えない時の\n便利な答え方だよ"
+  "tip": "はっきり言えない時の\n便利な答え方だよ",
+  "img": "img/107.jpg",
+  "prompt": "She sits with a friend at a cafe, hand wavering in a 'depends' gesture, thinking."
  },
  {
   "id": 108,
   "emoji": "✨",
   "scene": "友だちと",
-  "tip": "น่า＋動詞＝〜したくなる。\nน่ากิน＝おいしそう"
+  "tip": "น่า＋動詞＝〜したくなる。\nน่ากิน＝おいしそう",
+  "img": "img/108.jpg",
+  "prompt": "She and a friend look excitedly at a new trendy dessert shop window, eager to try."
  },
  {
   "id": 109,
   "emoji": "💡",
   "scene": "友だちと",
-  "tip": "…に動詞を入れてね。\nทำไม＝なぜ、だよ"
+  "tip": "…に動詞を入れてね。\nทำไม＝なぜ、だよ",
+  "img": "img/109.jpg",
+  "prompt": "She suggests an idea to a friend with a bright face and a pointing finger, friend looking interested."
  },
  {
   "id": 110,
   "emoji": "👥",
   "scene": "友だちと",
-  "tip": "แล้วแต่＝〜次第。\n角が立たない言い方だよ"
+  "tip": "แล้วแต่＝〜次第。\n角が立たない言い方だよ",
+  "img": "img/110.jpg",
+  "prompt": "She smiles calmly between two friends who hold different drinks, one hot coffee and one iced tea."
  },
  {
   "id": 111,
   "emoji": "🙏",
   "scene": "誘われて",
-  "tip": "ขอโทษนะ で始めると\nやわらかく断れるよ"
+  "tip": "ขอโทษนะ で始めると\nやわらかく断れるよ",
+  "img": "img/111.jpg",
+  "prompt": "She apologetically declines a friend's invitation on the phone, hand on her chest."
  },
  {
   "id": 112,
   "emoji": "🔜",
   "scene": "誘われて",
-  "tip": "ไว้ は「とっておく」。\n大人の上手な断り方だよ"
+  "tip": "ไว้ は「とっておく」。\n大人の上手な断り方だよ",
+  "img": "img/112.jpg",
+  "prompt": "She smiles and waves her hand gently declining a party invitation card from a friend, promising next time."
  },
  {
   "id": 113,
   "emoji": "🙇",
   "scene": "もてなされて",
-  "tip": "日本の「遠慮」に近い\nタイ人が大切にする心だよ"
+  "tip": "日本の「遠慮」に近い\nタイ人が大切にする心だよ",
+  "img": "img/113.jpg",
+  "prompt": "She bows slightly with hands together, feeling humble as a Thai host offers her many dishes."
  },
  {
   "id": 114,
   "emoji": "🤲",
   "scene": "訪問先で",
-  "tip": "ลำบาก＝大変・苦労。\n相手を気遣う一言だよ"
+  "tip": "ลำบาก＝大変・苦労。\n相手を気遣う一言だよ",
+  "img": "img/114.jpg",
+  "prompt": "Visiting a Thai friend's home, she gently stops the friend who is carrying a big tray of snacks, saying no need."
  },
  {
   "id": 115,
   "emoji": "📅",
   "scene": "飲み会に",
-  "tip": "ยุ่ง＝忙しい。\nนิดหน่อย でやわらかく"
+  "tip": "ยุ่ง＝忙しい。\nนิดหน่อย でやわらかく",
+  "img": "img/115.jpg",
+  "prompt": "She looks busy with a stack of papers and a ringing phone, apologizing with a tired smile."
  },
  {
   "id": 116,
   "emoji": "🤔",
   "scene": "お店で",
-  "tip": "即答を避けたい時に。\n押し売り対策にも使えるよ"
+  "tip": "即答を避けたい時に。\n押し売り対策にも使えるよ",
+  "img": "img/116.jpg",
+  "prompt": "At a shop she holds a product thoughtfully, telling an eager salesperson she will think about it."
  },
  {
   "id": 117,
   "emoji": "💪",
   "scene": "手伝われて",
-  "tip": "ไม่เป็นไร は\n「大丈夫」の万能語だよ"
+  "tip": "ไม่เป็นไร は\n「大丈夫」の万能語だよ",
+  "img": "img/117.jpg",
+  "prompt": "She politely declines help carrying a light box, smiling confidently."
  },
  {
   "id": 118,
   "emoji": "😟",
   "scene": "頼む前に",
-  "tip": "รบกวน＝迷惑をかける。\nお願いの時もよく使うよ"
+  "tip": "รบกวน＝迷惑をかける。\nお願いの時もよく使うよ",
+  "img": "img/118.jpg",
+  "prompt": "She hesitates with a worried face before asking a busy coworker for a favor."
  },
  {
   "id": 119,
   "emoji": "😅",
   "scene": "飲み会に",
-  "tip": "อาจจะ＝たぶん・かも。\nはっきり断らずに済むよ"
+  "tip": "อาจจะ＝たぶん・かも。\nはっきり断らずに済むよ",
+  "img": "img/119.jpg",
+  "prompt": "She looks apologetic checking her phone calendar as a friend invites her to a gathering."
  },
  {
   "id": 120,
   "emoji": "📆",
   "scene": "誘われて",
-  "tip": "พอดี＝ちょうど・あいにく。\n断りの定番クッションだよ"
+  "tip": "พอดี＝ちょうど・あいにく。\n断りの定番クッションだよ",
+  "img": "img/120.jpg",
+  "prompt": "She points apologetically to a calendar with an appointment already marked, declining an invitation."
  },
  {
   "id": 121,
   "emoji": "🚗",
   "scene": "遅刻して",
-  "tip": "รถติด＝渋滞。\nバンコクの遅刻の定番！"
+  "tip": "รถติด＝渋滞。\nバンコクの遅刻の定番！",
+  "img": "img/121.jpg",
+  "prompt": "She sits in a car stuck in heavy Bangkok traffic, calling a friend on the phone."
  },
  {
   "id": 122,
   "emoji": "💬",
   "scene": "説明で",
-  "tip": "เพราะว่า＝なぜなら。\n理由を話す時の入り口だよ"
+  "tip": "เพราะว่า＝なぜなら。\n理由を話す時の入り口だよ",
+  "img": "img/122.jpg",
+  "prompt": "She explains a reason with open hands to a curious friend at a table."
  },
  {
   "id": 123,
   "emoji": "😣",
   "scene": "謝る時",
-  "tip": "ตั้งใจ＝わざと・心を込める。\n否定で「わざとじゃない」"
+  "tip": "ตั้งใจ＝わざと・心を込める。\n否定で「わざとじゃない」",
+  "img": "img/123.jpg",
+  "prompt": "She apologizes sincerely to a friend after accidentally spilling water on the table."
  },
  {
   "id": 124,
   "emoji": "😮",
   "scene": "勘違いで",
-  "tip": "นึกว่า は思い込みが\n外れた時に使うよ"
+  "tip": "นึกว่า は思い込みが\n外れた時に使うよ",
+  "img": "img/124.jpg",
+  "prompt": "She looks surprised at a closed shop door, realizing she thought it would be open."
  },
  {
   "id": 125,
   "emoji": "🙈",
   "scene": "職場で",
-  "tip": "เอง＝自分で。\n自分のせいと認める形だよ"
+  "tip": "เอง＝自分で。\n自分のせいと認める形だよ",
+  "img": "img/125.jpg",
+  "prompt": "At the office she taps her forehead realizing she misunderstood an email on her laptop."
  },
  {
   "id": 126,
   "emoji": "🤦",
   "scene": "待ち合わせ",
-  "tip": "สนิท＝完全に。\n素直に謝るのが一番だよ"
+  "tip": "สนิท＝完全に。\n素直に謝るのが一番だよ",
+  "img": "img/126.jpg",
+  "prompt": "She runs to a meeting spot late with a sheepish face, the friend waiting with arms crossed."
  },
  {
   "id": 127,
   "emoji": "💼",
   "scene": "遅れて",
-  "tip": "มัวแต่＝〜ばかりして。\nほかが手につかない感じ"
+  "tip": "มัวแต่＝〜ばかりして。\nほかが手につかない感じ",
+  "img": "img/127.jpg",
+  "prompt": "She looks frazzled at her desk with many tasks, a cold forgotten meal beside her."
  },
  {
   "id": 128,
   "emoji": "📋",
   "scene": "職場で",
-  "tip": "จำเป็น＝必要。\n仕事の場面でよく使うよ"
+  "tip": "จำเป็น＝必要。\n仕事の場面でよく使うよ",
+  "img": "img/128.jpg",
+  "prompt": "She works seriously at her desk late in the evening with determination."
  },
  {
   "id": 129,
   "emoji": "📝",
   "scene": "説明で",
-  "tip": "ก็เลย＝だから・それで。\n結果を話す時の決まり形"
+  "tip": "ก็เลย＝だから・それで。\n結果を話す時の決まり形",
+  "img": "img/129.jpg",
+  "prompt": "She explains the results with a shrug, showing a messy room to a friend."
  },
  {
   "id": 130,
   "emoji": "😔",
   "scene": "事情説明で",
-  "tip": "ทางเลือก＝選択肢。\nทาง は「道」の意味だよ"
+  "tip": "ทางเลือก＝選択肢。\nทาง は「道」の意味だよ",
+  "img": "img/130.jpg",
+  "prompt": "She looks resigned holding an umbrella on a flooded street with no other way."
  },
  {
   "id": 131,
   "emoji": "😌",
   "scene": "空港で",
-  "tip": "โล่งอก＝胸がスッと軽い。\nホッとした時の本音だよ"
+  "tip": "โล่งอก＝胸がスッと軽い。\nホッとした時の本音だよ",
+  "img": "img/131.jpg",
+  "prompt": "At an airport she sighs with relief finding her suitcase on the baggage carousel."
  },
  {
   "id": 132,
   "emoji": "😢",
   "scene": "友だちと",
-  "tip": "もったいない時にも\n使える便利な言葉だよ"
+  "tip": "もったいない時にも\n使える便利な言葉だよ",
+  "img": "img/132.jpg",
+  "prompt": "She looks disappointed at a rained-out outdoor event with a friend."
  },
  {
   "id": 133,
   "emoji": "🥹",
   "scene": "贈り物に",
-  "tip": "ซึ้ง＝しみる・感動。\nใจ は「心」の意味だよ"
+  "tip": "ซึ้ง＝しみる・感動。\nใจ は「心」の意味だよ",
+  "img": "img/133.jpg",
+  "prompt": "She is moved to tears receiving a handmade gift from a Thai friend."
  },
  {
   "id": 134,
   "emoji": "😤",
   "scene": "渋滞で",
-  "tip": "นิดหน่อย をつけると\n言い方がやわらかくなるよ"
+  "tip": "นิดหน่อย をつけると\n言い方がやわらかくなるよ",
+  "img": "img/134.jpg",
+  "prompt": "She looks slightly annoyed in a car stuck in traffic, tapping the steering wheel."
  },
  {
   "id": 135,
   "emoji": "😕",
   "scene": "体調で",
-  "tip": "แปลกๆ は繰り返しで\n「なんとなく」の感じ"
+  "tip": "แปลกๆ は繰り返しで\n「なんとなく」の感じ",
+  "img": "img/135.jpg",
+  "prompt": "She touches her stomach with a puzzled uneasy expression."
  },
  {
   "id": 136,
   "emoji": "🫂",
   "scene": "相談されて",
-  "tip": "ความรู้สึก＝気持ち。\n寄り添いたい時の一言"
+  "tip": "ความรู้สึก＝気持ち。\n寄り添いたい時の一言",
+  "img": "img/136.jpg",
+  "prompt": "She comforts a sad friend, gently holding her hand on a bench."
  },
  {
   "id": 137,
   "emoji": "🥺",
   "scene": "恋人に",
-  "tip": "ห่วง＝心配する。\n恋人や家族によく言うよ"
+  "tip": "ห่วง＝心配する。\n恋人や家族によく言うよ",
+  "img": "img/137.jpg",
+  "prompt": "She looks worried talking on the phone to someone dear late at night."
  },
  {
   "id": 138,
   "emoji": "😲",
   "scene": "ニュースで",
-  "tip": "เชื่อ＝信じる。\n良い時も悪い時も使うよ"
+  "tip": "เชื่อ＝信じる。\n良い時も悪い時も使うよ",
+  "img": "img/138.jpg",
+  "prompt": "She stares shocked at news on her smartphone screen."
  },
  {
   "id": 139,
   "emoji": "😊",
   "scene": "報告に",
-  "tip": "ดีใจ＝嬉しい。\n良い知らせへの返事だよ"
+  "tip": "ดีใจ＝嬉しい。\n良い知らせへの返事だよ",
+  "img": "img/139.jpg",
+  "prompt": "She smiles happily as a friend shares good news about a new job."
  },
  {
   "id": 140,
   "emoji": "🍃",
   "scene": "励ますとき",
-  "tip": "直訳は「心を楽にして」\n励ましの定番だよ"
+  "tip": "直訳は「心を楽にして」\n励ましの定番だよ",
+  "img": "img/140.jpg",
+  "prompt": "She pats a nervous friend on the shoulder encouraging her to relax."
  },
  {
   "id": 141,
   "emoji": "🤗",
   "scene": "謝られて",
-  "tip": "อย่า＝〜しないで。\nคิดมาก＝考えすぎだよ"
+  "tip": "อย่า＝〜しないで。\nคิดมาก＝考えすぎだよ",
+  "img": "img/141.jpg",
+  "prompt": "She reassures an apologizing friend with a warm smile and a waving hand."
  },
  {
   "id": 142,
   "emoji": "🙋",
   "scene": "職場で",
-  "tip": "困っている人を見たら\n声をかけてみよう"
+  "tip": "困っている人を見たら\n声をかけてみよう",
+  "img": "img/142.jpg",
+  "prompt": "At the office she offers help to a coworker struggling with a big pile of files."
  },
  {
   "id": 143,
   "emoji": "😓",
   "scene": "仕事後に",
-  "tip": "大変だった人を\nねぎらう一言だよ"
+  "tip": "大変だった人を\nねぎらう一言だよ",
+  "img": "img/143.jpg",
+  "prompt": "She hands a cold drink to a tired coworker after a long day."
  },
  {
   "id": 144,
   "emoji": "🐢",
   "scene": "新人に",
-  "tip": "ค่อยๆ＝ゆっくり・少しずつ。\n焦る人への優しい一言"
+  "tip": "ค่อยๆ＝ゆっくり・少しずつ。\n焦る人への優しい一言",
+  "img": "img/144.jpg",
+  "prompt": "She kindly encourages a nervous new coworker learning a task slowly."
  },
  {
   "id": 145,
   "emoji": "🏠",
   "scene": "家に招いて",
-  "tip": "สบาย＝楽・快適。\nお客さんを迎える定番！"
+  "tip": "สบาย＝楽・快適。\nお客さんを迎える定番！",
+  "img": "img/145.jpg",
+  "prompt": "She welcomes a Thai guest into her cozy apartment, gesturing to sit on the sofa."
  },
  {
   "id": 146,
   "emoji": "🆘",
   "scene": "職場で",
-  "tip": "บอก＝言う・伝える。\n新人やゲストに使えるよ"
+  "tip": "บอก＝言う・伝える。\n新人やゲストに使えるよ",
+  "img": "img/146.jpg",
+  "prompt": "She tells a new coworker to ask her anytime, pointing to herself kindly."
  },
  {
   "id": 147,
   "emoji": "🤒",
   "scene": "お見舞いで",
-  "tip": "หาย＝治る・消える。\nไวๆ は「早く早く」だよ"
+  "tip": "หาย＝治る・消える。\nไวๆ は「早く早く」だよ",
+  "img": "img/147.jpg",
+  "prompt": "She visits a friend sick in bed, bringing fruit and wishing a quick recovery."
  },
  {
   "id": 148,
   "emoji": "💖",
   "scene": "病み上がり",
-  "tip": "ห่วง＝心配。\nお礼の後に ครับ/ค่ะ を"
+  "tip": "ห่วง＝心配。\nお礼の後に ครับ/ค่ะ を",
+  "img": "img/148.jpg",
+  "prompt": "Recovered from illness, she thanks a friend who brought soup, smiling gratefully."
  },
  {
   "id": 149,
   "emoji": "⏳",
   "scene": "待ち合わせ",
-  "tip": "รีบ＝急ぐ。\n待ってくれる人に言おう"
+  "tip": "รีบ＝急ぐ。\n待ってくれる人に言おう",
+  "img": "img/149.jpg",
+  "prompt": "She tells a rushing friend to take their time, waiting calmly at a cafe."
  },
  {
   "id": 150,
   "emoji": "🎈",
   "scene": "友だちと",
-  "tip": "สบายใจ＝気が楽・安心。\n相手に任せる時の一言"
+  "tip": "สบายใจ＝気が楽・安心。\n相手に任せる時の一言",
+  "img": "img/150.jpg",
+  "prompt": "She smiles and gives a friend freedom to choose, gesturing openly."
  },
  {
   "id": 151,
   "emoji": "🤝",
   "scene": "日程調整で",
-  "tip": "สะดวก＝都合がいい。\nไหน で「どの〜？」だよ"
+  "tip": "สะดวก＝都合がいい。\nไหน で「どの〜？」だよ",
+  "img": "img/151.jpg",
+  "prompt": "She asks a friend which day is good, both looking at a calendar on her phone."
  },
  {
   "id": 152,
   "emoji": "⏰",
   "scene": "友だちと",
-  "tip": "โมง は時刻の言い方。\n例：บ่ายโมง＝13時"
+  "tip": "โมง は時刻の言い方。\n例：บ่ายโมง＝13時",
+  "img": "img/152.jpg",
+  "prompt": "She points to a clock asking a friend what time to meet."
  },
  {
   "id": 153,
   "emoji": "🔄",
   "scene": "職場で",
-  "tip": "เลื่อน＝ずらす・延期。\nนัด＝約束・アポだよ"
+  "tip": "เลื่อน＝ずらす・延期。\nนัด＝約束・アポだよ",
+  "img": "img/153.jpg",
+  "prompt": "At the office she asks a coworker to move the appointment, pointing at a schedule."
  },
  {
   "id": 154,
   "emoji": "🧐",
   "scene": "友だちと",
-  "tip": "สรุป＝まとめ・結論。\nเอาไง はくだけた言い方"
+  "tip": "สรุป＝まとめ・結論。\nเอาไง はくだけた言い方",
+  "img": "img/154.jpg",
+  "prompt": "She and friends sit around a table with maps, asking what to finally decide."
  },
  {
   "id": 155,
   "emoji": "🎒",
   "scene": "旅行前に",
-  "tip": "เตรียม＝準備する。\n持ち物確認に使えるよ"
+  "tip": "เตรียม＝準備する。\n持ち物確認に使えるよ",
+  "img": "img/155.jpg",
+  "prompt": "Before a trip she asks a friend what to prepare, an open suitcase between them."
  },
  {
   "id": 156,
   "emoji": "⌛",
   "scene": "受付で",
-  "tip": "นาน＝時間が長い。\n役所や病院で便利だよ"
+  "tip": "นาน＝時間が長い。\n役所や病院で便利だよ",
+  "img": "img/156.jpg",
+  "prompt": "At a government office counter she asks a clerk how long it will take."
  },
  {
   "id": 157,
   "emoji": "📍",
   "scene": "待ち合わせ",
-  "tip": "仕事の進み具合にも\n使える便利な言葉だよ"
+  "tip": "仕事の進み具合にも\n使える便利な言葉だよ",
+  "img": "img/157.jpg",
+  "prompt": "She calls a friend asking where they are, looking around a busy street."
  },
  {
   "id": 158,
   "emoji": "📱",
   "scene": "友だちと",
-  "tip": "โลเคชั่น は英語の\nlocation から来た言葉"
+  "tip": "โลเคชั่น は英語の\nlocation から来た言葉",
+  "img": "img/158.jpg",
+  "prompt": "She shows her phone with a map pin to a friend, promising to send the location."
  },
  {
   "id": 159,
   "emoji": "✅",
   "scene": "予約で",
-  "tip": "ยืนยัน＝確認・確定。\nอีกที＝もう一回だよ"
+  "tip": "ยืนยัน＝確認・確定。\nอีกที＝もう一回だよ",
+  "img": "img/159.jpg",
+  "prompt": "At a hotel desk she double checks a reservation with a receptionist."
  },
  {
   "id": 160,
   "emoji": "👌",
   "scene": "職場で",
-  "tip": "เรียบร้อย＝きちんと完了。\nタイでよく聞く言葉だよ"
+  "tip": "เรียบร้อย＝きちんと完了。\nタイでよく聞く言葉だよ",
+  "img": "img/160.jpg",
+  "prompt": "She confidently gives an OK hand sign to her Thai coworker, holding a finished checklist clipboard."
  },
  {
   "id": 161,
   "emoji": "😋",
   "scene": "食事で",
-  "tip": "กว่า＝〜より。\n比べる時の基本の形だよ"
+  "tip": "กว่า＝〜より。\n比べる時の基本の形だよ",
+  "img": "img/161.jpg",
+  "prompt": "She tastes a dish with a pleasantly surprised face, better than expected."
  },
  {
   "id": 162,
   "emoji": "🔍",
   "scene": "買い物で",
-  "tip": "似ている物を\n比べる時に使えるよ"
+  "tip": "似ている物を\n比べる時に使えるよ",
+  "img": "img/162.jpg",
+  "prompt": "In a shop she compares two almost identical bags side by side."
  },
  {
   "id": 163,
   "emoji": "💰",
   "scene": "買い物で",
-  "tip": "คุ้ม＝元が取れる。\n満足した時のほめ言葉"
+  "tip": "คุ้ม＝元が取れる。\n満足した時のほめ言葉",
+  "img": "img/163.jpg",
+  "prompt": "She happily holds a big shopping bag full of good deals."
  },
  {
   "id": 164,
   "emoji": "💸",
   "scene": "市場で",
-  "tip": "値段交渉の\nはじめの一言にどうぞ"
+  "tip": "値段交渉の\nはじめの一言にどうぞ",
+  "img": "img/164.jpg",
+  "prompt": "She winces at a high price tag on a souvenir at a market."
  },
  {
   "id": 165,
   "emoji": "🎨",
   "scene": "友だちと",
-  "tip": "รสนิยม＝センス・好み。\nแล้วแต่＝〜次第だよ"
+  "tip": "รสนิยม＝センス・好み。\nแล้วแต่＝〜次第だよ",
+  "img": "img/165.jpg",
+  "prompt": "She and a friend look at colorful paintings with different tastes."
  },
  {
   "id": 166,
   "emoji": "🤍",
   "scene": "買い物で",
-  "tip": "เรียบง่าย＝シンプル。\n服や部屋の好みに使うよ"
+  "tip": "เรียบง่าย＝シンプル。\n服や部屋の好みに使うよ",
+  "img": "img/166.jpg",
+  "prompt": "She chooses a plain simple white shirt at a clothing shop."
  },
  {
   "id": 167,
   "emoji": "🙂",
   "scene": "使ってみて",
-  "tip": "พอใช้ได้＝まあまあ。\n高評価ではないので注意"
+  "tip": "พอใช้ได้＝まあまあ。\n高評価ではないので注意",
+  "img": "img/167.jpg",
+  "prompt": "She tries a new gadget with a so-so satisfied expression."
  },
  {
   "id": 168,
   "emoji": "🌟",
   "scene": "雑貨屋で",
-  "tip": "แปลกตา＝見慣れない。\nほめ言葉で使えるよ"
+  "tip": "แปลกตา＝見慣れない。\nほめ言葉で使えるよ",
+  "img": "img/168.jpg",
+  "prompt": "She looks curiously at unique handmade crafts in a small shop."
  },
  {
   "id": 169,
   "emoji": "👗",
   "scene": "服選びで",
-  "tip": "เธอ は「あなた・彼女」\n親しい相手に使うよ"
+  "tip": "เธอ は「あなた・彼女」\n親しい相手に使うよ",
+  "img": "img/169.jpg",
+  "prompt": "She compliments a Thai friend trying on a beautiful Thai traditional dress."
  },
  {
   "id": 170,
   "emoji": "🍲",
   "scene": "食事で",
-  "tip": "ถูกปาก＝口に合う。\nまずいより柔らかい表現"
+  "tip": "ถูกปาก＝口に合う。\nまずいより柔らかい表現",
+  "img": "img/170.jpg",
+  "prompt": "She tastes a dish with a polite but slightly unsure face."
  },
  {
   "id": 171,
   "emoji": "🧳",
   "scene": "旅の話で",
-  "tip": "เคย＝〜したことがある。\n経験を話す時の基本だよ"
+  "tip": "เคย＝〜したことがある。\n経験を話す時の基本だよ",
+  "img": "img/171.jpg",
+  "prompt": "She shows travel photos of a Thai island to a friend, saying she has been there."
  },
  {
   "id": 172,
   "emoji": "🍜",
   "scene": "屋台で",
-  "tip": "ยังไม่เคย＝まだ〜ない。\nลอง を入れると「試す」"
+  "tip": "ยังไม่เคย＝まだ〜ない。\nลอง を入れると「試す」",
+  "img": "img/172.jpg",
+  "prompt": "She looks curiously at a durian on a street stall, never tried before."
  },
  {
   "id": 173,
   "emoji": "📌",
   "scene": "職場で",
-  "tip": "ปกติ＝普段・通常。\n習慣を説明する時に便利"
+  "tip": "ปกติ＝普段・通常。\n習慣を説明する時に便利",
+  "img": "img/173.jpg",
+  "prompt": "She explains her daily routine with a coffee mug and a planner."
  },
  {
   "id": 174,
   "emoji": "🍻",
   "scene": "友だちと",
-  "tip": "นานๆ ที＝たまに。\nบ่อย＝よく、とセットで"
+  "tip": "นานๆ ที＝たまに。\nบ่อย＝よく、とセットで",
+  "img": "img/174.jpg",
+  "prompt": "She and a friend sit at a rooftop bar occasionally visiting."
  },
  {
   "id": 175,
   "emoji": "🔥",
   "scene": "タイ生活で",
-  "tip": "辛い物や暑さに\n慣れた時に言えるよ"
+  "tip": "辛い物や暑さに\n慣れた時に言えるよ",
+  "img": "img/175.jpg",
+  "prompt": "She eats spicy som tam comfortably, used to the heat."
  },
  {
   "id": 176,
   "emoji": "🎧",
   "scene": "友だちと",
-  "tip": "อิน は英語の in から。\n若者がよく使う言葉"
+  "tip": "อิน は英語の in から。\n若者がよく使う言葉",
+  "img": "img/176.jpg",
+  "prompt": "She excitedly shows a friend a Thai drama on her tablet she is hooked on."
  },
  {
   "id": 177,
   "emoji": "😯",
   "scene": "雑談で",
-  "tip": "เพิ่ง＝〜したばかり。\nเหมือนกัน＝〜も同じく"
+  "tip": "เพิ่ง＝〜したばかり。\nเหมือนกัน＝〜も同じく",
+  "img": "img/177.jpg",
+  "prompt": "She and a friend look surprised at a fun fact on a phone, both just learned."
  },
  {
   "id": 178,
   "emoji": "🧠",
   "scene": "昔の話で",
-  "tip": "จำ＝覚える。\nจำได้＝覚えている、だよ"
+  "tip": "จำ＝覚える。\nจำได้＝覚えている、だよ",
+  "img": "img/178.jpg",
+  "prompt": "She tries hard to remember something, looking up thoughtfully."
  },
  {
   "id": 179,
   "emoji": "🔁",
   "scene": "久しぶりに",
-  "tip": "「最近どう？」への\n返事にぴったりだよ"
+  "tip": "「最近どう？」への\n返事にぴったりだよ",
+  "img": "img/179.jpg",
+  "prompt": "She meets an old friend and smiles, nothing much has changed."
  },
  {
   "id": 180,
   "emoji": "🏃",
   "scene": "習慣の話で",
-  "tip": "ทุกวัน＝毎日。\nเกือบ＝ほとんど、だよ"
+  "tip": "ทุกวัน＝毎日。\nเกือบ＝ほとんど、だよ",
+  "img": "img/180.jpg",
+  "prompt": "She jogs in a Bangkok park in the morning as she does almost every day."
  },
  {
   "id": 181,
   "emoji": "👜",
   "scene": "カフェで",
-  "tip": "ฝาก＝預ける・頼む。\nトイレに行く時に便利"
+  "tip": "ฝาก＝預ける・頼む。\nトイレに行く時に便利",
+  "img": "img/181.jpg",
+  "prompt": "At a cafe she asks a stranger at the next table to watch her bag while she steps away."
  },
  {
   "id": 182,
   "emoji": "🍛",
   "scene": "レストランで",
-  "tip": "แนะนำ＝おすすめ・紹介。\n店員さんに聞いてみよう"
+  "tip": "แนะนำ＝おすすめ・紹介。\n店員さんに聞いてみよう",
+  "img": "img/182.jpg",
+  "prompt": "At a restaurant she asks a waiter for a recommendation, menu in hand."
  },
  {
   "id": 183,
   "emoji": "📦",
   "scene": "お店で",
-  "tip": "เปลี่ยน＝替える。\n不良品の時に使えるよ"
+  "tip": "เปลี่ยน＝替える。\n不良品の時に使えるよ",
+  "img": "img/183.jpg",
+  "prompt": "At a shop counter she asks to exchange a broken item."
  },
  {
   "id": 184,
   "emoji": "🤑",
   "scene": "市場で",
-  "tip": "ลด＝下げる・割り引く。\n笑顔で言うのがコツ！"
+  "tip": "ลด＝下げる・割り引く。\n笑顔で言うのがコツ！",
+  "img": "img/184.jpg",
+  "prompt": "At a market she asks for a little more discount with a big smile."
  },
  {
   "id": 185,
   "emoji": "📸",
   "scene": "観光地で",
-  "tip": "ด้วย＝一緒に。\n笑顔でお願いしてみよう"
+  "tip": "ด้วย＝一緒に。\n笑顔でお願いしてみよう",
+  "img": "img/185.jpg",
+  "prompt": "At a tourist spot she asks a Thai person to take a photo together."
  },
  {
   "id": 186,
   "emoji": "❓",
   "scene": "職場で",
-  "tip": "อธิบาย＝説明する。\n分からない時は遠慮せず"
+  "tip": "อธิบาย＝説明する。\n分からない時は遠慮せず",
+  "img": "img/186.jpg",
+  "prompt": "At work she asks a coworker to explain a chart again."
  },
  {
   "id": 187,
   "emoji": "💌",
   "scene": "別れ際に",
-  "tip": "ฝาก＝託す。\nよろしく伝える時の定番"
+  "tip": "ฝาก＝託す。\nよろしく伝える時の定番",
+  "img": "img/187.jpg",
+  "prompt": "She waves goodbye to a friend, asking to say hi to someone."
  },
  {
   "id": 188,
   "emoji": "🧾",
   "scene": "食事で",
-  "tip": "แยก＝分ける。\nบิล は英語の bill だよ"
+  "tip": "แยก＝分ける。\nบิล は英語の bill だよ",
+  "img": "img/188.jpg",
+  "prompt": "At a restaurant table she asks the staff to split the bill."
  },
  {
   "id": 189,
   "emoji": "🎁",
   "scene": "お店で",
-  "tip": "เก็บ＝しまう・取っておく。\n取り置きにも使えるよ"
+  "tip": "เก็บ＝しまう・取っておく。\n取り置きにも使えるよ",
+  "img": "img/189.jpg",
+  "prompt": "At a shop she asks the staff to keep an item for her."
  },
  {
   "id": 190,
   "emoji": "🔎",
   "scene": "職場で",
-  "tip": "เช็ค は英語の check。\n仕事でもよく使うよ"
+  "tip": "เช็ค は英語の check。\n仕事でもよく使うよ",
+  "img": "img/190.jpg",
+  "prompt": "She asks a coworker to double check a document."
  },
  {
   "id": 191,
   "emoji": "🔗",
   "scene": "雑談で",
-  "tip": "話題をつなげたい時の\n便利なフレーズだよ"
+  "tip": "話題をつなげたい時の\n便利なフレーズだよ",
+  "img": "img/191.jpg",
+  "prompt": "She starts telling a related story to a friend over coffee, remembering something."
  },
  {
   "id": 192,
   "emoji": "🌀",
   "scene": "雑談で",
-  "tip": "นอกเรื่อง＝話の外。\nนิดนึง＝ちょっとだよ"
+  "tip": "นอกเรื่อง＝話の外。\nนิดนึง＝ちょっとだよ",
+  "img": "img/192.jpg",
+  "prompt": "She makes a sideways gesture changing the topic during a chat."
  },
  {
   "id": 193,
   "emoji": "😐",
   "scene": "本音で",
-  "tip": "จริงๆ＝本当に。\n本音を言う前の合図だよ"
+  "tip": "จริงๆ＝本当に。\n本音を言う前の合図だよ",
+  "img": "img/193.jpg",
+  "prompt": "She speaks frankly with a serious face to a friend."
  },
  {
   "id": 194,
   "emoji": "😜",
   "scene": "友だちと",
-  "tip": "からかった後に\n笑いながら言おう"
+  "tip": "からかった後に\n笑いながら言おう",
+  "img": "img/194.jpg",
+  "prompt": "She laughs teasing a friend, waving 'just kidding'."
  },
  {
   "id": 195,
   "emoji": "😎",
   "scene": "友だちと",
-  "tip": "ซีเรียส は英語の\nserious から来た言葉"
+  "tip": "ซีเรียส は英語の\nserious から来た言葉",
+  "img": "img/195.jpg",
+  "prompt": "She tells a serious-looking friend to lighten up, smiling."
  },
  {
   "id": 196,
   "emoji": "😏",
   "scene": "友だちと",
-  "tip": "予想が当たった時の\nあいづちに使えるよ"
+  "tip": "予想が当たった時の\nあいづちに使えるよ",
+  "img": "img/196.jpg",
+  "prompt": "She nods knowingly as a friend says something she expected."
  },
  {
   "id": 197,
   "emoji": "🤏",
   "scene": "ほめられて",
-  "tip": "หรอก は否定を\nやわらげる言葉だよ"
+  "tip": "หรอก は否定を\nやわらげる言葉だよ",
+  "img": "img/197.jpg",
+  "prompt": "Receiving a compliment, she waves her hand modestly."
  },
  {
   "id": 198,
   "emoji": "🤭",
   "scene": "ほめられて",
-  "tip": "ほめられた時の\n照れ隠しにも使えるよ"
+  "tip": "ほめられた時の\n照れ隠しにも使えるよ",
+  "img": "img/198.jpg",
+  "prompt": "She laughs off a flattering compliment, covering her mouth."
  },
  {
   "id": 199,
   "emoji": "📖",
   "scene": "雑談で",
-  "tip": "ยาว＝長い。\n説明をはぐらかす時にも"
+  "tip": "ยาว＝長い。\n説明をはぐらかす時にも",
+  "img": "img/199.jpg",
+  "prompt": "She sighs with a smile saying the story is long, holding a coffee."
  },
  {
   "id": 200,
   "emoji": "🏁",
   "scene": "まとめで",
-  "tip": "話をまとめる時の\n前置きに使えるよ"
+  "tip": "話をまとめる時の\n前置きに使えるよ",
+  "img": "img/200.jpg",
+  "prompt": "She concludes a discussion with a whiteboard summary."
  }
 ]

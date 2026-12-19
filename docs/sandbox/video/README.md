@@ -2,6 +2,7 @@
 
 - 30秒サンプル: `sample_16x9.mp4`（YouTube 横 1920x1080）/ `sample_9x16.mp4`（Shorts 縦 1080x1920）。
 - 初級100フレーズ（No.1〜100, 約16分, 横, AIイラスト＋レイアウトC＋3回でタイ文字フォントを変える）: `lv1_16x9.mp4`。チャプターは `chapters_lv1.txt`。
+- 中級100（No.101〜200, 約19分）: `mid100_16x9.mp4` / `chapters_mid100.txt`。上級100（No.201〜300, 約22分）: `lv3_16x9.mp4` / `chapters_lv3.txt`。絵の指示は `mid100_extra.json` / `lv3_extra.json`。
 - 中級100（No.101〜200）・30秒サンプルの mp4 は容量のため削除（2026-12-19）。`build_video.py mid100` / `sample` で作り直せる。YouTube のチャプターは `chapters_mid100.txt`。
 スマホで見る: `index.html`。
 

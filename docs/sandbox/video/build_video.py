@@ -45,12 +45,24 @@ CONFIGS = {
         "fonts": True,  # 3回の再生でタイ文字フォントを変える（ふつう体→教科書体→手書き風）
         "end": {"main": "初級100フレーズ", "sub": "完走！おつかれさま 🎉"},
     },
+    "lv3": {
+        "title": {"top": "クイズで覚える タイ語", "main": "上級フレーズ", "num": "100", "tail": "",
+                  "sub": "日本語 → 3秒で考える → タイ語"},
+        "range": (201, 300),
+        "extra": "lv3_extra.json",  # 絵文字・場面・ワンポイント・絵の指示（Claude作）
+        "chapters": True,
+        "layout": "c",
+        "fonts": True,
+        "end": {"main": "上級100フレーズ", "sub": "全300フレーズ 完走！🎉"},
+    },
     "mid100": {
         "title": {"top": "クイズで覚える タイ語", "main": "中級フレーズ", "num": "100", "tail": "",
                   "sub": "日本語 → 3秒で考える → タイ語"},
         "range": (101, 200),
-        "extra": "mid100_extra.json",  # 絵文字・場面・ワンポイント（Claudeサブエージェント作）
+        "extra": "mid100_extra.json",  # 絵文字・場面・ワンポイント（Claudeサブエージェント作）＋絵の指示
         "chapters": True,
+        "layout": "c",
+        "fonts": True,
         "end": {"main": "中級100フレーズ", "sub": "完走！おつかれさま 🎉"},
     },
 }
