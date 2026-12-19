@@ -16,6 +16,7 @@ HyperFrames や Remotion と同じ考え方。ブラウザで画面を作り、1
 1. `build_video.py <名前>` … 台帳 `001-phrase300/phrase300.json` と既存の1フレーズ音声から、タイムライン `data_<名前>.js` と音声 `build/audio_<名前>.wav` を作る（TTSの追加なし）。動画の種類は中の `CONFIGS` に書く（`sample` / `mid100`）。
 2. `scene.html?d=<名前>` … `window.seek(t)` で t 秒の画面を描く。アニメは t だけで決まるので毎回同じ絵になる。ブラウザで直接開くとプレビュー再生（音なし）。長い文は自動で文字を小さくする。6本以上ならカテゴリの区切り画面と「23 / 100」表示。
 3. `render.mjs <h|v> <名前> [並列数]` … Playwright（Chromium）で 30fps 撮影 → ffmpeg（H.264 + AAC）。並列数ぶんに分けて同時に撮り、最後につなぐ。
+- `gen_illust.py` … 丸枠のAIイラスト（OpenRouter の openai/gpt-image-2 low, 1枚約$0.0065）。主人公と画風は固定、場面だけ英語で書く。
 - `mid100_extra.json` … 中級100の絵文字・場面・ワンポイント（Claudeサブエージェント作）。
 
 ```
@@ -35,6 +36,6 @@ CRF=23 node render.mjs h mid100 3        # 約18分半の動画（GitHub の100M
 - この環境には Chromium・Playwright・ffmpeg・Node 22 がすでにある → 追加のスキルなしで作れる。
 
 ## 次の候補
-- イラスト: 今は絵文字。場面イラスト（屋台・カフェ）を画像生成で作るなら、API の使い方の方針（OpenRouter は TTS だけ）を決めてから。
+- イラスト: 30秒サンプルは AIイラスト（`gen_illust.py` → `img/042.jpg` など、CONFIGS の `img`）。無いフレーズは絵文字のまま。中級100は未対応。
 - 単語の光るタイミングは文字数割りの目安。もっと正確にするなら音声解析。
 - 10本・30本と量産するなら、テーマ（場面）ごとに `PICK` を自動で選ぶ。

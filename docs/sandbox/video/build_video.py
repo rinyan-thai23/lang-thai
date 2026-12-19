@@ -27,9 +27,9 @@ CONFIGS = {
     "sample": {
         "title": {"top": "タイの屋台・カフェで", "main": "明日から使える", "num": "3", "tail": "フレーズ"},
         "pick": [
-            {"id": 42, "emoji": "👉", "scene": "屋台で", "tip": "指さし＋これで、\n何でも買える最強フレーズ"},
-            {"id": 44, "emoji": "🧋", "scene": "カフェで", "tip": "タイのドリンクは基本あまあま。\nこれで“ちょうどいい”に"},
-            {"id": 46, "emoji": "🛍️", "scene": "お店で", "tip": "直訳は「家に帰る」。\n家に帰る＝持ち帰り！"},
+            {"id": 42, "img": "img/042.jpg", "emoji": "👉", "scene": "屋台で", "tip": "指さし＋これで、\n何でも買える最強フレーズ"},
+            {"id": 44, "img": "img/044.jpg", "emoji": "🧋", "scene": "カフェで", "tip": "タイのドリンクは基本あまあま。\nこれで“ちょうどいい”に"},
+            {"id": 46, "img": "img/046.jpg", "emoji": "🛍️", "scene": "お店で", "tip": "直訳は「家に帰る」。\n家に帰る＝持ち帰り！"},
         ],
         "chapters": False,
     },
@@ -128,7 +128,7 @@ def main():
             s, _ = gen(chime_up, 0.9)
             gap(1.3)
             chapters.append({"no": len(chapters) + 1, "name": cat, "s": round(s, 3), "e": round(t, 3)})
-        it = {"no": i + 1, "id": p["id"], "emoji": pk["emoji"], "scene": pk["scene"], "tip": pk["tip"],
+        it = {"no": i + 1, "id": p["id"], "emoji": pk["emoji"], "img": pk.get("img", ""), "scene": pk["scene"], "tip": pk["tip"],
               "cat": cat, "ja": p["audio"]["ja"]["tts_text"], "th": p["th"], "reading": p["reading"]["ja"],
               "words": [{"th": w["th"], "r": w["reading"]["ja"], "m": w["meaning"]["ja"]} for w in p["words"]]}
         it["start"] = t

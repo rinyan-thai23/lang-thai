@@ -1,0 +1,39 @@
+"""フレーズ用のAIイラスト（丸枠用）を OpenRouter の画像APIで作る。
+python3 gen_illust.py  → img/<id 3桁>.jpg（640px）。1枚 約$0.0065（openai/gpt-image-2, low, 1024x1024）。
+主人公（茶色ボブ・からし色Tシャツの日本人女性）と画風を STYLE で固定。場面は SCENES に英語で書く。
+"""
+import base64, io, json, os, sys, urllib.request, concurrent.futures as cf
+from pathlib import Path
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent
+STYLE = ("Warm hand-drawn watercolor and colored-pencil illustration for a Thai language learning video icon. "
+         "Main character: a friendly Japanese woman in her 20s with a short brown bob and a mustard-yellow t-shirt. "
+         "Keep it SIMPLE and readable at small size: only the characters and one or two key props, large and close-up, "
+         "plain soft cream background with at most a faint hint of the place, no busy scenery, no buildings, no temples. "
+         "Soft warm pastel colors (cream, orange, green). Centered so it fits inside a circle. "
+         "Absolutely no text, letters or signs with writing. Scene: ")
+SCENES = {
+    42: "At a Thai street food stall, she smiles and points at one grilled pork skewer, the vendor auntie holds it up with tongs.",
+    44: "She makes a small 'just a little' pinch gesture with thumb and finger while a vendor pours orange Thai milk tea into a cup.",
+    46: "She happily receives a plastic bag with takeaway food boxes from a Thai vendor.",
+}
+
+
+def gen(pid):
+    body = {"model": "openai/gpt-image-2", "size": "1024x1024", "quality": "low", "n": 1, "prompt": STYLE + SCENES[pid]}
+    req = urllib.request.Request("https://openrouter.ai/api/v1/images/generations", data=json.dumps(body).encode(),
+                                 headers={"Authorization": "Bearer " + os.environ.get("OPENROUTER_API_KEY", "x"),
+                                          "Content-Type": "application/json"})
+    d = json.load(urllib.request.urlopen(req, timeout=300))
+    im = Image.open(io.BytesIO(base64.b64decode(d["data"][0]["b64_json"]))).convert("RGB")
+    (HERE / "img").mkdir(exist_ok=True)
+    im.resize((640, 640), Image.LANCZOS).save(HERE / "img" / f"{pid:03d}.jpg", quality=88)
+    return pid, d.get("usage", {}).get("cost")
+
+
+if __name__ == "__main__":
+    ids = [int(x) for x in sys.argv[1:]] or list(SCENES)
+    with cf.ThreadPoolExecutor(5) as ex:
+        for r in ex.map(gen, ids):
+            print(r)
