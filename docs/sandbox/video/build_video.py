@@ -41,6 +41,7 @@ CONFIGS = {
         "extra": "lv1_extra.json",  # 絵文字・場面・ワンポイント・絵の指示（Claude作）。絵は gen_illust.py lv1_extra.json
         "chapters": True,
         "layout": "c",
+        "fonts": True,  # 3回の再生でタイ文字フォントを変える（ふつう体→教科書体→手書き風）
         "end": {"main": "初級100フレーズ", "sub": "完走！おつかれさま 🎉"},
     },
     "mid100": {
@@ -179,7 +180,7 @@ def main():
         for k in ("ja_t", "cd_t"):
             it[k] = [round(x, 3) for x in it[k]]
 
-    data = {"name": name, "total": round(total, 3), "title": cfg["title"], "end": cfg.get("end"), "layout": cfg.get("layout", ""),
+    data = {"name": name, "total": round(total, 3), "title": cfg["title"], "end": cfg.get("end"), "layout": cfg.get("layout", ""), "fonts": cfg.get("fonts", False),
             "intro_end": round(intro_end, 3), "outro": round(outro_s, 3), "items": items,
             "chapters": chapters, "credit": "フレーズ300 / Lang Thai"}
     (HERE / f"data_{name}.js").write_text(

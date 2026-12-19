@@ -10,7 +10,10 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@fontsource/itim": "^5.3.1",
     "@fontsource/kanit": "^5.3.1",
-    "@fontsource/m-plus-rounded-1c": "^5.3.1"
+    "@fontsource/m-plus-rounded-1c": "^5.3.1",
+    "@fontsource/mali": "^5.3.1",
+    "@fontsource/sarabun": "^5.3.1"
   }
 }

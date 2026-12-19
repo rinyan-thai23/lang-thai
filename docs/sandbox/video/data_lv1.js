@@ -13,6 +13,7 @@ window.VIDEO = {
   "sub": "完走！おつかれさま 🎉"
  },
  "layout": "c",
+ "fonts": true,
  "intro_end": 3.55,
  "outro": 946.661,
  "items": [

@@ -1,7 +1,7 @@
 # サンドボックス: フレーズ300 の動画（YouTube / Shorts）試作
 
 - 30秒サンプル: `sample_16x9.mp4`（YouTube 横 1920x1080）/ `sample_9x16.mp4`（Shorts 縦 1080x1920）。
-- 初級100フレーズ（No.1〜100, 約16分, 横, AIイラスト＋レイアウトC）: `lv1_16x9.mp4`。チャプターは `chapters_lv1.txt`。
+- 初級100フレーズ（No.1〜100, 約16分, 横, AIイラスト＋レイアウトC＋3回でタイ文字フォントを変える）: `lv1_16x9.mp4`。チャプターは `chapters_lv1.txt`。
 - 中級100フレーズ（No.101〜200, 約18分半, 横）: `mid100_16x9.mp4`。YouTube のチャプターは `chapters_mid100.txt`。
 スマホで見る: `index.html`。
 
@@ -29,6 +29,9 @@ node render.mjs v sample 2               # 縦
 python3 build_video.py mid100
 CRF=23 node render.mjs h mid100 3        # 約18分半の動画（GitHub の100MB制限があるので画質を少し下げる）
 ```
+
+## 3つのタイ文字フォント（CONFIGS の `"fonts": True`）
+1回目 Kanit（ふつう体・ループなし：看板・スマホ）→ ゆっくり Sarabun（教科書体・ループあり：教科書・書類）→ もう一回 Mali（手書き風）。いろいろな字形に慣れるため。`scene.html?fonts=1` で試せる。
 
 ## 調べたこと（2026-12）
 - みんなのやり方は大きく2つ。

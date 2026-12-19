@@ -6,6 +6,8 @@
 <!-- フォントは npm の @fontsource から（node_modules は gitignore。npm i で入る） -->
 <link rel="stylesheet" href="node_modules/@fontsource/kanit/thai-500.css">
 <link rel="stylesheet" href="node_modules/@fontsource/kanit/thai-600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/sarabun/thai-600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/mali/thai-600.css">
 <link rel="stylesheet" href="node_modules/@fontsource/m-plus-rounded-1c/500.css">
 <link rel="stylesheet" href="node_modules/@fontsource/m-plus-rounded-1c/800.css">
 <style>
@@ -78,8 +80,8 @@ html, body { background: #000; overflow: hidden; }
 .h #ans { top: 240px; gap: 4px calc(46px * var(--k, 1)); }
 .v #ans { top: 230px; gap: 16px 40px; }
 .w { display: flex; flex-direction: column; align-items: center; }
-.w .th { font-family: var(--th); font-weight: 600; font-size: calc(156px * var(--k, 1)); line-height: 1.32; color: var(--ink); position: relative; padding: 0 6px; }
-.v .w .th { font-size: calc(176px * var(--k, 1)); } .v .w .r { font-size: 58px; } .v .w .m { font-size: 44px; }
+.w .th { font-family: var(--thf, var(--th)); font-weight: 600; font-size: calc(156px * var(--k, 1)); line-height: 1.32; color: var(--ink); position: relative; padding: 0 6px; }
+.v .w .th { font-size: calc(176px * var(--k, 1)); } .v .w .r { font-size: calc(58px * max(var(--k, 1), .5)); } .v .w .m { font-size: calc(44px * max(var(--k, 1), .5)); }
 .w .th::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: 18px; height: 18px; border-radius: 9px;
   background: var(--tea2); opacity: var(--hl, 0); z-index: -1; transform: scaleX(var(--hl, 0)); transform-origin: left; }
 .w .r { white-space: nowrap; font-size: calc(48px * max(var(--k, 1), .62)); font-weight: 800; color: var(--tea); margin-top: -6px; }
@@ -166,6 +168,9 @@ html, body { background: #000; overflow: hidden; }
 .lay-c #ill .circle { width: 100%; height: 100%; }
 .h.lay-c #txt { left: 760px; } .h.lay-c #tip { left: 780px; }
 .v.lay-c #txt { top: 0; padding-top: 0; }
+.fonts3 .w .th { padding: 0 6px .4em; line-height: 1.2; }  /* 教科書体・手書き風は下の母音が深いので行を高めに（3フォント同じ高さ） */
+.fonts3 .w .r { margin-top: -10px; }
+.fonts3 .w .th::after { bottom: calc(.4em + 10px); }
 </style>
 </head>
 <body>
@@ -211,7 +216,14 @@ const imgReady = Promise.all(V.items.filter((x) => x.img).map((x) => {
 }));
 const vert = new URLSearchParams(location.search).get("v") === "1";
 const lay = new URLSearchParams(location.search).get("lay") ?? (V.layout || "");  // ?lay= で上書きして試せる
-document.body.className = (vert ? "v" : "h") + (lay ? " lay-" + lay : "");
+// 3回の再生でタイ文字のフォントを変える（いろいろな字形に慣れる）。?fonts=0/1 で上書き
+const fq = new URLSearchParams(location.search).get("fonts");
+const FONTS = (fq === null ? V.fonts : fq === "1") ? {
+  ans: { f: '"Kanit"', n: "ふつう体" },        // ループなし。看板・広告・スマホでよく見る
+  slow: { f: '"Sarabun"', n: "教科書体" },     // ループあり。教科書・役所の書類
+  again: { f: '"Mali"', n: "手書き風" },       // 手書きメモ・お店のPOP
+} : null;
+document.body.className = (vert ? "v" : "h") + (lay ? " lay-" + lay : "") + (FONTS ? " fonts3" : "");
 const $ = (id) => document.getElementById(id);
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const ramp = (t, a, d) => clamp((t - a) / d);
@@ -246,13 +258,24 @@ function setItem(i) {
   $("pno").textContent = "No." + it.id;
   $("ans").innerHTML = it.words.map((w) => `<div class="w"><div class="th">${w.th}</div><div class="r">${w.r}</div><div class="m">${w.m}</div></div>`).join("");
   if (many) $("count").innerHTML = `<b>${it.no}</b> / ${V.items.length}`;
-  // 長い文は文字を小さくして1行に収める
-  const box = $("txt").clientWidth - 20;
+  // 長い文は文字を小さくして1行に収める。
+  // レイアウトC（横）は問題中と答えで文字の場所の幅が変わるので、それぞれの幅で測る。
+  const cH = lay === "c" && !vert;
+  if (cH) $("txt").style.left = "880px";
+  const box = $("txt").clientWidth - 40;
   let kj = 1; $("q").style.setProperty("--kj", 1);
-  while ($("ja").offsetWidth > box && kj > 0.5) { kj -= 0.04; $("q").style.setProperty("--kj", kj); }
-  let k = 1; const A = $("ans"); A.style.setProperty("--k", 1);
-  const oneRow = () => { const c = [...A.children]; return c.every((x) => x.offsetTop === c[0].offsetTop); };
-  while (!oneRow() && k > 0.56) { k -= 0.03; A.style.setProperty("--k", k); }
+  while ($("ja").offsetWidth > box && kj > 0.4) { kj -= 0.02; $("q").style.setProperty("--kj", kj); }
+  if (cH) $("txt").style.left = "560px";
+  const A = $("ans");
+  const oneRow = () => { const c = [...A.children]; return c.every((x) => x.offsetTop === c[0].offsetTop) && A.scrollWidth <= A.clientWidth; };
+  // 3回の再生でフォントを変える時は、いちばん幅を取るフォントに合わせる
+  let k = 1;
+  for (const f of FONTS ? Object.values(FONTS).map((x) => x.f) : [null]) {
+    if (f) A.style.setProperty("--thf", f);
+    A.style.setProperty("--k", k);
+    while (!oneRow() && k > 0.5) { k -= 0.02; A.style.setProperty("--k", k); }
+  }
+  A.style.removeProperty("--thf");
 }
 const show = (el, o, tf) => { el.style.opacity = o; el.style.transform = tf || ""; el.style.visibility = o > 0.001 ? "visible" : "hidden"; };
 
@@ -342,6 +365,12 @@ window.seek = function (t) {
       if (o > bo) { bo = o; btxt = labels[p.kind]; }
     }
     $("badge").textContent = btxt;
+    if (FONTS) {  // 今の再生のフォントに切り替え（バッジと同じタイミング）
+      let fk = it.plays[0].kind;
+      for (const p of it.plays) if (t >= p.s - 0.25) fk = p.kind;
+      $("ans").style.setProperty("--thf", FONTS[fk].f);
+      if (btxt) $("badge").textContent = btxt + "・" + FONTS[Object.keys(labels).find((x) => labels[x] === btxt)].n;
+    }
     show($("badge"), bo, `translateX(-50%) scale(${0.85 + 0.15 * outBack(bo)})`);
     // ワンポイント
     const tin = outBack(ramp(t, it.plays[1].s - 0.1, 0.45));
@@ -383,7 +412,7 @@ window.seek = function (t) {
   }
   }
 };
-window.READY = Promise.all([document.fonts.ready, imgReady]).then(() => { window.seek(0); return true; });
+window.READY = Promise.all([document.fonts.ready, imgReady, ...(FONTS ? Object.values(FONTS).map((x) => document.fonts.load(`600 100px ${x.f}`, "กขค")) : [])]).then(() => { window.seek(0); return true; });
 // ブラウザで直接開いたら、プレビューとして再生（音なし）
 if (!navigator.webdriver) {
   const t0 = performance.now();
