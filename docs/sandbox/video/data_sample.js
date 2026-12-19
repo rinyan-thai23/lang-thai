@@ -8,6 +8,7 @@ window.VIDEO = {
   "tail": "フレーズ"
  },
  "end": null,
+ "layout": "c",
  "intro_end": 2.75,
  "outro": 27.31,
  "items": [

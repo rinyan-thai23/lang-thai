@@ -36,6 +36,6 @@ CRF=23 node render.mjs h mid100 3        # 約18分半の動画（GitHub の100M
 - この環境には Chromium・Playwright・ffmpeg・Node 22 がすでにある → 追加のスキルなしで作れる。
 
 ## 次の候補
-- イラスト: 30秒サンプルは AIイラスト（`gen_illust.py` → `img/042.jpg` など、CONFIGS の `img`）。無いフレーズは絵文字のまま。中級100は未対応。
+- イラスト: 30秒サンプルは AIイラスト（`gen_illust.py` → `img/042.jpg` など、CONFIGS の `img`）＋レイアウトC（`"layout": "c"`：問題中は絵が大きく、答えで小さくなる）。`scene.html?lay=a|b|c` で他の案も見られる。無いフレーズは絵文字。中級100は未対応。
 - 単語の光るタイミングは文字数割りの目安。もっと正確にするなら音声解析。
 - 10本・30本と量産するなら、テーマ（場面）ごとに `PICK` を自動で選ぶ。

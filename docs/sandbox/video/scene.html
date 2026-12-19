@@ -107,6 +107,7 @@ html, body { background: #000; overflow: hidden; }
   box-shadow: 0 10px 30px rgba(150, 90, 30, .12); margin-bottom: 22px; }
 .h .rc { padding: 18px 40px; } .v .rc { padding: 24px 30px; flex-wrap: wrap; gap: 6px 24px; }
 .rc .e { font-size: 70px; }
+.rc .e img { width: 120px; height: 120px; border-radius: 22px; object-fit: cover; display: block; }
 .rc .t { font-family: var(--th); font-weight: 600; font-size: 76px; }
 .rc .r { font-size: 36px; color: var(--tea); font-weight: 800; }
 .rc .j { margin-left: auto; font-size: 44px; font-weight: 800; color: var(--green); }
@@ -131,7 +132,7 @@ html, body { background: #000; overflow: hidden; }
 [class*="lay-"] #badge { font-size: 24px; padding: 5px 16px; background: rgba(43,33,24,.07); color: var(--sub); font-weight: 800; }
 .h[class*="lay-"] #badge { top: 190px; } .v[class*="lay-"] #badge { top: 150px; }
 [class*="lay-"] #ill .circle { border-radius: 40px; background: #fff; overflow: hidden; }
-[class*="lay-"] #ill .circle img { border-radius: 30px; padding: 0; transform: scale(1.2); }  /* 絵のまわりの丸いぼかしを隠す */
+[class*="lay-"] #ill .circle img { border-radius: 30px; padding: 0; }
 .v[class*="lay-"] .w .th { font-size: calc(150px * var(--k, 1)); }
 [class*="lay-"] #ill .scene { position: absolute; left: 24px; bottom: 24px; font-size: 32px; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
 [class*="lay-"] #ill .no { position: absolute; right: 24px; top: 24px; font-size: 26px; display: block; }
@@ -209,7 +210,7 @@ const imgReady = Promise.all(V.items.filter((x) => x.img).map((x) => {
   const im = new Image(); im.src = x.img; IMGS[x.img] = im; return im.decode().catch(() => {});
 }));
 const vert = new URLSearchParams(location.search).get("v") === "1";
-const lay = new URLSearchParams(location.search).get("lay") || "";
+const lay = new URLSearchParams(location.search).get("lay") ?? (V.layout || "");  // ?lay= で上書きして試せる
 document.body.className = (vert ? "v" : "h") + (lay ? " lay-" + lay : "");
 const $ = (id) => document.getElementById(id);
 const clamp = (x) => Math.max(0, Math.min(1, x));
@@ -229,7 +230,7 @@ $("i3").textContent = V.items.slice(0, 3).map((x) => x.emoji).join("");
 $("i4").textContent = T.sub || "";
 if (V.end) { $("f1").textContent = V.end.main; $("f2").textContent = V.end.sub; }
 if (!V.end) $("outro").innerHTML = `<h2>3つとも<em>言えた？</em></h2>` + V.items.map((x) =>
-  `<div class="rc"><span class="e">${x.emoji}</span><span class="t">${x.th}</span><span class="r">${x.reading}</span><span class="j">${x.ja}</span></div>`).join("")
+  `<div class="rc"><span class="e">${x.img ? `<img src="${x.img}">` : x.emoji}</span><span class="t">${x.th}</span><span class="r">${x.reading}</span><span class="j">${x.ja}</span></div>`).join("")
   + `<div class="cta">📌 保存して、お店で見返してね</div>`;
 
 let curItem = -1;

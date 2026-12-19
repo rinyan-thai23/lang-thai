@@ -32,6 +32,7 @@ CONFIGS = {
             {"id": 46, "img": "img/046.jpg", "emoji": "🛍️", "scene": "お店で", "tip": "直訳は「家に帰る」。\n家に帰る＝持ち帰り！"},
         ],
         "chapters": False,
+        "layout": "c",  # 問題中は絵が主役 → 答えで小さく（scene.html の lay-c）
     },
     "mid100": {
         "title": {"top": "クイズで覚える タイ語", "main": "中級フレーズ", "num": "100", "tail": "",
@@ -169,7 +170,7 @@ def main():
         for k in ("ja_t", "cd_t"):
             it[k] = [round(x, 3) for x in it[k]]
 
-    data = {"name": name, "total": round(total, 3), "title": cfg["title"], "end": cfg.get("end"),
+    data = {"name": name, "total": round(total, 3), "title": cfg["title"], "end": cfg.get("end"), "layout": cfg.get("layout", ""),
             "intro_end": round(intro_end, 3), "outro": round(outro_s, 3), "items": items,
             "chapters": chapters, "credit": "フレーズ300 / Lang Thai"}
     (HERE / f"data_{name}.js").write_text(

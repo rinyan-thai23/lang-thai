@@ -1,4 +1,4 @@
-"""フレーズ用のAIイラスト（丸枠用）を OpenRouter の画像APIで作る。
+"""フレーズ用のAIイラスト（四角いカード用）を OpenRouter の画像APIで作る。
 python3 gen_illust.py  → img/<id 3桁>.jpg（640px）。1枚 約$0.0065（openai/gpt-image-2, low, 1024x1024）。
 主人公（茶色ボブ・からし色Tシャツの日本人女性）と画風を STYLE で固定。場面は SCENES に英語で書く。
 """
@@ -11,7 +11,8 @@ STYLE = ("Warm hand-drawn watercolor and colored-pencil illustration for a Thai 
          "Main character: a friendly Japanese woman in her 20s with a short brown bob and a mustard-yellow t-shirt. "
          "Keep it SIMPLE and readable at small size: only the characters and one or two key props, large and close-up, "
          "plain soft cream background with at most a faint hint of the place, no busy scenery, no buildings, no temples. "
-         "Soft warm pastel colors (cream, orange, green). Centered so it fits inside a circle. "
+         "Soft warm pastel colors (cream, orange, green). Full-bleed square composition painted edge to edge: "
+         "the color and paper texture fill all four corners, no circular vignette, no white border, no frame. "
          "Absolutely no text, letters or signs with writing. Scene: ")
 SCENES = {
     42: "At a Thai street food stall, she smiles and points at one grilled pork skewer, the vendor auntie holds it up with tongs.",
