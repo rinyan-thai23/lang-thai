@@ -17,6 +17,9 @@ import tempfile
 import wave
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "001-phrase300"))
+from speech_bounds import bounds  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 P300 = ROOT / "001-phrase300"
@@ -46,6 +49,33 @@ CONFIGS = {
             {"id": 50, "img": "img_th/050.jpg", "emoji": "😋", "scene_th": "ตอนกินข้าว", "tip_th": "พูดตอนกินข้าวกับคนญี่ปุ่น\nเขาจะดีใจมาก"},
         ],
         "chapters": False, "layout": "c", "fonts": True,
+    },
+    "th_lv1": {
+        "edition": "th",
+        "title": {"top": "ภาษาญี่ปุ่นใช้ได้จริงกับคนญี่ปุ่น", "main": "ภาษาญี่ปุ่นระดับต้น", "num": "100", "tail": " ประโยค",
+                  "sub": "ฟังภาษาไทย → คิด 3 วินาที → พูดภาษาญี่ปุ่น"},
+        "range": (1, 100),
+        "extra": "th_extra.json",
+        "chapters": True, "layout": "c", "fonts": True,
+        "end": {"main": "ระดับต้น 100 ประโยค", "sub": "จบแล้ว! เก่งมาก 🎉"},
+    },
+    "th_lv2": {
+        "edition": "th",
+        "title": {"top": "ภาษาญี่ปุ่นใช้ได้จริงกับคนญี่ปุ่น", "main": "ภาษาญี่ปุ่นระดับกลาง", "num": "100", "tail": " ประโยค",
+                  "sub": "ฟังภาษาไทย → คิด 3 วินาที → พูดภาษาญี่ปุ่น"},
+        "range": (101, 200),
+        "extra": "th_extra.json",
+        "chapters": True, "layout": "c", "fonts": True,
+        "end": {"main": "ระดับกลาง 100 ประโยค", "sub": "จบแล้ว! เก่งมาก 🎉"},
+    },
+    "th_lv3": {
+        "edition": "th",
+        "title": {"top": "ภาษาญี่ปุ่นใช้ได้จริงกับคนญี่ปุ่น", "main": "ภาษาญี่ปุ่นระดับสูง", "num": "100", "tail": " ประโยค",
+                  "sub": "ฟังภาษาไทย → คิด 3 วินาที → พูดภาษาญี่ปุ่น"},
+        "range": (201, 300),
+        "extra": "th_extra.json",
+        "chapters": True, "layout": "c", "fonts": True,
+        "end": {"main": "ระดับสูง 100 ประโยค", "sub": "ครบ 300 ประโยคแล้ว! 🎉"},
     },
     "lv1": {
         "title": {"top": "クイズで覚える タイ語", "main": "初級フレーズ", "num": "100", "tail": "",
@@ -176,7 +206,7 @@ def main():
     items, chapters = [], []
     for i, pk in enumerate(pick):
         p = by_id[pk["id"]]
-        cat = p["category"]["ja"]
+        cat = p["category"]["th"] if TH else p["category"]["ja"]
         if cfg["chapters"] and (not chapters or chapters[-1]["name"] != cat):
             s, _ = gen(chime_up, 0.9)
             gap(1.3)
@@ -195,6 +225,10 @@ def main():
         gen(chime, 0.5)
         gap(0.1)
         qa, aa = (p["audio"]["th"], p["audio"]["ja"]) if TH else (p["audio"]["ja"], p["audio"]["th"])
+        kf = P300 / "output" / "audio" / f"{p['id']:03d}_ja_kana.mp3"
+        if TH and kf.exists():  # 読みがまぎらわしい漢字（大事＝おおごと 等）は、ひらがなから作った音声を使う
+            b = bounds(kf)
+            aa = {"file": str(kf.relative_to(P300)), "speech": [b[0], b[1]]}
         it["ja_t"] = clip(P300 / qa["file"], trim=qa["speech"])
         gap(0.35)
         cd0 = t
@@ -232,7 +266,7 @@ def main():
     (HERE / f"data_{name}.js").write_text(
         "window.VIDEO = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
     if chapters:
-        lines = ["0:00 はじめに"] + [f"{hms(c['s'])} {c['no']}. {c['name']}" for c in chapters] + [f"{hms(outro_s)} おわりに"]
+        lines = ["0:00 " + ("เริ่มต้น" if TH else "はじめに")] + [f"{hms(c['s'])} {c['no']}. {c['name']}" for c in chapters] + [f"{hms(outro_s)} " + ("ตอนจบ" if TH else "おわりに")]
         (HERE / f"chapters_{name}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     lst = td / "list.txt"

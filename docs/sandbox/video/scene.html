@@ -428,7 +428,7 @@ window.seek = function (t) {
   if (ch) {
     $("cn").textContent = `${ch.no} / ${V.chapters.length}`;
     $("ct").textContent = ch.name;
-    $("cs").textContent = "10フレーズ";
+    $("cs").textContent = ED_TH ? "10 ประโยค" : "10フレーズ";
     const a = outBack(ramp(t, ch.s, 0.5));
     $("ct").style.transform = `scale(${0.8 + 0.2 * a})`;
     $("cn").style.transform = `translateY(${(1 - a) * -40}px)`;
