@@ -83,7 +83,7 @@ html, body { background: #000; overflow: hidden; }
 .v #ans { top: 230px; gap: 16px 40px; }
 .w { display: flex; flex-direction: column; align-items: center; }
 .w .th { font-family: var(--thf, var(--th)); font-weight: 600; font-size: calc(156px * var(--k, 1)); line-height: 1.32; color: var(--ink); position: relative; padding: 0 6px; }
-.v .w .th { font-size: calc(176px * var(--k, 1)); } .v .w .r { font-size: calc(58px * max(var(--k, 1), .5)); } .v .w .m { font-size: calc(44px * max(var(--k, 1), .5)); }
+.v .w .th { font-size: calc(176px * var(--k, 1)); } .v .w .r { font-size: calc(76px * max(var(--k, 1), .8)); } .v .w .m { font-size: calc(58px * max(var(--k, 1), .8)); }  /* スマホで読みやすく（Ryo 12-19） */
 .w .th::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: 18px; height: 18px; border-radius: 9px;
   background: var(--tea2); opacity: var(--hl, 0); z-index: -1; transform: scaleX(var(--hl, 0)); transform-origin: left; }
 .w .r { white-space: nowrap; font-size: calc(48px * max(var(--k, 1), .62)); font-weight: 800; color: var(--tea); margin-top: -6px; }
@@ -170,6 +170,7 @@ html, body { background: #000; overflow: hidden; }
 .lay-c #ill .circle { width: 100%; height: 100%; }
 .h.lay-c #txt { left: 760px; } .h.lay-c #tip { left: 780px; }
 .v.lay-c #txt { top: 0; padding-top: 0; }
+.v.lay-c #tip { bottom: -190px; }  /* 読み・意味を大きくした分、カードを下へ */
 .fonts3 .w .th { padding: 0 6px .4em; line-height: 1.2; }  /* 教科書体・手書き風は下の母音が深いので行を高めに（3フォント同じ高さ） */
 .fonts3 .w .r { margin-top: -10px; }
 .fonts3 .w .th::after { bottom: calc(.4em + 10px); }
