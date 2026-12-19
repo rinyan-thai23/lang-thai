@@ -9,3 +9,4 @@ docs/sandbox/video/build/
 docs/sandbox/video/S[0-9]*_9x16.mp4
 docs/sandbox/video/data_S[0-9]*.js
 docs/sandbox/video/*.mp4
+docs/sandbox/video/data_T[0-9]*.js
