@@ -8,3 +8,4 @@ docs/sandbox/video/build/
 # ショート動画（mp4は /mnt/project-files/shorts に。作り方だけ残す）
 docs/sandbox/video/S[0-9]*_9x16.mp4
 docs/sandbox/video/data_S[0-9]*.js
+docs/sandbox/video/*.mp4

@@ -1,5 +1,14 @@
 # サンドボックス: フレーズ300 の動画（YouTube / Shorts）試作
 
+## すぐ作り直すメモ（mp4 は GitHub に置かない。YouTube に上げてから PWA に組み込む）
+直したら、このフォルダ（docs/sandbox/video）で:
+- 長い動画（横16x9）: `python3 build_video.py lv1` → `CRF=28 node render.mjs h lv1 3`（約20〜30分）。lv1=初級 / mid100=中級 / lv3=上級。100MB を超えたら `ffmpeg -i X.mp4 -c:v libx264 -crf 30 -c:a copy Y.mp4` で再圧縮（YouTube に上げるだけなら不要）。
+- ショート（縦9x16）: `python3 build_video.py S001` → `CRF=23 node render.mjs v S001 3`（1本約45秒）。番号は 001-phrase300/shorts/shorts.json の sid。
+- 先にルートで `npm install`（フォントの @fontsource・playwright）。絵は img/（無い番号だけ `python3 gen_illust.py lv1_extra.json` 等、OpenRouter で約$0.007/枚）。
+- 直す場所: 文言・フレーズ → 001-phrase300/phrase300.json（新フレーズは shorts/new_phrases.json）/ 場面・ワンポイント・絵の指示 → *_extra.json / 見た目 → scene.html / ショートのフック → shorts.json。
+- できた mp4 の控え: プロジェクトのファイル置き場 video-sandbox/（長い動画3本）と shorts/（zip 3つ）。下の mp4 名は書き出したときの名前（GitHub には無い）。
+
+
 - 30秒サンプル: `sample_16x9.mp4`（YouTube 横 1920x1080）/ `sample_9x16.mp4`（Shorts 縦 1080x1920）。
 - 初級100フレーズ（No.1〜100, 約16分, 横, AIイラスト＋レイアウトC＋3回でタイ文字フォントを変える）: `lv1_16x9.mp4`。チャプターは `chapters_lv1.txt`。
 - 中級100（No.101〜200, 約19分）: `mid100_16x9.mp4` / `chapters_mid100.txt`。上級100（No.201〜300, 約22分）: `lv3_16x9.mp4` / `chapters_lv3.txt`。絵の指示は `mid100_extra.json` / `lv3_extra.json`。
