@@ -32,7 +32,7 @@ function run(cmd, args) {
 async function renderPart(a, b, dst, label) {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
-  await page.goto("file://" + path.join(here, process.env.SCENE || (/^L\d\d$/.test(name) ? "scene_letters.html" : "scene.html")) + `?d=${name}` + (mode === "v" ? "&v=1" : ""));
+  await page.goto("file://" + path.join(here, process.env.SCENE || (/^L\d\d$/.test(name) ? "scene_letters.html" : fs.existsSync(path.join(here, "rank", `${name}.json`)) ? "scene_rank.html" : "scene.html")) + `?d=${name}` + (mode === "v" ? "&v=1" : ""));
   await page.evaluate(() => window.READY);
   // 文字が出るたびにフォントの分割ファイルが読まれるので、先に区間をなめて読み込ませる
   for (let t = a / fps; t < b / fps; t += 0.5) {

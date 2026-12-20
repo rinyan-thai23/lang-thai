@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""横長（16x9）「ランク別」タイ文字動画のタイムラインと音声を作る。黒板風（scene_rank.html）。
+
+だれ向け: ショートで「読めるかも」と思った人が、腰をすえて「全体でどれだけ覚えればいい？」を知りに来る。
+なぜ見る: 1字ごとに「出てくる子音の何％か」メーターが上がる（成果が見える）＋似てる字バトル＋読めるかなクイズ。
+
+使い方（docs/sandbox/video で）:
+  python3 rank/build_rank.py must6      → rank/narr/*.mp3（日本語ナレーション, OpenRouter TTS）・data_must6.js・build/audio_must6.wav・chapters_must6.txt
+  node render.mjs h must6 3             → must6_16x9.mp4（名前が rank/*.json にあれば scene_rank.html を使う）
+台本は rank/<名前>.json（say=ナレーション / name=文字の名前の音声 / th=単語の音声＋意味 / q=問題 / count=3秒）。
+"""
+import hashlib
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import requests
+
+HERE = Path(__file__).resolve().parent          # docs/sandbox/video/rank
+VID = HERE.parent
+ROOT = HERE.parents[3]
+LET = ROOT / "003-thai-letters"
+sys.path.insert(0, str(LET))
+sys.path.insert(0, str(ROOT / "site"))
+import build as B  # noqa: E402
+from freq import FREQ  # noqa: E402
+from letters import CLASS_JA, LETTERS  # noqa: E402
+
+SR = 44100
+API = "https://openrouter.ai/api/v1"
+H = {"Authorization": "Bearer proxy-injected", "Content-Type": "application/json"}
+TTS, VOICE = "google/gemini-3.8-flash-tts", "Kore"
+INSTR = "タイ語を教えるやさしい先生の声で、日本語を自然に、少しゆっくり、はっきり読む。書いてある文だけを1回読む。"
+AUD = ROOT / "docs" / "003-thai-letters" / "audio"
+
+
+def decode(path) -> np.ndarray:
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768
+
+
+def trim(x: np.ndarray) -> np.ndarray:
+    """前後の無音を切る（ナレーションのテンポをそろえる）"""
+    on = np.where(np.abs(x) > 0.01)[0]
+    if not len(on):
+        return x
+    a, b = max(0, on[0] - int(.03 * SR)), min(len(x), on[-1] + int(.08 * SR))
+    return x[a:b]
+
+
+def narr(text: str) -> Path:
+    f = HERE / "narr" / (hashlib.sha1((TTS + VOICE + INSTR + text).encode()).hexdigest()[:12] + ".mp3")
+    if f.exists():
+        return f
+    f.parent.mkdir(exist_ok=True)
+    body = {"model": TTS, "input": text, "voice": VOICE, "response_format": "wav", "instructions": INSTR}
+    for k in range(5):
+        r = requests.post(f"{API}/audio/speech", headers=H, json=body, timeout=180)
+        if r.status_code == 200:
+            break
+        time.sleep(2 * 2 ** k)
+    else:
+        raise RuntimeError(f"{r.status_code} {r.text[:200]}")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "wav", "-i", "pipe:0", "-q:a", "4", str(f)], input=r.content, check=True)
+    print("TTS", text[:30], flush=True)
+    return f
+
+
+def credits() -> float:
+    return float(requests.get(f"{API}/credits", headers=H, timeout=30).json()["data"]["total_usage"])
+
+
+def main(name: str) -> None:
+    S = json.loads((HERE / f"{name}.json").read_text(encoding="utf-8"))
+    amap = {k: AUD / v.replace("../audio/", "") for k, v in B.amap_all().items()}
+    lex = {l[0]: l for l in LETTERS}
+    freq = {c: p for c, p, _ in FREQ}
+    namekey = {l[0]: f"{l[0]}อ {l[4]}" for l in LETTERS}
+
+    # ナレーションを先に全部（並列）
+    says = [st["say"] for sc in S["scenes"] for st in sc["steps"] if "say" in st]
+    c0 = credits()
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(6) as ex:
+        list(ex.map(narr, says))
+    time.sleep(3)
+    cost = credits() - c0
+
+    clips, t = [], 0.0
+    scenes, chapters = [], []
+    meter = 0.0
+    for sc in S["scenes"]:
+        s0 = t
+        t += 0.6                                   # 場面の切り替え
+        steps = []
+        for st in sc["steps"]:
+            e = dict(st)
+            e["t0"] = round(t, 3)
+            if "say" in st:
+                x = trim(decode(narr(st["say"])))
+                clips.append((t, x)); t += len(x) / SR + 0.35
+            elif "name" in st:
+                x = trim(decode(amap[namekey[st["name"]]]))
+                t += 0.15; clips.append((t, x)); t += len(x) / SR + 0.7
+            elif "th" in st:
+                x = trim(decode(amap[st["th"]]))
+                e["rd"] = B.roman.word(st["th"])
+                t += 0.25; clips.append((t, x)); e["ta"] = round(t, 3); t += len(x) / SR + 1.0
+            elif "count" in st:
+                t += st["count"]
+            elif "q" in st:
+                t += 0.5
+            e["t1"] = round(t, 3)
+            steps.append(e)
+        t += 0.5
+        o = {"k": sc["k"], "t0": round(s0, 3), "t1": round(t, 3), "steps": steps}
+        for key in ("a", "b"):
+            if key in sc:
+                l = lex[sc[key]]
+                o[key] = {"ch": l[0], "name": namekey[l[0]], "ja": l[5]}
+        if sc["k"] == "letter":
+            l = lex[sc["ch"]]
+            o.update({"ch": l[0], "name": namekey[l[0]], "name_ja": l[5], "cls": CLASS_JA[l[1]], "ini": l[2], "fin": l[3],
+                      "note": l[7], "tip": sc.get("tip", ""), "pct": freq[l[0]], "from": round(meter, 2)})
+            meter += freq[l[0]]
+            o["to"] = round(meter, 2)
+            chapters.append((s0, f"{len([c for c in chapters if c[2] == 'letter']) + 1}字目 {l[0]}（{namekey[l[0]]}＝{l[5]}）", "letter"))
+        else:
+            chapters.append((s0, {"open": "オープニング：6字で46%", "words": "6字だけで読める単語", "pair": "似てる字バトル",
+                                  "quiz": "読めるかなクイズ", "end": "まとめ・次の動画"}[sc["k"]], sc["k"]))
+        scenes.append(o)
+    total = round(t + 0.5, 3)
+
+    buf = np.zeros(int(total * SR) + SR, dtype=np.float32)
+    for st, x in clips:
+        i = int(st * SR)
+        buf[i:i + len(x)] += x[: len(buf) - i]
+    buf = buf / max(1.0, float(np.abs(buf).max())) * 0.97
+    (VID / "build").mkdir(exist_ok=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-t", str(total),
+                    str(VID / "build" / f"audio_{name}.wav")], input=buf.tobytes(), check=True)
+
+    allc = [c for c, _, _ in FREQ]
+    data = {"total": total, "name": name, "title": S["title"], "letters": S["letters"], "all": allc,
+            "sum": round(sum(freq[c] for c in S["letters"]), 1), "scenes": scenes}
+    (VID / f"data_{name}.js").write_text("window.VIDEO = " + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
+    seen, lines = set(), []
+    for s0, label, k in chapters:
+        if k == "pair" and "pair" in seen:
+            continue
+        seen.add(k)
+        lines.append(f"{int(s0 // 60)}:{int(s0 % 60):02d} {label}")
+    (VID / f"chapters_{name}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"{name}: {total:.1f}s ({total / 60:.1f}分)  TTS {len(says)}本 ${cost:.4f}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "must6")

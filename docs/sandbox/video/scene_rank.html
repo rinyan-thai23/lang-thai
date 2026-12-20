@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>タイ文字 ランク別（横・黒板）</title>
+<!-- 横 1920x1080 の黒板風。window.seek(t) で t 秒の画面を描く（t だけで決まる）。データは data_<名前>.js（rank/build_rank.py が作る） -->
+<link rel="stylesheet" href="node_modules/@fontsource/sarabun/thai-600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/sarabun/thai-700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/sarabun/latin-500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/sarabun/latin-ext-500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/klee-one/600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/m-plus-rounded-1c/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/m-plus-rounded-1c/800.css">
+<style>
+:root { --board: #2d4a3b; --chalk: #f4f1e6; --dim: rgba(244, 241, 230, .28); --yel: #f7d774; --pink: #f4a3b8; --blue: #9cd3f0; --org: #f6b26b;
+  --th: "Sarabun", sans-serif; --hand: "Klee One", "M PLUS Rounded 1c", sans-serif; --jp: "M PLUS Rounded 1c", sans-serif; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #6b4a2f; }
+.board { position: absolute; inset: 22px; border-radius: 14px; overflow: hidden; color: var(--chalk); font-family: var(--hand); font-weight: 600;
+  background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.07), transparent 60%), radial-gradient(ellipse at 80% 90%, rgba(0,0,0,.18), transparent 60%), var(--board);
+  box-shadow: inset 0 0 120px rgba(0,0,0,.35), 0 0 0 10px #8a6342, 0 0 0 14px #5a3c24; }
+.board::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .16; mix-blend-mode: screen;
+  background-image: repeating-radial-gradient(circle at 17% 33%, rgba(255,255,255,.08) 0 1px, transparent 1px 7px), repeating-radial-gradient(circle at 71% 61%, rgba(255,255,255,.06) 0 1px, transparent 1px 11px); }
+.ch { text-shadow: 0 0 2px rgba(255,255,255,.35), 0 0 12px rgba(255,255,255,.08); }
+/* メーター */
+.meter { position: absolute; top: 34px; left: 60px; right: 60px; height: 92px; display: flex; align-items: center; gap: 26px; }
+.meter .lb { font-size: 34px; color: var(--dim); color: rgba(244,241,230,.7); white-space: nowrap; }
+.meter .tr { position: relative; flex: 1; height: 30px; border: 3px solid rgba(244,241,230,.7); border-radius: 18px; }
+.meter .fl { position: absolute; left: 4px; top: 4px; bottom: 4px; border-radius: 12px; background: repeating-linear-gradient(-45deg, var(--yel) 0 14px, #e8c55e 14px 24px); }
+.meter .goal { position: absolute; top: -16px; bottom: -16px; border-left: 3px dashed var(--pink); }
+.meter .goal span { position: absolute; top: -30px; left: -40px; width: 80px; text-align: center; font-size: 24px; color: var(--pink); }
+.meter .v { font-family: var(--jp); font-weight: 800; font-size: 64px; color: var(--yel); width: 210px; text-align: right; }
+/* 字幕 */
+.sub { position: absolute; left: 120px; right: 120px; bottom: 44px; text-align: center; font-size: 42px; line-height: 1.45; color: var(--chalk); min-height: 1.45em; }
+.sub b { color: var(--yel); font-weight: 600; }
+.L { position: absolute; inset: 0; }
+.th { font-family: var(--th); }
+/* オープニング：44字 */
+.grid44 { position: absolute; left: 160px; right: 160px; top: 270px; display: grid; grid-template-columns: repeat(11, 1fr); gap: 14px 10px; }
+.grid44 span { font-family: var(--th); font-weight: 600; font-size: 92px; text-align: center; line-height: 1.25; color: var(--dim); }
+.grid44 span.on { color: var(--yel); }
+.optitle { position: absolute; top: 150px; left: 0; right: 0; text-align: center; font-size: 60px; }
+/* 文字の章 */
+.card { position: absolute; left: 110px; top: 190px; width: 520px; }
+.card img { width: 520px; height: 520px; border-radius: 20px; border: 5px solid rgba(244,241,230,.75); display: block; object-fit: cover; }
+.card .nm { text-align: center; margin-top: 10px; font-family: var(--th); font-weight: 700; font-size: 62px; }
+.card .nmj { text-align: center; font-size: 38px; color: rgba(244,241,230,.75); }
+.no { position: absolute; left: 700px; top: 170px; font-size: 40px; color: var(--org); }
+.big { position: absolute; left: 680px; top: 190px; width: 520px; text-align: center; font-family: var(--th); font-weight: 700; font-size: 470px; line-height: 1.2; color: var(--yel); }
+.info { position: absolute; left: 1230px; top: 220px; width: 600px; display: flex; flex-direction: column; gap: 22px; }
+.info .row { font-size: 40px; padding: 14px 24px; border: 3px dashed rgba(244,241,230,.5); border-radius: 16px; }
+.info .row b { color: var(--blue); font-family: var(--jp); font-weight: 800; }
+.info .row.pct b { color: var(--yel); font-size: 56px; }
+.info .tip { font-size: 36px; line-height: 1.45; color: var(--chalk); }
+.words { position: absolute; left: 700px; right: 60px; top: 770px; display: flex; gap: 30px; }
+.words .w { flex: 1; text-align: center; padding: 6px 10px 8px; border-radius: 16px; }
+.words .w.on { background: rgba(247,215,116,.14); }
+.w .t { font-family: var(--th); font-weight: 700; font-size: 86px; line-height: 1.25; }
+.w .r { font-family: "Sarabun", var(--jp); font-weight: 500; font-size: 34px; color: var(--blue); }
+.w .m { font-size: 34px; color: var(--chalk); }
+/* 単語グリッド */
+.wtitle { position: absolute; top: 160px; left: 0; right: 0; text-align: center; font-size: 54px; }
+.wgrid { position: absolute; left: 110px; right: 110px; top: 250px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 30px; }
+.wgrid .w { text-align: center; border-radius: 18px; padding: 4px 0 8px; border: 3px solid transparent; }
+.wgrid .w .t { font-size: 84px; }
+.wgrid .w.on { border-color: var(--yel); background: rgba(247,215,116,.12); }
+.wgrid .w.on .t { color: var(--yel); }
+/* 似てる字 */
+.pair { position: absolute; top: 200px; left: 0; right: 0; display: flex; justify-content: center; gap: 220px; }
+.pair .p { text-align: center; }
+.pair .p .t { font-family: var(--th); font-weight: 700; font-size: 380px; line-height: 1.15; }
+.pair .p .n { font-family: var(--th); font-weight: 700; font-size: 54px; }
+.pair .p .j { font-size: 36px; color: rgba(244,241,230,.75); }
+.vs { position: absolute; top: 400px; left: 0; right: 0; text-align: center; font-size: 80px; color: var(--pink); font-family: var(--jp); font-weight: 800; }
+.qbox { position: absolute; top: 160px; left: 0; right: 0; text-align: center; }
+.qbox .t { font-family: var(--th); font-weight: 700; font-size: 430px; line-height: 1.2; color: var(--yel); }
+.qbox .n { font-family: var(--th); font-weight: 700; font-size: 70px; }
+.cnt { position: absolute; right: 150px; top: 300px; width: 220px; height: 220px; border-radius: 50%; border: 6px solid var(--pink); color: var(--pink);
+  font-family: var(--jp); font-weight: 800; font-size: 130px; display: flex; align-items: center; justify-content: center; }
+.qlab { position: absolute; top: 160px; left: 0; right: 0; text-align: center; font-size: 46px; color: var(--org); }
+/* クイズ（看板風） */
+.sign { position: absolute; left: 50%; top: 300px; transform: translateX(-50%); background: #f3efe2; color: #2a2a2a; border-radius: 22px; padding: 10px 80px 24px;
+  box-shadow: 0 14px 0 #c9bfa4, 0 20px 40px rgba(0,0,0,.35); border: 8px solid #d64545; min-width: 640px; text-align: center; }
+.sign .t { font-family: var(--th); font-weight: 700; font-size: 250px; line-height: 1.25; }
+.sign::before, .sign::after { content: ""; position: absolute; top: -50px; width: 10px; height: 50px; background: #bbb; }
+.sign::before { left: 120px; } .sign::after { right: 120px; }
+.ans { position: absolute; top: 720px; left: 0; right: 0; text-align: center; }
+.ans .r { font-family: "Sarabun", var(--jp); font-weight: 500; font-size: 64px; color: var(--blue); }
+.ans .m { font-size: 64px; }
+/* おわり */
+.endc { position: absolute; top: 200px; left: 140px; right: 140px; display: flex; flex-direction: column; gap: 36px; }
+.bar2 { display: flex; align-items: center; gap: 30px; font-size: 44px; }
+.bar2 .lab { width: 560px; text-align: right; }
+.bar2 .tr { flex: 1; height: 56px; border: 3px solid rgba(244,241,230,.6); border-radius: 14px; position: relative; }
+.bar2 .fl { position: absolute; left: 4px; top: 4px; bottom: 4px; border-radius: 9px; }
+.bar2 .v { width: 180px; font-family: var(--jp); font-weight: 800; font-size: 56px; }
+.byebox { position: absolute; top: 640px; left: 0; right: 0; text-align: center; }
+.byebox .a { font-size: 54px; color: var(--yel); }
+.byebox .b { font-size: 40px; margin-top: 16px; color: rgba(244,241,230,.8); }
+</style></head>
+<body>
+<div class="board">
+  <div class="L" id="root"></div>
+  <div class="meter" id="meter"><span class="lb">出てくる子音のうち</span><div class="tr"><div class="fl" id="mfl"></div><div class="goal" id="goal"><span>6字</span></div></div><span class="v" id="mv">0%</span></div>
+  <div class="sub" id="sub"></div>
+</div>
+<script>document.write('<script src="data_' + (new URLSearchParams(location.search).get("d") || "must6") + '.js"><\/script>');</script>
+<script>
+"use strict";
+const V = window.VIDEO, root = document.getElementById("root"), sub = document.getElementById("sub");
+const esc = (t) => String(t).replace(/[&<>]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[m]);
+const cl = (x) => Math.max(0, Math.min(1, x)), eo = (x) => 1 - Math.pow(1 - cl(x), 3);
+const MAXP = 100;   // メーターの目盛り（0〜100%）
+const goal = document.getElementById("goal"); goal.style.left = `${V.sum}%`; goal.querySelector("span").textContent = `${V.letters.length}字`;
+const fl = document.getElementById("mfl"), mv = document.getElementById("mv"), meterEl = document.getElementById("meter");
+function setMeter(p, vis = 1) { fl.style.width = `calc(${p / MAXP * 100}% - 8px)`; fl.style.display = p > 0.3 ? "" : "none"; mv.textContent = `${Math.round(p)}%`; meterEl.style.opacity = vis; }
+// その時点のメーターの値（文字の章の meter ステップで from→to に伸びる）
+function meterAt(t) {
+  let p = 0;
+  for (const s of V.scenes) {
+    if (s.k !== "letter") continue;
+    const st = s.steps.find((x) => x.show === "meter");
+    if (t < st.t0) return Math.max(p, t >= s.t0 ? s.from : p);
+    p = s.from + (s.to - s.from) * eo((t - st.t0) / 1.2);
+  }
+  return p;
+}
+const stepAt = (sc, t) => { let k = -1; sc.steps.forEach((s, j) => { if (t >= s.t0) k = j; }); return k; };
+const shown = (sc, k, tag) => sc.steps.findIndex((s) => s.show === tag) <= k && sc.steps.some((s) => s.show === tag);
+const fade = (el, t0, t, d = .35) => { if (el) el.style.opacity = cl((t - t0) / d); };
+
+let cur = -1;
+function build(i) {
+  const s = V.scenes[i];
+  if (s.k === "open") {
+    root.innerHTML = `<div class="optitle ch">タイ文字44字、ぜんぶ同じじゃない</div><div class="grid44">${V.all.map((c) => `<span class="ch" data-c="${c}">${esc(c)}</span>`).join("")}</div>`;
+  } else if (s.k === "letter") {
+    const n = V.scenes.filter((x) => x.k === "letter").indexOf(s) + 1;
+    const ws = s.steps.filter((x) => x.th);
+    const finTxt = s.fin ? `${esc(s.fin)}` : "—";
+    root.innerHTML = `<div class="card"><img src="rank/img/${s.ch}.jpg"><div class="nm ch">${esc(s.name)}</div><div class="nmj">${esc(s.name_ja)}</div></div>
+      <div class="no">${n}字目 / ${V.letters.length}</div><div class="big ch">${esc(s.ch)}</div>
+      <div class="info"><div class="row sh">形：<span class="tip">${esc(s.tip || s.note.split("。")[0])}</span></div>
+        <div class="row so">音：頭 <b>${esc(s.ini === "ʔ" ? "（音なし）" : s.ini)}</b>　最後 <b>${finTxt}</b>　<span style="font-size:32px;opacity:.75">${esc(s.cls)}</span></div>
+        <div class="row pct">出てくる子音の <b>${s.pct.toFixed(1)}%</b></div></div>
+      <div class="words">${ws.map((w) => `<div class="w"><div class="t ch">${esc(w.th)}</div><div class="r">${esc(w.rd)}</div><div class="m">${esc(w.ja)}</div></div>`).join("")}</div>`;
+  } else if (s.k === "words") {
+    const ws = s.steps.filter((x) => x.th);
+    root.innerHTML = `<div class="wtitle ch">${V.letters.length}字だけで、もう読める！</div><div class="wgrid">${ws.map((w) => `<div class="w"><div class="t ch">${esc(w.th)}</div><div class="r">${esc(w.rd)}</div><div class="m">${esc(w.ja)}</div></div>`).join("")}</div>`;
+  } else if (s.k === "pair") {
+    const q = s.steps.find((x) => x.q).q, qq = q === s.a.ch ? s.a : s.b;
+    root.innerHTML = `<div class="pair"><div class="p"><div class="t ch">${esc(s.a.ch)}</div><div class="n">${esc(s.a.name)}</div><div class="j">${esc(s.a.ja)}</div></div>
+      <div class="p"><div class="t ch">${esc(s.b.ch)}</div><div class="n">${esc(s.b.name)}</div><div class="j">${esc(s.b.ja)}</div></div></div><div class="vs">VS</div>
+      <div class="qlab">似てる字バトル　どっち？</div><div class="qbox"><div class="t ch">${esc(q)}</div><div class="n ch">${esc(qq.name)}</div></div><div class="cnt"></div>`;
+  } else if (s.k === "quiz") {
+    root.innerHTML = `<div class="qlab">読めるかなクイズ</div><div class="sign"><div class="t"></div></div><div class="ans"><div class="r"></div><div class="m"></div></div><div class="cnt"></div>`;
+  } else if (s.k === "end") {
+    root.innerHTML = `<div class="endc">
+      <div class="bar2 b1"><span class="lab">出てくる子音のうち</span><div class="tr"><div class="fl" style="width:calc(${V.sum}% - 8px);background:var(--yel)"></div></div><span class="v" style="color:var(--yel)">${Math.round(V.sum)}%</span></div>
+      <div class="bar2 b2"><span class="lab">単語として読める音</span><div class="tr"><div class="fl" style="width:calc(13% - 8px);background:var(--pink)"></div></div><span class="v" style="color:var(--pink)">約13%</span></div>
+      <div class="bar2 b3"><span class="lab">＋よく出る13字</span><div class="tr"><div class="fl" style="width:calc(56% - 8px);background:var(--blue)"></div></div><span class="v" style="color:var(--blue)">約56%</span></div></div>
+      <div class="byebox"><div class="a">次の動画：「よく出る13字」</div><div class="b">1字ずつの練習はショートで　｜　サッと言えるタイ語</div></div>`;
+  }
+}
+
+window.seek = (t) => {
+  let i = V.scenes.findIndex((s) => t < s.t1); if (i < 0) i = V.scenes.length - 1;
+  if (i !== cur) { build(i); cur = i; }
+  const s = V.scenes[i], k = stepAt(s, t), st = s.steps[k] || null, u = t - s.t0;
+  root.style.opacity = cl(u / .4) * cl((s.t1 - t) / .25);
+  // 字幕（いま話しているナレーション）
+  const say = st && st.say && t < st.t1 ? st.say : "";
+  sub.innerHTML = esc(say); sub.style.opacity = say ? 1 : 0;
+  // メーター
+  const mp = meterAt(t);
+  const meterOn = s.k === "open" ? (shown(s, k, "meter") ? cl((t - s.steps.find((x) => x.show === "meter").t0) / .4) : 0) : s.k === "end" ? 0 : 1;
+  setMeter(mp, meterOn);
+  const q = (x) => root.querySelector(x), qa = (x) => [...root.querySelectorAll(x)];
+
+  if (s.k === "open") {
+    const six = s.steps.find((x) => x.show === "six").t0;
+    qa(".grid44 span").forEach((e) => {
+      const j = V.letters.indexOf(e.dataset.c);
+      const on = j >= 0 && t >= six + j * .35;
+      e.classList.toggle("on", on);
+      e.style.transform = on ? `scale(${1 + .25 * (1 - eo((t - six - j * .35) / .5)) + .1})` : "";
+      e.style.opacity = j >= 0 || t < six ? 1 : 1 - .6 * cl((t - six) / .6);
+    });
+    fade(q(".grid44"), s.t0, t, .6);
+  } else if (s.k === "letter") {
+    const T = (tag) => (s.steps.find((x) => x.show === tag) || {}).t0 ?? 1e9;
+    const c = q(".card"); c.style.opacity = cl((t - T("card")) / .4); c.style.transform = `translateY(${(1 - eo((t - T("card")) / .5)) * 40}px)`;
+    const b = q(".big"); b.style.opacity = cl((t - s.t0 - .2) / .4); b.style.transform = `scale(${.8 + .2 * eo((t - s.t0 - .2) / .5)})`;
+    fade(q(".nm"), T("name"), t); fade(q(".nmj"), T("name"), t);
+    fade(q(".row.sh"), T("shape"), t); fade(q(".row.so"), T("sound"), t); fade(q(".row.pct"), T("meter"), t);
+    const ws = s.steps.filter((x) => x.th);
+    qa(".words .w").forEach((e, j) => { const w = ws[j]; e.style.opacity = cl((t - w.t0) / .3); e.classList.toggle("on", t >= w.t0 && t < w.t1);
+      e.querySelector(".m").style.opacity = cl((t - w.ta - .2) / .3); });
+  } else if (s.k === "words") {
+    const ws = s.steps.filter((x) => x.th);
+    qa(".wgrid .w").forEach((e, j) => { const w = ws[j]; e.style.opacity = .35 + .65 * cl((t - s.t0 - .3 - j * .08) / .4) * (t >= w.t0 ? 1 : .6);
+      e.classList.toggle("on", t >= w.t0 && t < w.t1); e.querySelector(".m").style.opacity = cl((t - w.ta - .1) / .3); e.querySelector(".r").style.opacity = cl((t - w.ta - .1) / .3); });
+  } else if (s.k === "pair") {
+    const T = (tag) => (s.steps.find((x) => x.show === tag) || {}).t0 ?? 1e9;
+    const inQ = t >= T("q");
+    q(".pair").style.opacity = inQ ? 1 - cl((t - T("q")) / .3) : cl(u / .4); q(".vs").style.opacity = q(".pair").style.opacity;
+    q(".qlab").style.opacity = cl((t - T("q")) / .3);
+    q(".qbox").style.opacity = cl((t - T("q") - .2) / .3);
+    q(".qbox .n").style.opacity = cl((t - T("a")) / .3);
+    q(".qbox .t").style.color = t >= T("a") ? "var(--yel)" : "var(--chalk)";
+    const cs = s.steps.find((x) => x.count); const left = cs.t1 - t;
+    q(".cnt").style.opacity = t >= cs.t0 && t < cs.t1 ? 1 : 0; q(".cnt").textContent = Math.max(1, Math.ceil(left));
+  } else if (s.k === "quiz") {
+    // いまの問題（q ステップから次の q の前まで）
+    let qs = null, cnt = null, ans = null;
+    for (let j = 0; j <= k; j++) { const x = s.steps[j]; if (x.q) { qs = x; cnt = null; ans = null; } else if (x.count) cnt = x; else if (x.show === "a") ans = x; }
+    const sign = q(".sign"), a = q(".ans");
+    if (!qs) { sign.style.opacity = 0; a.style.opacity = 0; q(".cnt").style.opacity = 0; q(".qlab").style.opacity = cl(u / .4); }
+    else {
+      q(".qlab").style.opacity = 1;
+      sign.querySelector(".t").textContent = qs.q;
+      const qn = s.steps.filter((x) => x.q).indexOf(qs) + 1;
+      q(".qlab").textContent = `読めるかなクイズ　${qn} / ${s.steps.filter((x) => x.q).length}`;
+      sign.style.opacity = cl((t - qs.t0) / .3); sign.style.transform = `translateX(-50%) rotate(${(1 - eo((t - qs.t0) / .5)) * -4}deg)`;
+      const c = q(".cnt"); c.style.opacity = cnt && t < cnt.t1 ? 1 : 0; if (cnt) c.textContent = Math.max(1, Math.ceil(cnt.t1 - t));
+      if (ans) { a.querySelector(".r").textContent = ans.rd; a.querySelector(".m").textContent = ans.ja; a.style.opacity = cl((t - ans.ta) / .3); } else a.style.opacity = 0;
+    }
+  } else if (s.k === "end") {
+    const T = (tag) => (s.steps.find((x) => x.show === tag) || {}).t0 ?? 1e9;
+    fade(q(".b1"), T("meter"), t); fade(q(".b2"), T("truth"), t); fade(q(".b3"), T("next"), t); fade(q(".byebox"), T("next") + .5, t);
+  }
+};
+const imgs = [...new Set(V.scenes.filter((s) => s.k === "letter").map((s) => `rank/img/${s.ch}.jpg`))].map((src) => new Promise((r) => { const im = new Image(); im.onload = im.onerror = r; im.src = src; }));
+window.READY = Promise.all([document.fonts.ready, ...imgs, document.fonts.load('700 100px "Sarabun"', "กขค"), document.fonts.load('500 40px "Sarabun"', "kaaɛɔɯ"),
+  document.fonts.load('600 40px "Klee One"', "あア字"), document.fonts.load('800 40px "M PLUS Rounded 1c"', "あア字")]).then(() => { window.seek(0); return true; });
+if (!navigator.webdriver) { const t0 = performance.now(); const loop = () => { window.seek(((performance.now() - t0) / 1000) % V.total); requestAnimationFrame(loop); }; window.READY.then(loop); }
+</script>
+</body></html>
