@@ -95,12 +95,12 @@ def fit(x: np.ndarray, maxs: float) -> np.ndarray:
     return np.frombuffer(raw, dtype=np.float32)
 
 
-def rush(t, ch, pats, amap, clips, beats):
+def rush(t, ch, pats, amap, clips, beats, style="neon"):
     """合体ラッシュ: 4拍のカウント → 1つの組み合わせ＝8拍（1拍目でガシャン合体＋1回目、3拍目・5拍目で2・3回目）→ 2拍でしめ"""
     l = next(x for x in LETTERS if x[0] == ch)
     t0 = t
     for i in range(4):
-        beats.append((t + i * BEAT, "count"))
+        beats.append((t + i * BEAT, "tick" if style == "drop" else "count"))
     t += 4 * BEAT
     out = []
     for p in pats:
@@ -110,13 +110,17 @@ def rush(t, ch, pats, amap, clips, beats):
         reps = [T + BEAT, T + 3 * BEAT, T + 5 * BEAT]
         for r in reps:
             clips.append((r, x))
-        for i in range(8):
-            beats.append((T + i * BEAT, "smash" if i == 1 else "kick"))
-            beats.append((T + (i + .5) * BEAT, "hat"))
+        if style == "drop":         # ビートなし。落ちる音 → 着地のポン → キラン
+            beats += [(T + .15 * BEAT, "whoosh"), (reps[0] - .02, "pon"), (reps[1] - .02, "kira"), (reps[2] - .02, "kira2")]
+        else:
+            for i in range(8):
+                beats.append((T + i * BEAT, "smash" if i == 1 else "kick"))
+                beats.append((T + (i + .5) * BEAT, "hat"))
         out.append({"c": ch, "v": p.replace("X", "◌"), "s": s, "rd": B.rom(l[2], VOWEL_RD[p], B.base_tone(l[1], True)),
                     "T": round(T, 3), "reps": [round(r, 3) for r in reps]})
         t += 8 * BEAT
-    beats.append((t, "smash"))
+    if style != "drop":
+        beats.append((t, "smash"))
     t += 2 * BEAT
     return t, {"t0": round(t0, 3), "items": out, "end": round(t, 3)}
 
@@ -132,7 +136,18 @@ def drums():
     crash = np.diff(rng.standard_normal(n(.4) + 1)) * np.exp(-tc * 9) * .5
     tk = np.arange(n(.12)) / SR
     tick = np.sin(2 * np.pi * 1320 * tk) * np.exp(-tk * 30)
-    return {"kick": [(kick, .32)], "hat": [(hat, .07)], "smash": [(kick, .4), (crash, .14)], "count": [(tick, .25), (kick, .2)]}
+    tw = np.arange(n(.42)) / SR
+    noise = rng.standard_normal(n(.42))
+    sweep = np.cumsum(noise) ; sweep = noise - np.convolve(noise, np.ones(8) / 8, "same")
+    whoosh = sweep * np.sin(np.pi * tw / tw[-1]) ** 2 * .5
+    tp = np.arange(n(.25)) / SR
+    pon = np.sin(2 * np.pi * (520 + 380 * np.exp(-tp * 40)) * tp) * np.exp(-tp * 14)
+    def bell(f, d=.7):
+        tb = np.arange(n(d)) / SR
+        return (np.sin(2 * np.pi * f * tb) + .5 * np.sin(2 * np.pi * f * 2.01 * tb) + .25 * np.sin(2 * np.pi * f * 3.02 * tb)) * np.exp(-tb * 6) / 1.75
+    return {"whoosh": [(whoosh, .05)], "pon": [(pon, .35), (bell(1568), .10)], "kira": [(bell(2093), .12)], "kira2": [(bell(2637), .12), (bell(3136, .5), .06)],
+            "tick": [(bell(1046, .15), .12)],
+            "kick": [(kick, .32)], "hat": [(hat, .07)], "smash": [(kick, .4), (crash, .14)], "count": [(tick, .25), (kick, .2)]}
 
 
 def credits() -> float:
@@ -182,7 +197,7 @@ def main(name: str) -> None:
                 e["rd"] = B.roman.word(st["th"])
                 t += 0.25; clips.append((t, x)); e["ta"] = round(t, 3); t += len(x) / SR + 1.0
             elif "rush" in st:
-                t, e["rush"] = rush(t, sc["ch"], st["rush"], amap, clips, beats)
+                t, e["rush"] = rush(t, sc["ch"], st["rush"], amap, clips, beats, S.get("rushstyle", "neon"))
                 e["beat"] = BEAT
             elif "count" in st:
                 t += st["count"]

@@ -118,22 +118,22 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #6b4a2
 .rush .nice { position: absolute; left: 0; right: 0; top: 380px; text-align: center; font-size: 220px; font-weight: 800; color: var(--acc); text-shadow: 0 0 40px var(--acc); }
 /* 合体ドロップ（よく出る13字用: マンガ風。母音が上から落ちてきてドン！） */
 .drop { position: absolute; inset: 0; overflow: hidden; display: none; font-family: var(--jp);
-  background: radial-gradient(circle, rgba(120,40,0,.16) 3px, transparent 3.6px) 0 0 / 26px 26px, radial-gradient(circle at 50% 50%, #fff3b0 0%, #ffc93c 55%, #ff9f1c 100%); }
+  background: radial-gradient(circle, rgba(120,60,0,.06) 3px, transparent 3.6px) 0 0 / 26px 26px, radial-gradient(circle at 50% 50%, #fffaf0 0%, #fbefc8 60%, #f3dfa2 100%); }
 .drop .lines { position: absolute; left: 50%; top: 50%; width: 3000px; height: 3000px; margin: -1500px 0 0 -1500px;
-  background: repeating-conic-gradient(from 0deg, rgba(0,0,0,.16) 0 .7deg, transparent .7deg 5deg);
+  background: repeating-conic-gradient(from 0deg, rgba(120,80,0,.06) 0 .7deg, transparent .7deg 5deg);
   -webkit-mask: radial-gradient(circle, transparent 0 380px, #000 560px); mask: radial-gradient(circle, transparent 0 380px, #000 560px); }
 .drop .ttl { position: absolute; top: 40px; left: 60px; font-size: 64px; font-weight: 800; color: #1d1d1d; transform: rotate(-3deg);
   -webkit-text-stroke: 0; text-shadow: 4px 4px 0 #fff, -4px 4px 0 #fff, 4px -4px 0 #fff, -4px -4px 0 #fff, 0 8px 0 rgba(0,0,0,.2); }
 .drop .ttl .th { font-family: var(--th); font-weight: 700; color: #e63946; }
 .drop .num { position: absolute; top: 52px; right: 70px; font-size: 54px; font-weight: 800; color: #1d1d1d; }
-.drop .cd { position: absolute; left: 50%; top: 280px; width: 520px; height: 420px; margin-left: -260px; border-radius: 50%; background: #fff; border: 8px solid #1d1d1d;
+.drop .cd { position: absolute; left: 50%; top: 280px; width: 420px; height: 420px; margin-left: -210px; border-radius: 50%; background: #fff; border: 5px solid #d9c590;
   display: flex; align-items: center; justify-content: center; font-size: 200px; font-weight: 800; color: #1d1d1d; }
-.drop .floor { position: absolute; left: 380px; right: 380px; top: 760px; height: 18px; border-radius: 9px; background: #1d1d1d; }
-.drop .pc { position: absolute; font-family: var(--th); font-weight: 700; font-size: 280px; line-height: 1.25; padding: 0 34px; border-radius: 30px; background: #fff; border: 8px solid #1d1d1d; box-shadow: 10px 12px 0 #1d1d1d; transform: translateX(-50%); }
+.drop .floor { position: absolute; left: 420px; right: 420px; top: 760px; height: 10px; border-radius: 6px; background: #d9c590; }
+.drop .pc { position: absolute; font-family: var(--th); font-weight: 700; font-size: 280px; line-height: 1.25; padding: 0 34px; border-radius: 30px; background: #fff; border: 5px solid #d9c590; box-shadow: 0 10px 24px rgba(120,80,0,.15); transform: translateX(-50%); }
 .drop .pc.c { color: #1d3557; } .drop .pc.v { color: #e63946; }
 .drop .syl { position: absolute; left: 0; right: 0; top: 210px; text-align: center; font-family: var(--th); font-weight: 700; font-size: 450px; line-height: 1.25; display: grid; justify-content: center; transform-origin: 50% 90%; }
 .drop .syl span { grid-area: 1 / 1; }
-.drop .syl .lv { color: #e63946; text-shadow: 8px 8px 0 #fff, -6px -6px 0 #fff, 8px -6px 0 #fff, -6px 8px 0 #fff, 14px 16px 0 #1d1d1d; }
+.drop .syl .lv { color: #e63946; text-shadow: 6px 8px 0 rgba(120,80,0,.15); }
 .drop .syl .lc { color: transparent; } .drop .syl .lc b { color: #1d3557; font-weight: 700; } .drop .syl .lc i { font-style: normal; color: transparent; }
 .drop .rd { position: absolute; left: 0; right: 0; top: 800px; text-align: center; font-family: "Sarabun", var(--jp); font-weight: 500; font-size: 90px; color: #1d1d1d; }
 .drop .stars { position: absolute; left: 0; right: 0; top: 925px; display: flex; justify-content: center; gap: 30px; font-size: 64px; color: rgba(0,0,0,.2); }
@@ -288,22 +288,21 @@ function drawDrop(s, r, t) {
   DR.style.display = "block";
   const bt = (t - R.t0) / B, ph = bt - Math.floor(bt), pulse = Math.exp(-ph * 6);
   let k = its.findIndex((x, j) => t >= x.T && (j === its.length - 1 || t < its[j + 1].T));
-  dq(".lines").style.transform = `rotate(${Math.floor(bt) * 7}deg) scale(${1 + .03 * pulse})`;
+  dq(".lines").style.transform = "";
   if (dropKey !== s.ch) { dq(".ttl").innerHTML = `合体ドロップ！ <span class="th">${esc(s.ch)}</span> ＋ 母音`; dropKey = s.ch; }
   const show = (sel, v) => (dq(sel).style.opacity = v);
   const last = its[its.length - 1], endT = last.T + 8 * B;
-  ["s1", "s2", "s3"].forEach((x) => show("." + x, 0)); show(".burst", 0);
+  ["s1", "s2", "s3"].forEach((x) => show("." + x, 0)); show(".burst", 0);   // 文字に集中できるよう「ドン！」は出さない
   let shake = 0;
   if (k < 0) {
     const n = Math.floor(bt);
     ["pc.c", "pc.v", "syl", "rd", "stars", "floor"].forEach((x) => show("." + x, 0));
     show(".cd", 1); dq(".cd").textContent = ["よーい", "3", "2", "1"][Math.min(3, n)];
     dq(".cd").style.fontSize = n === 0 ? "120px" : "220px";
-    dq(".cd").style.transform = `scale(${1 + .2 * pulse}) rotate(${n % 2 ? 4 : -4}deg)`; dq(".num").textContent = "";
+    dq(".cd").style.transform = `scale(${1 + .05 * pulse})`; dq(".num").textContent = "";
   } else if (t >= endT) {
     ["pc.c", "pc.v", "syl", "rd", "stars", "floor"].forEach((x) => show("." + x, 0));
-    show(".cd", 1); dq(".cd").textContent = "やったね！"; dq(".cd").style.fontSize = "80px";
-    dq(".cd").style.transform = `scale(${.5 + .5 * eo((t - endT) / .25)}) rotate(-5deg)`;
+    show(".cd", 0);
     dq(".num").textContent = `${its.length} / ${its.length}`;
   } else {
     show(".cd", 0); show(".floor", 1);
@@ -319,8 +318,8 @@ function drawDrop(s, r, t) {
     if (u < 1) {          // 子音は床の上、母音が上から落ちてくる
       pc.style.left = "760px"; pc.style.top = "370px"; show(".pc.c", 1);
       const g = cl(u / .95), y = -520 + (370 + 520) * g * g;
-      pv.style.left = "1130px"; pv.style.top = `${y}px`; pv.style.transform = `translateX(-50%) rotate(${(1 - g) * 18}deg)`; show(".pc.v", 1);
-      pc.style.transform = `translateX(-50%) scaleY(${1 - .06 * Math.sin(u * 20) * (1 - g)})`;
+      pv.style.left = "1130px"; pv.style.top = `${y}px`; pv.style.transform = `translateX(-50%) rotate(${(1 - g) * 5}deg)`; show(".pc.v", 1);
+      pc.style.transform = "translateX(-50%)";
       show(".syl", 0); show(".rd", 0); show(".stars", 1);
       [...DR.querySelectorAll(".stars b")].forEach((d) => d.classList.remove("on"));
     } else {
@@ -328,15 +327,12 @@ function drawDrop(s, r, t) {
       const reps = it.reps.filter((x) => t >= x - .002), n = Math.max(1, reps.length), since = Math.max(0, t - it.reps[n - 1]);
       const exit = cl((u - 7) / 1);
       // ドン！でつぶれて → びよーんと戻る
-      const sq = Math.exp(-since * 9) * Math.cos(since * 30);
-      dq(".syl").style.transform = `translateY(${-exit * 700}px) scale(${1 + .25 * sq}, ${1 - .25 * sq})`;
-      show(".syl", 1); dq(".rd").style.opacity = 1 - exit;
+      const sq = Math.exp(-since * 10) * Math.cos(since * 26);
+      dq(".syl").style.transform = `translateY(${-exit * 40}px) scale(${1 + .06 * sq}, ${1 - .06 * sq})`;
+      dq(".syl").style.opacity = 1 - exit; dq(".rd").style.opacity = 1 - exit;
       [...DR.querySelectorAll(".stars b")].forEach((d, j) => d.classList.toggle("on", j < n));
-      const sf = dq(".s" + n), pos = [[180, 260, -12], [1380, 230, 10], [1230, 600, -8]][n - 1];
-      sf.style.left = `${pos[0]}px`; sf.style.top = `${pos[1]}px`;
-      sf.style.opacity = cl(1 - (since - .45) / .2); sf.style.transform = `rotate(${pos[2]}deg) scale(${.4 + .6 * eo(since / .12)})`;
-      const b = dq(".burst"); b.style.opacity = Math.exp(-since * 5) * .9; b.style.transform = `scale(${.6 + .6 * eo(since / .3)}) rotate(${n * 20}deg)`;
-      shake = (n === 1 ? 22 : 14) * Math.exp(-since * 16);
+      const b = dq(".burst"); b.style.opacity = Math.exp(-since * 6) * .45; b.style.transform = `scale(${.6 + .6 * eo(since / .3)}) rotate(${n * 20}deg)`;
+      shake = 0;
     }
   }
   DR.style.transform = `translate(0px, ${Math.sin(t * 90) * shake}px)`;
