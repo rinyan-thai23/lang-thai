@@ -75,6 +75,15 @@ BEAT = 60 / BPM
 VOWEL_RD = {"Xา": "aa", "Xี": "ii", "Xู": "uu", "เX": "ee", "แX": "ɛɛ", "โX": "oo", "ไX": "ai", "Xำ": "am"}
 
 
+SPEED, GAP = 1.0, 0.35
+
+
+def tempo(x: np.ndarray, f: float) -> np.ndarray:
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"atempo={f:.3f}",
+                          "-f", "f32le", "-"], input=x.astype(np.float32).tobytes(), capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.float32)
+
+
 def fit(x: np.ndarray, maxs: float) -> np.ndarray:
     """長い音は速めて maxs 秒に入れる（ピッチはそのまま）"""
     d = len(x) / SR
@@ -131,7 +140,9 @@ def credits() -> float:
 
 
 def main(name: str) -> None:
+    global SPEED, GAP
     S = json.loads((HERE / f"{name}.json").read_text(encoding="utf-8"))
+    SPEED, GAP = S.get("speed", 1.0), S.get("gap", 0.35)
     amap = {k: AUD / v.replace("../audio/", "") for k, v in B.amap_all().items()}
     lex = {l[0]: l for l in LETTERS}
     freq = {c: p for c, p, _ in FREQ}
@@ -149,7 +160,8 @@ def main(name: str) -> None:
     clips, t = [], 0.0
     beats = []          # (時刻, 種類) ラッシュのビート
     scenes, chapters = [], []
-    meter = 0.0
+    base = S.get("base", [])
+    meter = sum(freq[c] for c in base)
     for sc in S["scenes"]:
         s0 = t
         t += 0.6                                   # 場面の切り替え
@@ -159,7 +171,9 @@ def main(name: str) -> None:
             e["t0"] = round(t, 3)
             if "say" in st:
                 x = trim(decode(narr(st["say"])))
-                clips.append((t, x)); t += len(x) / SR + 0.35
+                if SPEED != 1:
+                    x = tempo(x, SPEED)
+                clips.append((t, x)); t += len(x) / SR + GAP
             elif "name" in st:
                 x = trim(decode(amap[namekey[st["name"]]]))
                 t += 0.15; clips.append((t, x)); t += len(x) / SR + 0.7
@@ -178,6 +192,9 @@ def main(name: str) -> None:
             steps.append(e)
         t += 0.5
         o = {"k": sc["k"], "t0": round(s0, 3), "t1": round(t, 3), "steps": steps}
+        for key in ("title", "bars", "nexttitle"):
+            if key in sc:
+                o[key] = sc[key]
         for key in ("a", "b"):
             if key in sc:
                 l = lex[sc[key]]
@@ -188,9 +205,9 @@ def main(name: str) -> None:
                       "note": l[7], "tip": sc.get("tip", ""), "pct": freq[l[0]], "from": round(meter, 2)})
             meter += freq[l[0]]
             o["to"] = round(meter, 2)
-            chapters.append((s0, f"{len([c for c in chapters if c[2] == 'letter']) + 1}字目 {l[0]}（{namekey[l[0]]}＝{l[5]}）", "letter"))
+            chapters.append((s0, f"{len([c for c in chapters if c[2] == 'letter']) + 1 + len(base)}字目 {l[0]}（{namekey[l[0]]}＝{l[5]}）", "letter"))
         else:
-            chapters.append((s0, {"open": "オープニング：6字で46%", "words": "6字だけで読める単語", "pair": "似てる字バトル",
+            chapters.append((s0, sc.get("chap") or {"open": "オープニング：6字で46%", "words": "6字だけで読める単語", "pair": "似てる字バトル",
                                   "quiz": "読めるかなクイズ", "end": "まとめ・次の動画"}[sc["k"]], sc["k"]))
         scenes.append(o)
     total = round(t + 0.5, 3)
@@ -210,8 +227,8 @@ def main(name: str) -> None:
                     str(VID / "build" / f"audio_{name}.wav")], input=buf.tobytes(), check=True)
 
     allc = [c for c, _, _ in FREQ]
-    data = {"total": total, "name": name, "title": S["title"], "letters": S["letters"], "all": allc,
-            "sum": round(sum(freq[c] for c in S["letters"]), 1), "scenes": scenes}
+    data = {"total": total, "name": name, "title": S["title"], "letters": S["letters"], "base": base, "all": allc,
+            "rushstyle": S.get("rushstyle", "neon"), "sum": round(sum(freq[c] for c in S["letters"] + base), 1), "scenes": scenes}
     (VID / f"data_{name}.js").write_text("window.VIDEO = " + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
     seen, lines = set(), []
     for s0, label, k in chapters:
