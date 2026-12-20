@@ -107,18 +107,19 @@ def rush(t, ch, pats, amap, clips, beats, style="neon"):
         s = B.syl(ch, p)
         x = fit(trim(decode(amap[s])), 2 * BEAT - 0.06)
         T = t
-        reps = [T + BEAT, T + 3 * BEAT, T + 5 * BEAT]
+        # drop: 母音カードを上で見せてから落とす → 着地は2拍目、9拍で1組
+        reps = [T + 2 * BEAT, T + 4 * BEAT, T + 6 * BEAT] if style == "drop" else [T + BEAT, T + 3 * BEAT, T + 5 * BEAT]
         for r in reps:
             clips.append((r, x))
         if style == "drop":         # ビートなし。落ちる音 → 着地のポン → キラン
-            beats += [(T + .15 * BEAT, "whoosh"), (reps[0] - .02, "pon"), (reps[1] - .02, "kira"), (reps[2] - .02, "kira2")]
+            beats += [(T + 1.35 * BEAT, "whoosh"), (reps[0] - .02, "pon"), (reps[1] - .02, "kira"), (reps[2] - .02, "kira2")]
         else:
             for i in range(8):
                 beats.append((T + i * BEAT, "smash" if i == 1 else "kick"))
                 beats.append((T + (i + .5) * BEAT, "hat"))
         out.append({"c": ch, "v": p.replace("X", "◌"), "s": s, "rd": B.rom(l[2], VOWEL_RD[p], B.base_tone(l[1], True)),
                     "T": round(T, 3), "reps": [round(r, 3) for r in reps]})
-        t += 8 * BEAT
+        t += (9 if style == "drop" else 8) * BEAT
     if style != "drop":
         beats.append((t, "smash"))
     t += 2 * BEAT
