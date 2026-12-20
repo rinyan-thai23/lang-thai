@@ -2,7 +2,7 @@
 変わったファイルだけ上げ、消えたファイルは消す。認証はプロキシが付けるので鍵はいらない。
 使い方: python3 site/build_cloudflare.py && python3 site/sync_r2.py
 """
-import hashlib, json, mimetypes, os, sys, urllib.parse, urllib.request
+import hashlib, json, time, mimetypes, os, sys, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -18,13 +18,13 @@ TYPES = {".webmanifest": "application/manifest+json", ".js": "text/javascript; c
 def call(method, url, data=None, ctype=None):
     req = urllib.request.Request(url, data=data, method=method, headers={"Authorization": "Bearer dummy"})
     if ctype: req.add_header("Content-Type", ctype)
-    for i in range(5):
+    for i in range(8):
         try:
             with urllib.request.urlopen(req, timeout=300) as r:
                 return json.load(r)
         except Exception as e:
-            if i == 4: raise
-            print("retry", url, e, file=sys.stderr)
+            if i == 7: raise
+            time.sleep(min(60, 5 * 2 ** i))  # API は5分に1200回まで。429 が出たら待つ
 
 def remote():
     out, cursor = {}, None
@@ -50,7 +50,7 @@ def main():
         ctype = TYPES.get(p.suffix) or mimetypes.guess_type(p.name)[0] or "application/octet-stream"
         call("PUT", f"{API}/{urllib.parse.quote(k)}", p.read_bytes(), ctype)
     def rm(k): call("DELETE", f"{API}/{urllib.parse.quote(k)}")
-    with ThreadPoolExecutor(12) as ex:
+    with ThreadPoolExecutor(4) as ex:
         for i, _ in enumerate(ex.map(up, todo), 1):
             if i % 500 == 0: print(i, "/", len(todo), flush=True)
         list(ex.map(rm, gone))
