@@ -95,10 +95,32 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #6b4a2
 .byebox { position: absolute; top: 640px; left: 0; right: 0; text-align: center; }
 .byebox .a { font-size: 54px; color: var(--yel); }
 .byebox .b { font-size: 40px; margin-top: 16px; color: rgba(244,241,230,.8); }
+/* 合体ラッシュ（ここだけテンポも色も変える） */
+.rush { position: absolute; inset: 0; overflow: hidden; display: none; background: radial-gradient(circle at 50% 50%, #3a1580 0%, #160a33 70%); font-family: var(--jp); }
+.rush .rays { position: absolute; left: 50%; top: 52%; width: 2600px; height: 2600px; margin: -1300px 0 0 -1300px;
+  background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.07) 0 8deg, transparent 8deg 20deg); }
+.rush .stripe { position: absolute; left: -400px; right: -400px; height: 120px; background: repeating-linear-gradient(90deg, var(--acc) 0 60px, transparent 60px 120px); opacity: .35; }
+.rush .stripe.a { top: 0; } .rush .stripe.b { bottom: 0; }
+.rush .ttl { position: absolute; top: 150px; left: 70px; font-size: 60px; font-weight: 800; color: var(--acc); text-shadow: 0 0 18px var(--acc); letter-spacing: .04em; }
+.rush .ttl .th { font-family: var(--th); font-weight: 700; color: #fff; }
+.rush .num { position: absolute; top: 158px; right: 80px; font-size: 52px; font-weight: 800; color: #fff; opacity: .85; }
+.rush .cd { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-size: 300px; font-weight: 800; color: #fff; text-shadow: 0 0 40px var(--acc); }
+.rush .pc { position: absolute; top: 330px; font-family: var(--th); font-weight: 700; font-size: 300px; line-height: 1.25; padding: 0 40px; border-radius: 40px; background: rgba(255,255,255,.08); border: 6px solid currentColor; }
+.rush .pc.c { color: #ffe14d; } .rush .pc.v { color: #3ef0ff; }
+.rush .syl { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-family: var(--th); font-weight: 700; font-size: 440px; line-height: 1.25; display: grid; justify-content: center; }
+.rush .syl span { grid-area: 1 / 1; }
+.rush .syl .lv { color: #3ef0ff; text-shadow: 0 0 30px rgba(62,240,255,.6); } .rush .syl .lc { color: transparent; } .rush .syl .lc b { color: #ffe14d; font-weight: 700; } .rush .syl .lc i { font-style: normal; color: transparent; }
+.rush .rd { position: absolute; left: 0; right: 0; top: 800px; text-align: center; font-family: "Sarabun", var(--jp); font-weight: 500; font-size: 92px; color: #fff; }
+.rush .dots { position: absolute; left: 0; right: 0; top: 925px; display: flex; justify-content: center; gap: 40px; }
+.rush .dots i { width: 46px; height: 46px; border-radius: 50%; border: 5px solid rgba(255,255,255,.5); }
+.rush .dots i.on { background: var(--acc); border-color: var(--acc); box-shadow: 0 0 24px var(--acc); }
+.rush .flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+.rush .nice { position: absolute; left: 0; right: 0; top: 380px; text-align: center; font-size: 220px; font-weight: 800; color: var(--acc); text-shadow: 0 0 40px var(--acc); }
 </style></head>
 <body>
 <div class="board">
   <div class="L" id="root"></div>
+  <div class="rush" id="rush"><div class="rays"></div><div class="stripe a"></div><div class="stripe b"></div><div class="ttl"></div><div class="num"></div><div class="cd"></div><span class="pc c"></span><span class="pc v"></span><div class="syl"></div><div class="rd"></div><div class="dots"><i></i><i></i><i></i></div><div class="nice">NICE!</div><div class="flash"></div></div>
   <div class="meter" id="meter"><span class="lb">出てくる子音のうち</span><div class="tr"><div class="fl" id="mfl"></div><div class="goal" id="goal"><span>6字</span></div></div><span class="v" id="mv">0%</span></div>
   <div class="sub" id="sub"></div>
 </div>
@@ -161,7 +183,79 @@ function build(i) {
   }
 }
 
+
+// ── 合体ラッシュ ──
+const RU = document.getElementById("rush"), rq = (x) => RU.querySelector(x);
+const ACC = ["#ff3fa4", "#3ef0ff", "#ffe14d", "#7dff6a"];
+const MARKS = /[ัิ-ฺ็-๎]/g;
+let rushKey = "";
+function rushAt(t) {
+  for (const s of V.scenes) { if (s.k !== "letter") continue; const r = s.steps.find((x) => x.rush); if (r && t >= r.rush.t0 && t < r.rush.end) return [s, r]; }
+  return null;
+}
+function drawRush(s, r, t) {
+  const R = r.rush, B = r.beat, its = R.items;
+  RU.style.display = "block";
+  const bt = (t - R.t0) / B, beatPhase = bt - Math.floor(bt);
+  const pulse = Math.exp(-beatPhase * 5);
+  let k = its.findIndex((x, j) => t >= x.T && (j === its.length - 1 || t < its[j + 1].T));
+  const acc = ACC[(k < 0 ? 0 : k) % ACC.length];
+  RU.style.setProperty("--acc", acc);
+  rq(".rays").style.transform = `rotate(${t * 40}deg) scale(${1 + .06 * pulse})`;
+  rq(".stripe.a").style.transform = `translateX(${(t * 300) % 120}px)`; rq(".stripe.b").style.transform = `translateX(${-(t * 300) % 120}px)`;
+  const key = s.ch;
+  if (rushKey !== key) { rq(".ttl").innerHTML = `合体ラッシュ！ <span class="th">${esc(s.ch)}</span> × 母音`; rushKey = key; }
+  const last = its[its.length - 1], endItems = last.T + 8 * B;
+  const show = (sel, v) => (rq(sel).style.opacity = v);
+  show(".nice", 0); show(".cd", 0);
+  let flash = 0, shake = 0;
+  if (k < 0) {                                   // カウント 4拍
+    const n = Math.floor(bt);
+    show(".cd", 1); rq(".cd").textContent = ["READY", "3", "2", "1"][Math.min(3, n)];
+    rq(".cd").style.fontSize = n === 0 ? "200px" : "300px";
+    rq(".cd").style.transform = `scale(${1 + .35 * pulse})`;
+    ["pc.c", "pc.v", "syl", "rd", "dots"].forEach((x) => show("." + x, 0)); rq(".num").textContent = "";
+  } else if (t >= endItems) {                    // しめ
+    ["pc.c", "pc.v", "syl", "rd", "dots"].forEach((x) => show("." + x, 0));
+    show(".nice", 1); rq(".num").textContent = `${its.length} / ${its.length}`; rq(".nice").style.transform = `scale(${.6 + .4 * eo((t - endItems) / .25)}) rotate(-4deg)`;
+    flash = .6 * Math.exp(-(t - endItems) * 8);
+  } else {
+    const it = its[k], u = (t - it.T) / B;      // 0〜8拍
+    rq(".num").textContent = `${k + 1} / ${its.length}`;
+    if (rq(".syl").dataset.s !== it.s) {
+      rq(".syl").dataset.s = it.s;
+      const top = [...it.s.replace(MARKS, "")].map((ch) => (ch === it.c ? `<b>${esc(ch)}</b>` : `<i>${esc(ch)}</i>`)).join("");
+      rq(".syl").innerHTML = `<span class="lv">${esc(it.s)}</span><span class="lc">${top}</span>`;
+      rq(".pc.c").textContent = it.c; rq(".pc.v").textContent = it.v; rq(".rd").textContent = it.rd;
+    }
+    const pc = rq(".pc.c"), pv = rq(".pc.v");
+    if (u < 1) {                                  // 左右から飛んでくる
+      const e = eo(u / .7), g = cl((u - .7) / .3);   // さっと出てきて、最後にぶつかる
+      pc.style.left = `${-300 + (700 + 300) * e + 120 * g}px`; pv.style.left = `${2200 - (2200 - 1180) * e - 120 * g}px`;
+      pc.style.transform = `translateX(-50%) rotate(${(1 - e) * -25}deg)`; pv.style.transform = `translateX(-50%) rotate(${(1 - e) * 25}deg)`;
+      show(".pc.c", 1); show(".pc.v", 1); show(".syl", 0); show(".rd", 0);
+    } else {
+      show(".pc.c", 0); show(".pc.v", 0);
+      const reps = it.reps.filter((x) => t >= x), lr = reps[reps.length - 1];
+      const since = t - lr;
+      const exit = cl((u - 7) / 1);
+      rq(".syl").style.opacity = 1 - exit; rq(".rd").style.opacity = 1 - exit;
+      const pop = reps.length === 1 ? 1.7 - .7 * eo(since / .22) : 1.25 - .25 * eo(since / .2);
+      rq(".syl").style.transform = `scale(${pop * (1 - .4 * exit)}) rotate(${reps.length === 2 ? -3 : reps.length === 3 ? 3 : 0}deg)`;
+      flash = (reps.length === 1 ? .75 : .35) * Math.exp(-since * 12);
+      shake = (reps.length === 1 ? 26 : 12) * Math.exp(-since * 14);
+      rq(".dots").style.opacity = 1;
+      [...RU.querySelectorAll(".dots i")].forEach((d, j) => d.classList.toggle("on", j < reps.length));
+    }
+  }
+  rq(".flash").style.opacity = flash;
+  const sx = Math.sin(t * 97) * shake, sy = Math.cos(t * 83) * shake;
+  RU.style.transform = `translate(${sx}px, ${sy}px)`;
+}
 window.seek = (t) => {
+  const rr = rushAt(t);
+  if (rr) { drawRush(rr[0], rr[1], t); sub.style.opacity = 0; meterEl.style.opacity = 0; return; }
+  RU.style.display = "none";
   let i = V.scenes.findIndex((s) => t < s.t1); if (i < 0) i = V.scenes.length - 1;
   if (i !== cur) { build(i); cur = i; }
   const s = V.scenes[i], k = stepAt(s, t), st = s.steps[k] || null, u = t - s.t0;

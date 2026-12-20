@@ -70,6 +70,62 @@ def narr(text: str) -> Path:
     return f
 
 
+BPM = 126
+BEAT = 60 / BPM
+VOWEL_RD = {"Xา": "aa", "Xี": "ii", "Xู": "uu", "เX": "ee", "แX": "ɛɛ", "โX": "oo", "ไX": "ai", "Xำ": "am"}
+
+
+def fit(x: np.ndarray, maxs: float) -> np.ndarray:
+    """長い音は速めて maxs 秒に入れる（ピッチはそのまま）"""
+    d = len(x) / SR
+    if d <= maxs:
+        return x
+    f = min(2.0, d / maxs)
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"atempo={f:.3f}",
+                          "-f", "f32le", "-"], input=x.astype(np.float32).tobytes(), capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.float32)
+
+
+def rush(t, ch, pats, amap, clips, beats):
+    """合体ラッシュ: 4拍のカウント → 1つの組み合わせ＝8拍（1拍目でガシャン合体＋1回目、3拍目・5拍目で2・3回目）→ 2拍でしめ"""
+    l = next(x for x in LETTERS if x[0] == ch)
+    t0 = t
+    for i in range(4):
+        beats.append((t + i * BEAT, "count"))
+    t += 4 * BEAT
+    out = []
+    for p in pats:
+        s = B.syl(ch, p)
+        x = fit(trim(decode(amap[s])), 2 * BEAT - 0.06)
+        T = t
+        reps = [T + BEAT, T + 3 * BEAT, T + 5 * BEAT]
+        for r in reps:
+            clips.append((r, x))
+        for i in range(8):
+            beats.append((T + i * BEAT, "smash" if i == 1 else "kick"))
+            beats.append((T + (i + .5) * BEAT, "hat"))
+        out.append({"c": ch, "v": p.replace("X", "◌"), "s": s, "rd": B.rom(l[2], VOWEL_RD[p], B.base_tone(l[1], True)),
+                    "T": round(T, 3), "reps": [round(r, 3) for r in reps]})
+        t += 8 * BEAT
+    beats.append((t, "smash"))
+    t += 2 * BEAT
+    return t, {"t0": round(t0, 3), "items": out, "end": round(t, 3)}
+
+
+def drums():
+    n = lambda s: int(s * SR)
+    tt = np.arange(n(.35)) / SR
+    kick = np.sin(2 * np.pi * (50 + 110 * np.exp(-tt * 28)) * tt) * np.exp(-tt * 9)
+    rng = np.random.default_rng(1)
+    th = np.arange(n(.05)) / SR
+    hat = np.diff(rng.standard_normal(n(.05) + 1)) * np.exp(-th * 90) * .5
+    tc = np.arange(n(.4)) / SR
+    crash = np.diff(rng.standard_normal(n(.4) + 1)) * np.exp(-tc * 9) * .5
+    tk = np.arange(n(.12)) / SR
+    tick = np.sin(2 * np.pi * 1320 * tk) * np.exp(-tk * 30)
+    return {"kick": [(kick, .32)], "hat": [(hat, .07)], "smash": [(kick, .4), (crash, .14)], "count": [(tick, .25), (kick, .2)]}
+
+
 def credits() -> float:
     return float(requests.get(f"{API}/credits", headers=H, timeout=30).json()["data"]["total_usage"])
 
@@ -91,6 +147,7 @@ def main(name: str) -> None:
     cost = credits() - c0
 
     clips, t = [], 0.0
+    beats = []          # (時刻, 種類) ラッシュのビート
     scenes, chapters = [], []
     meter = 0.0
     for sc in S["scenes"]:
@@ -110,6 +167,9 @@ def main(name: str) -> None:
                 x = trim(decode(amap[st["th"]]))
                 e["rd"] = B.roman.word(st["th"])
                 t += 0.25; clips.append((t, x)); e["ta"] = round(t, 3); t += len(x) / SR + 1.0
+            elif "rush" in st:
+                t, e["rush"] = rush(t, sc["ch"], st["rush"], amap, clips, beats)
+                e["beat"] = BEAT
             elif "count" in st:
                 t += st["count"]
             elif "q" in st:
@@ -139,6 +199,11 @@ def main(name: str) -> None:
     for st, x in clips:
         i = int(st * SR)
         buf[i:i + len(x)] += x[: len(buf) - i]
+    kit = drums()
+    for bt, kind in beats:
+        i = int(bt * SR)
+        for x, g in kit[kind]:
+            buf[i:i + len(x)] += g * x[: len(buf) - i]
     buf = buf / max(1.0, float(np.abs(buf).max())) * 0.97
     (VID / "build").mkdir(exist_ok=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-t", str(total),
