@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>タイ文字 Shorts</title>
+<!-- 003 タイ文字の Shorts（縦 1080x1920）。window.seek(t) で t 秒の画面を描く（t だけで決まる）。 -->
+<link rel="stylesheet" href="node_modules/@fontsource/sarabun/thai-600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/sarabun/thai-700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/m-plus-rounded-1c/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/m-plus-rounded-1c/800.css">
+<style>
+:root { --bg: #f6f1e7; --ink: #2b2b33; --sub: #8a8578; --gold: #c28a2a; --blue: #3d5bdb; --pink: #e64980; --gray: #a7a39a; --card: #fffdf8;
+  --th: "Sarabun", sans-serif; --jp: "M PLUS Rounded 1c", sans-serif; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--jp); }
+.L { position: absolute; inset: 0; }
+/* 上の帯 */
+.top { position: absolute; top: 120px; left: 0; right: 0; display: flex; justify-content: center; gap: 22px; align-items: center; font-size: 46px; font-weight: 800; }
+.pill { background: var(--ink); color: #fff; border-radius: 99px; padding: 10px 34px; }
+.top .nm { font-family: var(--th); font-weight: 700; color: var(--gold); font-size: 58px; }
+.top .nmj { color: var(--sub); font-weight: 500; font-size: 40px; }
+.lab { position: absolute; top: 300px; left: 0; right: 0; text-align: center; font-size: 60px; font-weight: 800; color: var(--gold); letter-spacing: .06em; }
+.bar { position: absolute; top: 400px; left: 190px; right: 190px; height: 14px; border-radius: 9px; background: #e6dfd0; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--gold); border-radius: 9px; }
+.cnt { position: absolute; top: 428px; left: 0; right: 0; text-align: center; font-size: 36px; color: var(--sub); }
+/* 合体ステージ */
+.st { position: absolute; left: 0; right: 0; top: 560px; height: 620px; }
+.pc, .s, .cards { position: absolute; left: 50%; top: 50%; white-space: nowrap; line-height: 1.3; font-family: var(--th); }
+.pc { font-size: 250px; padding: 0 .12em; border-radius: .16em; background: var(--card); box-shadow: 0 8px 30px rgba(80, 60, 20, .08); }
+.pc.c { color: var(--gold); font-weight: 700; } .pc.v { color: var(--blue); font-weight: 600; } .pc.v.tone { color: var(--pink); }
+.op { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 90px; color: var(--sub); }
+.s { font-size: 430px; font-weight: 700; display: grid; } .s .l { grid-area: 1 / 1; }
+.s .t { color: var(--pink); } .s .v, .s .vv { color: var(--blue); } .s .c { color: var(--gold); } .s .x { color: transparent; } .s .g { color: var(--gray); } .s .r { color: #0ca678; }
+.cards { display: flex; align-items: center; gap: .14em; font-size: 210px; font-weight: 600; }
+.cards b { font-weight: 600; padding: 0 .1em; border-radius: .16em; background: var(--card); box-shadow: 0 8px 30px rgba(80, 60, 20, .08); }
+.cards i { font-style: normal; font-size: .38em; color: var(--sub); }
+.cards .kc { color: var(--gold); font-weight: 700; } .cards .kv { color: var(--blue); } .cards .kt { color: var(--pink); } .cards .kx { color: var(--gray); }
+.rd { position: absolute; top: 1210px; left: 0; right: 0; text-align: center; font-size: 110px; color: var(--blue); font-weight: 500; letter-spacing: .03em; }
+.rd small { font-size: .55em; color: var(--sub); margin-left: .5em; }
+.ja { position: absolute; top: 1370px; left: 60px; right: 60px; text-align: center; font-size: 92px; font-weight: 800; }
+/* 色の凡例 */
+.key { position: absolute; top: 1560px; left: 0; right: 0; display: flex; justify-content: center; gap: 36px; font-size: 38px; color: var(--sub); }
+.key b { font-weight: 800; } .kc2 { color: var(--gold); } .kv2 { color: var(--blue); } .kt2 { color: var(--pink); }
+.brand { position: absolute; top: 1660px; left: 0; right: 0; text-align: center; font-size: 34px; color: var(--sub); letter-spacing: .1em; }
+/* フック・区切り・おわり */
+.big { position: absolute; left: 0; right: 0; text-align: center; }
+.hk1 { top: 300px; font-size: 64px; font-weight: 800; }
+.hkc { top: 420px; font-family: var(--th); font-weight: 700; font-size: 620px; line-height: 1.2; color: var(--gold); }
+.hk2 { top: 1240px; font-family: var(--th); font-weight: 700; font-size: 120px; }
+.hk3 { top: 1410px; font-size: 64px; color: var(--sub); font-weight: 500; }
+.hk4 { top: 1520px; font-size: 64px; font-weight: 800; }
+.hk4 em, .wt2 em { font-style: normal; color: var(--blue); }
+.wt1 { top: 700px; font-size: 150px; }
+.wt2 { top: 900px; font-size: 88px; font-weight: 800; line-height: 1.45; }
+.en1 { top: 360px; font-size: 70px; font-weight: 800; }
+.en2 { top: 520px; font-size: 64px; color: var(--sub); }
+.en3 { top: 640px; font-family: var(--th); font-weight: 700; font-size: 460px; line-height: 1.2; color: var(--gold); }
+.en4 { top: 1250px; font-family: var(--th); font-size: 100px; font-weight: 700; }
+.en4 span { font-family: var(--jp); font-size: .6em; color: var(--sub); font-weight: 500; }
+.desc .rd { top: 1280px; } .desc .ja { top: 1430px; }
+.desc .hkc { font-size: 480px; top: 400px; } .desc .en3 { font-size: 380px; }
+.en5 { top: 1440px; font-size: 56px; font-weight: 800; }
+.tf { font-family: var(--th); font-weight: 700; font-size: 1.4em; line-height: 1; }
+</style></head>
+<body>
+<div class="L" id="root"></div>
+<script>document.write('<script src="data_' + (new URLSearchParams(location.search).get("d") || "L01") + '.js"><\/script>');</script>
+<script>
+"use strict";
+const V = window.VIDEO, root = document.getElementById("root");
+const esc = (t) => String(t).replace(/[&<>]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[m]);
+const cl = (x) => Math.max(0, Math.min(1, x));
+const eo = (x) => 1 - Math.pow(1 - cl(x), 3);       // ease-out
+const TONE = /[่-๋]/, CONS = /[ก-ฮ]/, MARKS = /[ัิ-ฺ็-๎]/g;
+// 色分け（letters.js と同じ3枚重ね）: 下=声調ピンク / 中=母音 藍 / 上=子音だけ金
+function colorize(syl, cons) {
+  const top = [...syl.replace(MARKS, "")].map((ch) => `<span class="${ch === cons ? "c" : "x"}">${esc(ch)}</span>`).join("");
+  return `<span class="l t">${esc(syl)}</span><span class="l v">${esc(syl.replace(/[่-๋]/g, ""))}</span><span class="l">${top}</span>`;
+}
+function colorMask(w, mask) {
+  const cs = [...w], ms = [...mask];
+  const pick = (f) => cs.filter((ch, j) => f(ch, ms[j])).join("");
+  const top = cs.map((ch, j) => (/[ัิ-ฺ็-๎]/.test(ch) ? "" : `<span class="${{ c: "c", v: "vv", x: "g", r: "r" }[ms[j]] || "x"}">${esc(ch)}</span>`)).join("");
+  return `<span class="l g">${esc(w)}</span><span class="l t">${esc(pick((ch) => ch !== "์"))}</span>` +
+    `<span class="l v">${esc(pick((ch) => ch !== "์" && !TONE.test(ch)))}</span><span class="l">${top}</span>`;
+}
+const topBar = `<div class="top"><span class="pill">タイ文字 ${V.no}/${V.of}</span><span class="nm">${esc(V.ch)} ${esc(V.ch)}อ ${esc(V.name)}</span><span class="nmj">（${esc(V.name_ja)}）</span></div>`;
+const brand = `<div class="brand">サッと言えるタイ語</div>`;
+const legend = `<div class="key"><span><b class="kc2">■</b> 子音</span><span><b class="kv2">■</b> 母音</span><span><b class="kt2">■</b> 声調記号</span></div>`;
+
+let cur = -1, els = {};
+function build(k) {
+  const it = V.items[k];
+  els = {};
+  const D = /[ญฐฎฏ]/;   // 下に長く出る字は、下の文字とぶつからないように
+  root.classList.toggle("desc", it.k === "hook" ? D.test(V.ch) : it.k === "end" ? !!(V.next && D.test(V.next.ch)) : D.test(it.s || ""));
+  if (it.k === "hook") {
+    root.innerHTML = `<div class="big hk1">タイ文字 ${V.no}/${V.of}　${esc(V.cls)}</div>
+      <div class="big hkc">${esc(V.ch)}</div>
+      <div class="big hk2">${esc(V.ch)}อ ${esc(V.name)}</div>
+      <div class="big hk3">「${esc(V.name_ja)}」の <span class="tf">${esc(V.ch)}</span></div>
+      <div class="big hk4">この1文字で <em>${V.nsyl}個の音</em> が読める</div>${brand}`;
+  } else if (it.k === "wtitle") {
+    root.innerHTML = topBar + `<div class="big wt1">🎉</div><div class="big wt2">もう読める！<br><em>${esc(V.ch)}</em> の単語 ${it.n}つ</div>${brand}`;
+  } else if (it.k === "end") {
+    const n = V.next;
+    root.innerHTML = n ? `<div class="big en1"><span class="tf">${esc(V.ch)}</span> クリア！</div><div class="big en2">つぎの文字は…</div>
+      <div class="big en3">${esc(n.ch)}</div><div class="big en4">${esc(n.ch)}อ ${esc(n.name)} <span>（${esc(n.name_ja)}）</span></div>
+      <div class="big en5">毎日1文字、44字ぜんぶ読めるまで</div>${brand}`
+      : `<div class="big en1">44字 ぜんぶクリア！</div><div class="big en3">🎉</div><div class="big en5">おつかれさまでした</div>${brand}`;
+  } else {
+    const word = it.k === "word";
+    const bar = `<div class="bar"><i style="width:${(it.n / it.of) * 100}%"></i></div><div class="cnt">${it.n} / ${it.of}</div>`;
+    let st;
+    if (word) {
+      st = `<span class="cards">${it.cards.map((c, j) => (c.k === "sep" ? '<i class="sep"></i>' :
+        `${j && it.cards[j - 1].k !== "sep" ? "<i>+</i>" : ""}<b class="k${c.k}">${esc(c.t)}</b>`)).join("")}</span><span class="s">${colorMask(it.s, it.mask)}</span>`;
+    } else {
+      const tone = it.lab === "声調";
+      const cons = [...it.c].find((x) => CONS.test(x));
+      st = `<span class="pc c">${tone ? `<span class="s" style="position:static;font-size:1em;display:grid">${colorize(it.c, cons)}</span>` : esc(it.c)}</span>
+        <span class="op">+</span><span class="pc v${tone ? " tone" : ""}">${esc(it.v)}</span><span class="s">${colorize(it.s, cons)}</span>`;
+    }
+    const [rd, ...rest] = it.rd.split("  ");
+    root.innerHTML = topBar + `<div class="lab">${word ? "単語" : esc(it.lab)}</div>${bar}<div class="st">${st}</div>
+      <div class="rd">${esc(rd)}${rest.length ? `<small>${esc(rest.join(" "))}</small>` : ""}</div>
+      ${word ? `<div class="ja">${esc(it.ja)}</div>` : ""}${legend}${brand}`;
+    const q = (s) => root.querySelector(s);
+    els = { C: q(".pc.c"), Vv: q(".pc.v"), op: q(".op"), S: q(".s:not([style])") || q(".st > .s"), R: q(".rd"), J: q(".ja"), K: q(".cards"), st: q(".st") };
+    els.S = root.querySelector(".st > .s");
+    // はみ出すときだけ小さく
+    const W = 1000;
+    for (const e of [els.S, els.K]) if (e) { const w = e.offsetWidth; if (w > W) e.style.fontSize = `${parseFloat(getComputedStyle(e).fontSize) * W / w}px`; }
+    if (els.C) {
+      const gap = 40;
+      els.cx = -(els.C.offsetWidth / 2 + gap); els.vx = els.Vv.offsetWidth / 2 + gap;
+    }
+    if (els.K) { els.cardEls = [...els.K.querySelectorAll("b")]; els.plus = [...els.K.querySelectorAll("i")]; }
+  }
+}
+
+window.seek = (t) => {
+  let k = V.items.findIndex((x) => t < x.t1);
+  if (k < 0) k = V.items.length - 1;
+  if (k !== cur) { build(k); cur = k; }
+  const it = V.items[k], u = t - it.t0, left = it.t1 - t;
+  root.style.opacity = it.k === "end" ? cl(u / 0.25) : 1;
+  if (it.k === "hook") {
+    const c = root.querySelector(".hkc");
+    c.style.transform = `scale(${0.7 + 0.3 * eo(u / 0.5)})`; c.style.opacity = cl(u / 0.3);
+    root.querySelectorAll(".hk2,.hk3").forEach((e) => (e.style.opacity = cl((u - 0.7) / 0.3)));
+    root.querySelector(".hk4").style.opacity = cl((u - 1.4) / 0.3);
+    return;
+  }
+  if (it.k === "wtitle") {
+    root.querySelector(".wt1").style.transform = `scale(${0.4 + 0.6 * eo(u / 0.4)}) rotate(${(1 - eo(u / 0.5)) * -30}deg)`;
+    root.querySelector(".wt2").style.opacity = cl((u - 0.2) / 0.3);
+    return;
+  }
+  if (it.k === "end") {
+    root.querySelector(".en3").style.transform = `scale(${0.7 + 0.3 * eo((u - 0.4) / 0.5)})`;
+    root.querySelectorAll(".en2,.en3,.en4").forEach((e) => (e.style.opacity = cl((u - 0.4) / 0.3)));
+    const e5 = root.querySelector(".en5"); if (e5) e5.style.opacity = cl((u - 1.2) / 0.4);
+    return;
+  }
+  const m = eo((t - it.tm) / 0.32);                  // くっつく（音と同時）
+  const fade = cl(left / 0.12);                      // 次へ切り替わる直前に少し消える
+  els.st.style.opacity = fade;
+  if (it.k === "syl") {
+    const f = eo(u / 0.42);
+    const fy = (1 - f) * -110;
+    els.C.style.transform = `translate(calc(-50% + ${els.cx * (1 - m)}px), calc(-50% + ${fy}px)) scale(${1 + 0.2 * m})`;
+    els.Vv.style.transform = `translate(calc(-50% + ${els.vx * (1 - m)}px), calc(-50% + ${fy}px)) scale(${1 + 0.2 * m})`;
+    els.C.style.opacity = els.Vv.style.opacity = f * (1 - m);
+    els.op.style.opacity = f * (1 - m);
+  } else {
+    els.cardEls.forEach((b, j) => { const f = eo((u - j * 0.08) / 0.42); b.style.opacity = f; b.style.transform = `translateY(${(1 - f) * -110}px)`; });
+    els.plus.forEach((p) => (p.style.opacity = cl(u / 0.4) * (1 - m)));
+    els.K.style.transform = `translate(-50%, -50%) scale(${1 - 0.45 * m})`; els.K.style.opacity = 1 - m;
+  }
+  els.S.style.opacity = m; els.S.style.transform = `translate(-50%, -50%) scale(${0.55 + 0.45 * m})`;
+  els.R.style.opacity = cl((t - it.tm - 0.12) / 0.25) * fade;
+  if (els.J) els.J.style.opacity = cl((t - it.tm - 0.3) / 0.25) * fade;
+};
+window.READY = Promise.all([document.fonts.ready, document.fonts.load('700 100px "Sarabun"', "กขค"), document.fonts.load('600 100px "Sarabun"', "กขค"),
+  document.fonts.load('800 40px "M PLUS Rounded 1c"', "あア字"), document.fonts.load('500 40px "M PLUS Rounded 1c"', "あア字")]).then(() => { window.seek(0); return true; });
+// ブラウザで直接開いたとき: 音なしプレビュー再生
+if (!navigator.webdriver) { const t0 = performance.now(); const loop = () => { window.seek(((performance.now() - t0) / 1000) % V.total); requestAnimationFrame(loop); }; window.READY.then(loop); }
+</script>
+</body></html>

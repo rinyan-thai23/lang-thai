@@ -18,3 +18,4 @@ dist/
 !.dev.vars.example
 .env*
 !.env.example
+docs/sandbox/video/data_L[0-9]*.js

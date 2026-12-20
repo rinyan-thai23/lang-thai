@@ -6,6 +6,7 @@
 - ショート（縦9x16）: `python3 build_video.py S001` → `CRF=23 node render.mjs v S001 3`（1本約45秒）。番号は 001-phrase300/shorts/shorts.json の sid。
 - 先にルートで `npm install`（フォントの @fontsource・playwright）。絵は img/（無い番号だけ `python3 gen_illust.py lv1_extra.json` 等、OpenRouter で約$0.007/枚）。
 - 直す場所: 文言・フレーズ → 001-phrase300/phrase300.json（新フレーズは shorts/new_phrases.json）/ 場面・ワンポイント・絵の指示 → *_extra.json / 見た目 → scene.html / ショートのフック → shorts.json。
+- タイ文字44字のショート（縦9x16, 003 の合体アニメ）: `python3 build_letters.py L01`（all で全部）→ `CRF=23 node render.mjs v L01 3`（L\d\d は scene_letters.html を使う。1本約2分・約4MB・73〜92秒）。先に `pip install tltk nltk scikit-learn sklearn-crfsuite gensim`（003 の読み・単語カードに必要）。控え: プロジェクトのファイル置き場 003-thai-letters/shorts/。
 - できた mp4 の控え: プロジェクトのファイル置き場 video-sandbox/（長い動画3本）と shorts/（zip 3つ）。下の mp4 名は書き出したときの名前（GitHub には無い）。
 
 
