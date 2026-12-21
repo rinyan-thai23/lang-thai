@@ -72,7 +72,8 @@ def narr(text: str) -> Path:
 
 BPM = 126
 BEAT = 60 / BPM
-VOWEL_RD = {"Xา": "aa", "Xี": "ii", "Xู": "uu", "เX": "ee", "แX": "ɛɛ", "โX": "oo", "ไX": "ai", "Xำ": "am"}
+VOWEL_RD = {"Xา": "aa", "Xี": "ii", "Xู": "uu", "เX": "ee", "แX": "ɛɛ", "โX": "oo", "ไX": "ai", "Xำ": "am", "Xิ": "i", "Xุ": "u", "Xะ": "a"}
+SHORT = {"Xิ", "Xุ", "Xะ"}
 
 
 SPEED, GAP = 1.0, 0.35
@@ -100,7 +101,7 @@ def rush(t, ch, pats, amap, clips, beats, style="neon"):
     l = next(x for x in LETTERS if x[0] == ch)
     t0 = t
     for i in range(4):
-        beats.append((t + i * BEAT, "tick" if style == "drop" else "count"))
+        beats.append((t + i * BEAT, "tick" if style in ("drop", "slide") else "count"))
     t += 4 * BEAT
     out = []
     for p in pats:
@@ -108,22 +109,34 @@ def rush(t, ch, pats, amap, clips, beats, style="neon"):
         x = fit(trim(decode(amap[s])), 2 * BEAT - 0.06)
         T = t
         # drop: 母音カードを上で見せてから落とす → 着地は2拍目、9拍で1組
-        reps = [T + 2 * BEAT, T + 4 * BEAT, T + 6 * BEAT] if style == "drop" else [T + BEAT, T + 3 * BEAT, T + 5 * BEAT]
+        if style == "slide":      # たまに11字: 横からカチッ → 4回、10拍で1組
+            reps = [T + 2 * BEAT, T + 4 * BEAT, T + 6 * BEAT, T + 8 * BEAT]
+        elif style == "drop":
+            reps = [T + 2 * BEAT, T + 4 * BEAT, T + 6 * BEAT]
+        else:
+            reps = [T + BEAT, T + 3 * BEAT, T + 5 * BEAT]
         for r in reps:
             clips.append((r, x))
-        if style == "drop":         # ビートなし。落ちる音 → 着地のポン → キラン
+        if style == "slide":
+            beats += [(reps[0] - .03, "click")] + [(r - .02, f"mar{i}") for i, r in enumerate(reps)]
+        elif style == "drop":         # ビートなし。落ちる音 → 着地のポン → キラン
             beats += [(T + 1.35 * BEAT, "whoosh"), (reps[0] - .02, "pon"), (reps[1] - .02, "kira"), (reps[2] - .02, "kira2")]
         else:
             for i in range(8):
                 beats.append((T + i * BEAT, "smash" if i == 1 else "kick"))
                 beats.append((T + (i + .5) * BEAT, "hat"))
-        out.append({"c": ch, "v": p.replace("X", "◌"), "s": s, "rd": B.rom(l[2], VOWEL_RD[p], B.base_tone(l[1], True)),
+        out.append({"c": ch, "v": p.replace("X", "◌"), "s": s, "rd": B.rom(l[2], VOWEL_RD[p], B.base_tone(l[1], p not in SHORT, p in SHORT)),
                     "T": round(T, 3), "reps": [round(r, 3) for r in reps]})
-        t += (9 if style == "drop" else 8) * BEAT
-    if style != "drop":
+        t += {"drop": 9, "slide": 10}.get(style, 8) * BEAT
+    if style not in ("drop", "slide"):
         beats.append((t, "smash"))
     t += 2 * BEAT
     return t, {"t0": round(t0, 3), "items": out, "end": round(t, 3)}
+
+
+def marimba(f, d=.45):
+    tb = np.arange(int(d * SR)) / SR
+    return (np.sin(2 * np.pi * f * tb) + .3 * np.sin(2 * np.pi * f * 4 * tb) * np.exp(-tb * 30)) * np.exp(-tb * 9)
 
 
 def drums():
@@ -148,6 +161,8 @@ def drums():
         return (np.sin(2 * np.pi * f * tb) + .5 * np.sin(2 * np.pi * f * 2.01 * tb) + .25 * np.sin(2 * np.pi * f * 3.02 * tb)) * np.exp(-tb * 6) / 1.75
     return {"whoosh": [(whoosh, .05)], "pon": [(pon, .35), (bell(1568), .10)], "kira": [(bell(2093), .12)], "kira2": [(bell(2637), .12), (bell(3136, .5), .06)],
             "tick": [(bell(1046, .15), .12)],
+            "click": [(np.diff(rng.standard_normal(n(.03) + 1)) * np.exp(-np.arange(n(.03)) / SR * 160), .25), (bell(1760, .08), .1)],
+            **{f"mar{i}": [(marimba(f), .2)] for i, f in enumerate([523, 659, 784, 1046])},
             "kick": [(kick, .32)], "hat": [(hat, .07)], "smash": [(kick, .4), (crash, .14)], "count": [(tick, .25), (kick, .2)]}
 
 

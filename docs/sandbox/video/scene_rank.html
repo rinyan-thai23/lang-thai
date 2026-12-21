@@ -144,10 +144,34 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #6b4a2
 .drop .burst { position: absolute; left: 50%; top: 520px; width: 900px; height: 900px; margin: -450px 0 0 -450px;
   background: conic-gradient(from 0deg, #fff 0 10deg, transparent 10deg 22deg, #fff 22deg 30deg, transparent 30deg 46deg, #fff 46deg 52deg, transparent 52deg 70deg, #fff 70deg 80deg, transparent 80deg 95deg, #fff 95deg 102deg, transparent 102deg 120deg, #fff 120deg 131deg, transparent 131deg 150deg, #fff 150deg 156deg, transparent 156deg 178deg, #fff 178deg 190deg, transparent 190deg 205deg, #fff 205deg 214deg, transparent 214deg 233deg, #fff 233deg 240deg, transparent 240deg 262deg, #fff 262deg 272deg, transparent 272deg 290deg, #fff 290deg 297deg, transparent 297deg 318deg, #fff 318deg 330deg, transparent 330deg 345deg, #fff 345deg 352deg, transparent 352deg);
   -webkit-mask: radial-gradient(circle, #000 0 30%, transparent 62%); mask: radial-gradient(circle, #000 0 30%, transparent 62%); opacity: 0; }
+/* 合体スライド（たまに11字用: 方眼ノート。左右からカチッ、4回） */
+.slide { position: absolute; inset: 0; overflow: hidden; display: none; font-family: var(--jp); background-color: #f6f9fd;
+  background-image: linear-gradient(rgba(80,130,200,.13) 2px, transparent 2px), linear-gradient(90deg, rgba(80,130,200,.13) 2px, transparent 2px);
+  background-size: 48px 48px; background-position: -2px -2px; }
+.slide .ttl { position: absolute; top: 44px; left: 64px; font-size: 56px; font-weight: 800; color: #2b4c7e; }
+.slide .ttl .th { font-family: var(--th); font-weight: 700; color: #e07a1f; }
+.slide .num { position: absolute; top: 50px; right: 70px; font-size: 50px; font-weight: 800; color: #2b4c7e; }
+.slide .cd { position: absolute; left: 50%; top: 330px; width: 300px; height: 300px; margin-left: -150px; border-radius: 40px; background: #fff; border: 5px solid #9cc0e8;
+  display: flex; align-items: center; justify-content: center; font-size: 150px; font-weight: 800; color: #2b4c7e; }
+.slide .pc { position: absolute; top: 330px; font-family: var(--th); font-weight: 700; font-size: 260px; line-height: 1.25; padding: 0 34px; border-radius: 26px; background: #fff;
+  border: 5px solid #9cc0e8; box-shadow: 0 10px 24px rgba(40,80,140,.12); transform: translateX(-50%); }
+.slide .pc.c { color: #2b4c7e; } .slide .pc.v { color: #e07a1f; }
+.slide .plus { position: absolute; left: 0; right: 0; top: 440px; text-align: center; font-size: 110px; color: #9cc0e8; font-weight: 800; }
+.slide .syl { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-family: var(--th); font-weight: 700; font-size: 450px; line-height: 1.25; display: grid; justify-content: center; }
+.slide .syl span { grid-area: 1 / 1; }
+.slide .syl .lv { color: #e07a1f; } .slide .syl .lc { color: transparent; } .slide .syl .lc b { color: #2b4c7e; font-weight: 700; } .slide .syl .lc i { font-style: normal; color: transparent; }
+.slide .uline { position: absolute; left: 660px; width: 600px; top: 790px; height: 10px; border-radius: 6px; background: #e07a1f; transform-origin: 0 50%; }
+.slide .fx { position: absolute; left: 1360px; right: 40px; top: 420px; text-align: center; font-family: var(--th); font-weight: 700; font-size: 110px; line-height: 1.3; }
+.slide .fx .c { color: #2b4c7e; } .slide .fx .v { color: #e07a1f; } .slide .fx i { font-style: normal; font-family: var(--jp); font-size: .6em; margin: 0 .4em; color: #9cc0e8; }
+.slide .rd { position: absolute; left: 0; right: 0; top: 820px; text-align: center; font-family: "Sarabun", var(--jp); font-weight: 500; font-size: 90px; color: #2b4c7e; }
+.slide .sq { position: absolute; left: 0; right: 0; top: 950px; display: flex; justify-content: center; gap: 22px; }
+.slide .sq i { width: 40px; height: 40px; border-radius: 10px; border: 4px solid #9cc0e8; }
+.slide .sq i.on { background: #e07a1f; border-color: #e07a1f; }
 </style></head>
 <body>
 <div class="board">
   <div class="L" id="root"></div>
+  <div class="slide" id="slide"><div class="ttl"></div><div class="num"></div><div class="cd"></div><span class="pc c"></span><div class="plus">＋</div><span class="pc v"></span><div class="syl"></div><div class="uline"></div><div class="fx"></div><div class="rd"></div><div class="sq"><i></i><i></i><i></i><i></i></div></div>
   <div class="drop" id="drop"><div class="lines"></div><div class="burst"></div><div class="ttl"></div><div class="num"></div><div class="floor"></div><div class="cd"></div><span class="pc c"></span><span class="pc v"></span><div class="syl"></div><div class="fx"></div><div class="rd"></div><div class="stars"><b>★</b><b>★</b><b>★</b></div><div class="sfx s1">ドン！</div><div class="sfx s2">ドン！</div><div class="sfx s3">ドドン！</div></div>
   <div class="rush" id="rush"><div class="rays"></div><div class="stripe a"></div><div class="stripe b"></div><div class="ttl"></div><div class="num"></div><div class="cd"></div><span class="pc c"></span><span class="pc v"></span><div class="syl"></div><div class="rd"></div><div class="dots"><i></i><i></i><i></i></div><div class="nice">NICE!</div><div class="flash"></div></div>
   <div class="meter" id="meter"><span class="lb">出てくる子音のうち</span><div class="tr"><div class="fl" id="mfl"></div><div class="goal" id="goal"><span>6字</span></div></div><span class="v" id="mv">0%</span></div>
@@ -285,6 +309,51 @@ function drawRush(s, r, t) {
 // ── 合体ドロップ（マンガ風） ──
 const DR = document.getElementById("drop"), dq = (x) => DR.querySelector(x);
 let dropKey = "";
+
+// ── 合体スライド（方眼ノート） ──
+const SL = document.getElementById("slide"), sq = (x) => SL.querySelector(x);
+let slideKey = "";
+function drawSlide(s, r, t) {
+  const R = r.rush, B = r.beat, its = R.items, LEN = 10;
+  SL.style.display = "block";
+  const bt = (t - R.t0) / B;
+  let k = its.findIndex((x, j) => t >= x.T && (j === its.length - 1 || t < its[j + 1].T));
+  if (slideKey !== s.ch) { sq(".ttl").innerHTML = `合体スライド！ <span class="th">${esc(s.ch)}</span> ＋ 母音`; slideKey = s.ch; }
+  const show = (sel, v) => (sq(sel).style.opacity = v);
+  const all = [".pc.c", ".pc.v", ".plus", ".syl", ".uline", ".fx", ".rd", ".sq", ".cd"];
+  const endT = its[its.length - 1].T + LEN * B;
+  if (k < 0 || t >= endT) {
+    all.forEach((x) => show(x, 0));
+    if (k < 0) { const n = Math.floor(bt); show(".cd", 1); sq(".cd").textContent = ["よーい", "3", "2", "1"][Math.min(3, n)]; sq(".cd").style.fontSize = n ? "150px" : "80px"; sq(".num").textContent = ""; }
+    return;
+  }
+  show(".cd", 0);
+  const it = its[k], u = (t - it.T) / B;
+  sq(".num").textContent = `${k + 1} / ${its.length}`;
+  if (sq(".syl").dataset.s !== it.s) {
+    sq(".syl").dataset.s = it.s;
+    const top = [...it.s.replace(MARKS, "")].map((ch) => (ch === it.c ? `<b>${esc(ch)}</b>` : `<i>${esc(ch)}</i>`)).join("");
+    sq(".syl").innerHTML = `<span class="lv">${esc(it.s)}</span><span class="lc">${top}</span>`;
+    sq(".pc.c").textContent = it.c; sq(".pc.v").textContent = it.v; sq(".rd").textContent = it.rd;
+    sq(".fx").innerHTML = `<span class="c">${esc(it.c)}</span><i>＋</i><span class="v">${esc(it.v)}</span>`;
+  }
+  const n = it.reps.filter((x) => t >= x - .002).length;
+  const boxes = [...SL.querySelectorAll(".sq i")];
+  boxes.forEach((d, j) => d.classList.toggle("on", j < n)); show(".sq", 1);
+  if (n === 0) {          // 左右にならべて見せる → 1.4拍目から寄って、2拍目でカチッ
+    const f = cl(u / .3), m = (1 - Math.cos(Math.PI * cl((u - 1.4) / .6))) / 2;
+    const pc = sq(".pc.c"), pv = sq(".pc.v");
+    pc.style.left = `${560 + 300 * m}px`; pv.style.left = `${1360 - 300 * m}px`;
+    show(".pc.c", f); show(".pc.v", f); show(".plus", f * (1 - m));
+    [".syl", ".uline", ".fx", ".rd"].forEach((x) => show(x, 0));
+  } else {
+    [".pc.c", ".pc.v", ".plus"].forEach((x) => show(x, 0));
+    const since = Math.max(0, t - it.reps[n - 1]), exit = cl((u - (LEN - 1)) / 1);
+    sq(".syl").style.opacity = 1 - exit; sq(".syl").style.transform = `scale(${1 + .03 * Math.exp(-since * 12)})`;
+    show(".rd", 1 - exit); show(".fx", cl((t - it.reps[0]) / .25) * (1 - exit));
+    const ul = sq(".uline"); ul.style.opacity = (1 - cl((since - .5) / .3)) * (1 - exit); ul.style.transform = `scaleX(${eo(since / .3)})`;
+  }
+}
 function drawDrop(s, r, t) {
   const R = r.rush, B = r.beat, its = R.items;
   DR.style.display = "block";
@@ -345,8 +414,8 @@ function drawDrop(s, r, t) {
 }
 window.seek = (t) => {
   const rr = rushAt(t);
-  if (rr) { (V.rushstyle === "drop" ? drawDrop : drawRush)(rr[0], rr[1], t); sub.style.opacity = 0; meterEl.style.opacity = 0; return; }
-  RU.style.display = "none"; DR.style.display = "none";
+  if (rr) { ({ drop: drawDrop, slide: drawSlide }[V.rushstyle] || drawRush)(rr[0], rr[1], t); sub.style.opacity = 0; meterEl.style.opacity = 0; return; }
+  RU.style.display = "none"; DR.style.display = "none"; SL.style.display = "none";
   let i = V.scenes.findIndex((s) => t < s.t1); if (i < 0) i = V.scenes.length - 1;
   if (i !== cur) { build(i); cur = i; }
   const s = V.scenes[i], k = stepAt(s, t), st = s.steps[k] || null, u = t - s.t0;
