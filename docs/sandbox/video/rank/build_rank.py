@@ -8,6 +8,8 @@
   python3 rank/build_rank.py must6      → rank/narr/*.mp3（日本語ナレーション, OpenRouter TTS）・data_must6.js・build/audio_must6.wav・chapters_must6.txt
   node render.mjs h must6 3             → must6_16x9.mp4（名前が rank/*.json にあれば scene_rank.html を使う）
 台本は rank/<名前>.json（say=ナレーション / name=文字の名前の音声 / th=単語の音声＋意味 / q=問題 / count=3秒）。
+"mode": "where"（rare14）: 合体なし。文字ごとに「どこで会う字か」（where＝場面, twin＝同じ音の字, catch＝ひとこと, 絵 img/scene_<字>.jpg）＋単語。
+  場面 k="group"（title/sub/letters）で仲間ごとの区切り。th に "old" があると「昔の書き方 → 今」を出す。
 """
 import hashlib
 import json
@@ -223,7 +225,7 @@ def main(name: str) -> None:
             steps.append(e)
         t += 0.5
         o = {"k": sc["k"], "t0": round(s0, 3), "t1": round(t, 3), "steps": steps}
-        for key in ("title", "bars", "nexttitle"):
+        for key in ("title", "bars", "nexttitle", "sub", "letters", "qlab", "where", "twin", "catch"):
             if key in sc:
                 o[key] = sc[key]
         for key in ("a", "b"):
@@ -259,7 +261,7 @@ def main(name: str) -> None:
 
     allc = [c for c, _, _ in FREQ]
     data = {"total": total, "name": name, "title": S["title"], "letters": S["letters"], "base": base, "all": allc,
-            "rushstyle": S.get("rushstyle", "neon"), "sum": round(sum(freq[c] for c in S["letters"] + base), 1), "scenes": scenes}
+            "rushstyle": S.get("rushstyle", "neon"), "mode": S.get("mode", ""), "sum": round(sum(freq[c] for c in S["letters"] + base), 1), "scenes": scenes}
     (VID / f"data_{name}.js").write_text("window.VIDEO = " + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
     seen, lines = set(), []
     for s0, label, k in chapters:

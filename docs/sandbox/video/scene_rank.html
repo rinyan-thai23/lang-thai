@@ -27,7 +27,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #6b4a2
 .meter .fl { position: absolute; left: 4px; top: 4px; bottom: 4px; border-radius: 12px; background: repeating-linear-gradient(-45deg, var(--yel) 0 14px, #e8c55e 14px 24px); }
 .meter .goal { position: absolute; top: -16px; bottom: -16px; border-left: 3px dashed var(--pink); }
 .meter .goal span { position: absolute; top: -30px; left: -40px; width: 80px; text-align: center; font-size: 24px; color: var(--pink); }
-.meter .v { font-family: var(--jp); font-weight: 800; font-size: 64px; color: var(--yel); width: 210px; text-align: right; }
+.meter .v { font-family: var(--jp); font-weight: 800; font-size: 64px; color: var(--yel); width: 250px; text-align: right; }
 /* 字幕 */
 .sub { position: absolute; left: 120px; right: 120px; bottom: 44px; text-align: center; font-size: 42px; line-height: 1.45; color: var(--chalk); min-height: 1.45em; }
 .sub b { color: var(--yel); font-weight: 600; }
@@ -167,6 +167,34 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #6b4a2
 .slide .sq { position: absolute; left: 0; right: 0; top: 950px; display: flex; justify-content: center; gap: 22px; }
 .slide .sq i { width: 40px; height: 40px; border-radius: 10px; border: 4px solid #9cc0e8; }
 .slide .sq i.on { background: #e07a1f; border-color: #e07a1f; }
+/* どこで会う字？（rare14: mode "where"） */
+.wh .no { left: 70px; top: 140px; font-size: 34px; }
+.wcard { position: absolute; left: 70px; top: 190px; width: 300px; }
+.wcard img { width: 300px; height: 300px; border-radius: 18px; border: 4px solid rgba(244,241,230,.75); display: block; object-fit: cover; }
+.wcard .nm { text-align: center; margin-top: 6px; font-family: var(--th); font-weight: 700; font-size: 50px; line-height: 1.25; }
+.wcard .nmj { text-align: center; font-size: 30px; color: rgba(244,241,230,.75); }
+.wh .big { left: 380px; top: 130px; width: 420px; font-size: 340px; }
+.where { position: absolute; left: 820px; right: 60px; top: 160px; height: 400px; border: 3px dashed rgba(244,241,230,.5); border-radius: 22px; padding: 26px 30px; display: flex; gap: 30px; }
+.where img { width: 340px; height: 340px; border-radius: 16px; display: block; flex: none; }
+.where .col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.where .q { font-size: 34px; color: var(--org); }
+.where .pl { font-size: 54px; line-height: 1.3; color: var(--yel); }
+.where .rw { font-size: 36px; color: rgba(244,241,230,.9); }
+.where .rw b { color: var(--blue); font-family: var(--jp); font-weight: 800; }
+.where .rw .th { font-weight: 700; font-size: 1.3em; color: var(--blue); }
+.wh .words { left: 70px; right: 70px; top: 610px; gap: 24px; justify-content: center; }
+.wh .words .w { max-width: 440px; }
+.wh .w .t { font-size: 80px; }
+.w .t .hl { color: var(--pink); }
+.w .t s { color: rgba(244,241,230,.45); text-decoration-thickness: 6px; text-decoration-color: var(--pink); }
+.w .t .ar { font-family: var(--jp); font-size: .5em; margin: 0 .3em; color: rgba(244,241,230,.6); vertical-align: middle; }
+.catch { position: absolute; left: 0; right: 0; top: 830px; text-align: center; }
+.catch span { display: inline-block; padding: 8px 60px; border-radius: 24px; background: rgba(20,36,28,.92); border: 4px solid var(--yel); font-size: 62px; color: var(--yel); }
+.grp { position: absolute; left: 0; right: 0; top: 190px; text-align: center; }
+.grp .gt { font-size: 72px; }
+.grp .gl { margin-top: 30px; display: flex; justify-content: center; gap: 46px; }
+.grp .gl span { font-family: var(--th); font-weight: 700; font-size: 200px; line-height: 1.3; color: var(--yel); }
+.grp .gs { margin-top: 20px; font-size: 46px; color: var(--blue); }
 </style></head>
 <body>
 <div class="board">
@@ -186,7 +214,12 @@ const cl = (x) => Math.max(0, Math.min(1, x)), eo = (x) => 1 - Math.pow(1 - cl(x
 const MAXP = 100;   // メーターの目盛り（0〜100%）
 const goal = document.getElementById("goal"); goal.style.left = `${V.sum}%`; goal.querySelector("span").textContent = `${(V.base || []).length + V.letters.length}字`;
 const fl = document.getElementById("mfl"), mv = document.getElementById("mv"), meterEl = document.getElementById("meter");
-function setMeter(p, vis = 1) { fl.style.width = `calc(${p / MAXP * 100}% - 8px)`; fl.style.display = p > 0.3 ? "" : "none"; mv.textContent = p > 90 ? `${p.toFixed(1)}%` : `${Math.round(p)}%`; meterEl.style.opacity = vis; }
+// mode "where"（残り14字）は 99〜100% を拡大して見せる（1字で0.01〜0.2%しか増えないため）
+const ZOOM = V.mode === "where" ? 99 : 0, pos = (p) => Math.max(0, (p - ZOOM) / (MAXP - ZOOM) * 100);
+if (ZOOM) { goal.style.left = `${pos(V.sum)}%`; meterEl.querySelector(".lb").innerHTML = `出てくる子音のうち<br><span style="font-size:24px">（99〜100%を拡大）</span>`; meterEl.querySelector(".lb").style.lineHeight = "1.1"; }
+function setMeter(p, vis = 1) {
+  fl.style.width = `calc(${pos(p)}% - 8px)`; fl.style.display = pos(p) > 0.3 ? "" : "none";
+  mv.textContent = ZOOM ? (p >= 99.975 ? "100%" : `${p.toFixed(2)}%`) : p > 90 ? `${p.toFixed(1)}%` : `${Math.round(p)}%`; meterEl.style.opacity = vis; }
 // その時点のメーターの値（文字の章の meter ステップで from→to に伸びる）
 function meterAt(t) {
   const first = V.scenes.find((x) => x.k === "letter");
@@ -209,6 +242,17 @@ function build(i) {
   if (s.k === "open") {
     const BA = V.base || [];
     root.innerHTML = `<div class="optitle ch">${BA.length ? `前回の${BA.length}字 ＋ 今日の${V.letters.length}字` : "タイ文字44字、ぜんぶ同じじゃない"}</div><div class="grid44">${V.all.map((c) => `<span class="ch${BA.includes(c) ? " got" : ""}" data-c="${c}">${esc(c)}</span>`).join("")}</div>`;
+  } else if (s.k === "letter" && V.mode === "where") {
+    const n = V.scenes.filter((x) => x.k === "letter").indexOf(s) + 1, NB = (V.base || []).length;
+    const hl = (w) => esc(w).split(s.ch).join(`<span class="hl">${esc(s.ch)}</span>`);
+    const ws = s.steps.filter((x) => x.th);
+    root.innerHTML = `<div class="wh"><div class="no">${n + NB}字目 / ${NB + V.letters.length}</div>
+      <div class="wcard"><img src="rank/img/${s.ch}.jpg"><div class="nm ch">${esc(s.name)}</div><div class="nmj">${esc(s.name_ja)}</div></div>
+      <div class="big ch">${esc(s.ch)}</div>
+      <div class="where"><img src="rank/img/scene_${s.ch}.jpg"><div class="col"><div class="q">どこで会う？</div><div class="pl ch">${esc(s.where)}</div>
+        <div class="rw r-sh">形：${esc(s.tip)}</div><div class="rw r-so">音：<b>${esc(s.twin)}</b></div><div class="rw r-pc">出てくる子音の <b>${s.pct.toFixed(2)}%</b></div></div></div>
+      <div class="words">${ws.map((w) => `<div class="w"><div class="t ch">${w.old ? `<s>${hl(w.old)}</s><span class="ar">→</span>${esc(w.th)}` : hl(w.th)}</div><div class="r">${esc(w.rd)}</div><div class="m">${esc(w.ja)}</div></div>`).join("")}</div>
+      <div class="catch"><span class="ch">${esc(s.catch)}</span></div></div>`;
   } else if (s.k === "letter") {
     const n = V.scenes.filter((x) => x.k === "letter").indexOf(s) + 1;
     const ws = s.steps.filter((x) => x.th);
@@ -219,6 +263,8 @@ function build(i) {
         <div class="row so">音：頭 <b>${esc(s.ini === "ʔ" ? "（音なし）" : s.ini)}</b>　最後 <b>${finTxt}</b>　<span style="font-size:32px;opacity:.75">${esc(s.cls)}</span></div>
         <div class="row pct">出てくる子音の <b>${s.pct.toFixed(1)}%</b></div></div>
       <div class="words">${ws.map((w) => `<div class="w"><div class="t ch">${esc(w.th)}</div><div class="r">${esc(w.rd)}</div><div class="m">${esc(w.ja)}</div></div>`).join("")}</div>`;
+  } else if (s.k === "group") {
+    root.innerHTML = `<div class="grp"><div class="gt ch">${esc(s.title)}</div><div class="gl">${s.letters.map((c) => `<span class="ch">${esc(c)}</span>`).join("")}</div><div class="gs">${esc(s.sub || "")}</div></div>`;
   } else if (s.k === "words") {
     const ws = s.steps.filter((x) => x.th);
     root.innerHTML = `<div class="wtitle ch">${esc(s.title || `${V.letters.length}字だけで、もう読める！`)}</div><div class="wgrid">${ws.map((w) => `<div class="w"><div class="t ch">${esc(w.th)}</div><div class="r">${esc(w.rd)}</div><div class="m">${esc(w.ja)}</div></div>`).join("")}</div>`;
@@ -228,7 +274,7 @@ function build(i) {
       <div class="p"><div class="t ch">${esc(s.b.ch)}</div><div class="n">${esc(s.b.name)}</div><div class="j">${esc(s.b.ja)}</div></div></div><div class="vs">VS</div>
       <div class="qlab">似てる字バトル　どっち？</div><div class="qbox"><div class="t ch">${esc(q)}</div><div class="n ch">${esc(qq.name)}</div></div><div class="cnt"></div>`;
   } else if (s.k === "quiz") {
-    root.innerHTML = `<div class="qlab">読めるかなクイズ</div><div class="sign"><div class="t"></div></div><div class="ans"><div class="r"></div><div class="m"></div></div><div class="cnt"></div>`;
+    root.innerHTML = `<div class="qlab">${esc(s.qlab || "読めるかなクイズ")}</div><div class="sign"><div class="t"></div></div><div class="ans"><div class="r"></div><div class="m"></div></div><div class="cnt"></div>`;
   } else if (s.k === "end") {
     const bars = s.bars || [["出てくる子音のうち", V.sum, "yel"], ["単語として読める音", 13, "pink"], ["＋よく出る13字", 56, "blue"]];
     root.innerHTML = `<div class="endc">${bars.map(([lab, v, c], j) => `<div class="bar2 b${j + 1}"><span class="lab">${esc(lab)}</span><div class="tr"><div class="fl" style="width:calc(${v}% - 8px);background:var(--${c})"></div></div><span class="v" style="color:var(--${c})">${j === 0 && !s.bars ? Math.round(v) : (s.bars ? "" : "約") + v}%</span></div>`).join("")}</div>
@@ -439,6 +485,26 @@ window.seek = (t) => {
       e.style.opacity = j >= 0 || t < six || e.classList.contains("got") ? 1 : 1 - .6 * cl((t - six) / .6);
     });
     fade(q(".grid44"), s.t0, t, .6);
+  } else if (s.k === "letter" && V.mode === "where") {
+    const T = (tag) => (s.steps.find((x) => x.show === tag) || {}).t0 ?? 1e9;
+    const c = q(".wcard"); c.style.opacity = cl((t - T("card")) / .4); c.style.transform = `translateY(${(1 - eo((t - T("card")) / .5)) * 30}px)`;
+    const b = q(".big"); b.style.opacity = cl((t - s.t0 - .2) / .4); b.style.transform = `scale(${.8 + .2 * eo((t - s.t0 - .2) / .5)})`;
+    fade(q(".no"), s.t0, t); fade(q(".nm"), T("name"), t); fade(q(".nmj"), T("name"), t);
+    fade(q(".r-sh"), T("shape"), t); fade(q(".r-so"), T("sound"), t); fade(q(".r-pc"), T("meter"), t);
+    const wb = q(".where"), tw = Math.min(T("shape"), T("where"));
+    wb.style.opacity = cl((t - tw) / .4);
+    const sh = (sel, tg) => { const e = q(sel); const v = cl((t - T(tg)) / .4); e.style.opacity = v; e.style.transform = `translateY(${(1 - eo((t - T(tg)) / .5)) * 20}px)`; };
+    sh(".where img", "where"); sh(".where .q", "where"); sh(".where .pl", "where");
+    const ws = s.steps.filter((x) => x.th), tc = T("meter");
+    const dim = 1;
+    qa(".words .w").forEach((e, j) => { const w = ws[j]; e.style.opacity = cl((t - w.t0) / .3) * dim; e.classList.toggle("on", t >= w.t0 && t < w.t1);
+      e.querySelector(".m").style.opacity = cl((t - w.ta - .2) / .3); });
+    const ca = q(".catch"); ca.style.opacity = cl((t - tc) / .35); ca.style.transform = `scale(${.9 + .1 * eo((t - tc) / .4)})`;
+    if (t >= tc) { sub.style.opacity = 0; }
+  } else if (s.k === "group") {
+    q(".gt").style.opacity = cl(u / .5);
+    qa(".gl span").forEach((e, j) => { const a = u - .5 - j * .25; e.style.opacity = cl(a / .3); e.style.transform = `translateY(${(1 - eo(a / .45)) * 40}px)`; });
+    q(".gs").style.opacity = cl((u - .8 - s.letters.length * .25) / .4);
   } else if (s.k === "letter") {
     const T = (tag) => (s.steps.find((x) => x.show === tag) || {}).t0 ?? 1e9;
     const c = q(".card"); c.style.opacity = cl((t - T("card")) / .4); c.style.transform = `translateY(${(1 - eo((t - T("card")) / .5)) * 40}px)`;
@@ -472,7 +538,7 @@ window.seek = (t) => {
       q(".qlab").style.opacity = 1;
       sign.querySelector(".t").textContent = qs.q;
       const qn = s.steps.filter((x) => x.q).indexOf(qs) + 1;
-      q(".qlab").textContent = `読めるかなクイズ　${qn} / ${s.steps.filter((x) => x.q).length}`;
+      q(".qlab").textContent = `${s.qlab || "読めるかなクイズ"}　${qn} / ${s.steps.filter((x) => x.q).length}`;
       sign.style.opacity = cl((t - qs.t0) / .3); sign.style.transform = `translateX(-50%) rotate(${(1 - eo((t - qs.t0) / .5)) * -4}deg)`;
       const c = q(".cnt"); c.style.opacity = cnt && t < cnt.t1 ? 1 : 0; if (cnt) c.textContent = Math.max(1, Math.ceil(cnt.t1 - t));
       if (ans) { a.querySelector(".r").textContent = ans.rd; a.querySelector(".m").textContent = ans.ja; a.style.opacity = cl((t - ans.ta) / .3); } else a.style.opacity = 0;
@@ -482,7 +548,7 @@ window.seek = (t) => {
     fade(q(".b1"), T("meter"), t); fade(q(".b2"), T("truth"), t); fade(q(".b3"), T("next"), t); fade(q(".byebox"), T("next") + .5, t);
   }
 };
-const imgs = [...new Set(V.scenes.filter((s) => s.k === "letter").map((s) => `rank/img/${s.ch}.jpg`))].map((src) => new Promise((r) => { const im = new Image(); im.onload = im.onerror = r; im.src = src; }));
+const imgs = [...new Set(V.scenes.filter((s) => s.k === "letter").flatMap((s) => [`rank/img/${s.ch}.jpg`].concat(V.mode === "where" ? [`rank/img/scene_${s.ch}.jpg`] : [])))].map((src) => new Promise((r) => { const im = new Image(); im.onload = im.onerror = r; im.src = src; }));
 window.READY = Promise.all([document.fonts.ready, ...imgs, document.fonts.load('700 100px "Sarabun"', "กขค"), document.fonts.load('500 40px "Sarabun"', "kaaɛɔɯ"),
   document.fonts.load('600 40px "Klee One"', "あア字"), document.fonts.load('800 40px "M PLUS Rounded 1c"', "あア字")]).then(() => { window.seek(0); return true; });
 if (!navigator.webdriver) { const t0 = performance.now(); const loop = () => { window.seek(((performance.now() - t0) / 1000) % V.total); requestAnimationFrame(loop); }; window.READY.then(loop); }
