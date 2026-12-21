@@ -186,7 +186,7 @@ const cl = (x) => Math.max(0, Math.min(1, x)), eo = (x) => 1 - Math.pow(1 - cl(x
 const MAXP = 100;   // メーターの目盛り（0〜100%）
 const goal = document.getElementById("goal"); goal.style.left = `${V.sum}%`; goal.querySelector("span").textContent = `${(V.base || []).length + V.letters.length}字`;
 const fl = document.getElementById("mfl"), mv = document.getElementById("mv"), meterEl = document.getElementById("meter");
-function setMeter(p, vis = 1) { fl.style.width = `calc(${p / MAXP * 100}% - 8px)`; fl.style.display = p > 0.3 ? "" : "none"; mv.textContent = `${Math.round(p)}%`; meterEl.style.opacity = vis; }
+function setMeter(p, vis = 1) { fl.style.width = `calc(${p / MAXP * 100}% - 8px)`; fl.style.display = p > 0.3 ? "" : "none"; mv.textContent = p > 90 ? `${p.toFixed(1)}%` : `${Math.round(p)}%`; meterEl.style.opacity = vis; }
 // その時点のメーターの値（文字の章の meter ステップで from→to に伸びる）
 function meterAt(t) {
   const first = V.scenes.find((x) => x.k === "letter");

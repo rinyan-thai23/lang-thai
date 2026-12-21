@@ -13,7 +13,9 @@ SUBJ = {"ก": "a chicken (hen)", "น": "a small mouse", "ม": "a horse", "อ
         "ย": "a Thai temple guardian giant (yak) face, friendly", "ว": "a ring with a gem", "ด": "a smiling child",
         "ท": "a toy soldier", "ล": "a monkey", "ห": "a wooden chest box", "ต": "a turtle", "ค": "a water buffalo",
         "บ": "a green leaf", "ส": "a tiger", "ป": "a fish", "จ": "a plate", "ข": "an egg", "พ": "a Thai offering tray on a pedestal",
-        "ช": "an elephant"}
+        "ช": "an elephant", "ผ": "a cute honey bee", "ถ": "a cloth shopping bag", "ณ": "a young Thai novice monk in an orange robe, smiling",
+        "ธ": "a flag waving on a pole", "ศ": "a small traditional Thai open pavilion (sala) with a pointed roof", "ญ": "a smiling Thai woman",
+        "ษ": "an old hermit sage with a long white beard", "ภ": "an old Chinese junk sailing ship", "ซ": "a short metal chain"}
 def gen(ch):
     f = OUT / f"{ch}.jpg"
     if f.exists() and "--force" not in sys.argv:
