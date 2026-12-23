@@ -19,3 +19,6 @@ dist/
 .env*
 !.env.example
 docs/sandbox/video/data_L[0-9]*.js
+
+# ポッドキャストの完成音声（build_podcast.py で作り直せる。公開先は R2）
+002-thai-word-story-tts/podcast/output/s*.mp3

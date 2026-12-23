@@ -23,3 +23,8 @@
 - NGSLにない必須語（อร่อย、เผ็ด、ห้องน้ำ）は例文の中で覚える。
 - 英語の列（ngsl_word）は管理用。ページには出さない。
 - 音声はまだ作らない（手触りを見てから）。
+
+## ポッドキャスト（podcast/）
+- 日本人向け番組「聞くだけタイ語ドラマ」。各話の前に日本語のあらすじと「今日の3語」、後ろに次回予告をつける。
+- `podcast/intros.tsv` に1話1行で前ふりを書く → `podcast/build_podcast.py` で音声と `output/episodes.json` → `site/podcast/publish.py` で R2 と Worker（lang-thai-podcast）へ。
+- 番組名・説明文・公開開始日は `site/podcast/show.json`。最初の5話は同時、あとは毎日1話ずつ自動で出る（Worker が公開日で絞る）。

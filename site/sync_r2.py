@@ -42,7 +42,8 @@ def main():
         for p in (DIST / site).rglob("*"):
             if p.is_file(): local[f"{site}/{p.relative_to(DIST / site).as_posix()}"] = p
     todo = [k for k, p in local.items() if have.get(k) != hashlib.md5(p.read_bytes()).hexdigest()]
-    gone = [k for k in have if k not in local]
+    # 同じバケットに fb/（Facebook自動投稿）と podcast/ もあるので、消すのは ja/・th/ の中だけ
+    gone = [k for k in have if k.startswith(("ja/", "th/")) and k not in local]
     print(f"{len(local)} files, upload {len(todo)}, delete {len(gone)}")
 
     def up(k):
