@@ -2,7 +2,7 @@
 // - GET /drama.xml      : 番組データ（RSS）。R2 の podcast/drama/episodes.json から、公開日が来た回だけを並べる
 //                         → 全部アップしておけば、毎日1話ずつ勝手に増える（cron もいらない）
 // - GET /drama/<file>   : 音声とカバー画像（R2 の podcast/drama/）
-// episodes.json の show.email は、Spotify・YouTube の持ち主確認のときだけ入れる（RSS は誰でも見られるため）
+// show.email は、Spotify・YouTube の持ち主確認のときだけ publish.py --email で入れる（RSS は誰でも見られるため）
 const PRE = 'podcast/drama/';
 const DAY = 86400e3;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');

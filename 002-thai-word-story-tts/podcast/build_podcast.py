@@ -16,6 +16,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -37,11 +38,13 @@ LUFS, SR = -16, 44100
 def seg(text: str, instr: str, limit: float = 99) -> Path:
     """声を1つ作る（あれば使い回す）。limit 秒より長ければ、余計なことをしゃべっているので止める。"""
     p = SEG / (hashlib.sha1(f"{VOICE}|{instr}|{text}".encode()).hexdigest()[:16] + ".mp3")
-    if not p.exists():
-        ga.wav_to_mp3(ga.synth(text, VOICE, instr), p)
-    if duration(p) > limit:
-        raise RuntimeError(f"長すぎる（余計な言葉が入っている）: {text} {p}。このファイルを消すか、読みをひらがなにして作り直す")
-    return p
+    for _ in range(4):
+        if not p.exists():
+            ga.wav_to_mp3(ga.synth(text, VOICE, instr), p)
+        if duration(p) <= limit:
+            return p
+        p.unlink()
+    raise RuntimeError(f"何度作っても長すぎる（余計な言葉が入っている）: {text}。読みをひらがなにするなどして変える")
 
 
 def level(parts: list, dest: Path) -> None:
@@ -72,6 +75,7 @@ def load_volumes() -> dict:
             if r["line"] == "0":
                 eps[prefix + r["chapter"]] = {
                     "season": season, "episode": int(r["chapter"]), "level": vol[1] + vol[2], "volume": vol[3],
+                    "say": vol[1] + (f"、その{'①②③④⑤⑥⑦⑧⑨⑩'.index(vol[2]) + 1}" if vol[2] else ""),  # ① は読み上げ用に直す
                     "name": r["japanese"], "page": SITE + page,
                     "thai": " ".join(x["thai"] for x in rows if x["chapter"] == r["chapter"])}
     return eps
@@ -83,8 +87,9 @@ def main() -> None:
     order = list(vols)
     intros = {r["id"]: r for r in csv.DictReader((HERE / "intros.tsv").open(encoding="utf-8", newline=""), delimiter="\t")}
     assert list(intros) == order[:len(intros)], "intros.tsv は配信順に、抜けなく書く"
-    before, made = ga.usage(), []
-    for i, (eid, it) in enumerate(intros.items()):
+    before = ga.usage()
+
+    def one(i: int, eid: str, it: dict) -> dict:
         v = vols[eid]
         # ja は「辛い|からい」のように、| の後ろに読ませ方を書ける（つらい と読まれるのを防ぐ）
         words = [(it[f"th{n}"], it[f"ja{n}"].split("|")[0]) for n in (1, 2, 3)]
@@ -93,7 +98,7 @@ def main() -> None:
             assert th in v["thai"], f"{eid}: {th} が台本に出てこない"
         nxt = vols[order[i + 1]] if i + 1 < len(order) else None
         head = [seg("聞くだけタイ語ドラマ。この番組は、台本も声も、AIを使って作っています。", JA), 0.6,
-                seg(f"{v['level']}、「{v['volume']}」。第{v['episode']}話、{v['name']}。", JA), 0.7,
+                seg(f"{v['say']}、「{v['volume']}」。第{v['episode']}話、{v['name']}。", JA), 0.7,
                 seg(it["summary"], JA), 0.7,
                 seg("今日、耳でつかまえてほしい言葉は、この3つです。", JA), 0.5]
         for (th, _), ja in zip(words, says):
@@ -114,10 +119,13 @@ def main() -> None:
             ga.ff(*(x for w in ws for x in ("-i", str(w))), "-filter_complex", "[0][1][2]concat=n=3:v=0:a=1",
                   "-codec:a", "libmp3lame", "-b:a", "96k", "-metadata", f"title={title}",
                   "-metadata", "artist=サッと言えるタイ語", "-metadata", "album=聞くだけタイ語ドラマ", str(OUT / fname))
-        made.append({"guid": guid, "file": fname, "title": title, "season": v["season"], "episode": v["episode"],
+        print(fname, title, flush=True)
+        return {"guid": guid, "file": fname, "title": title, "season": v["season"], "episode": v["episode"],
                      "volume": v["volume"], "summary": it["summary"], "words": words, "page": v["page"],
-                     "bytes": (OUT / fname).stat().st_size, "seconds": round(duration(OUT / fname))})
-        print(fname, title, made[-1]["seconds"], "秒", flush=True)
+                     "bytes": (OUT / fname).stat().st_size, "seconds": round(duration(OUT / fname))}
+
+    with ThreadPoolExecutor(4) as ex:
+        made = list(ex.map(lambda x: one(x[0], *x[1]), enumerate(intros.items())))
     (OUT / "episodes.json").write_text(json.dumps(made, ensure_ascii=False, indent=1), encoding="utf-8")
     after = ga.usage()
     if before is not None and after is not None:
