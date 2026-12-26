@@ -5,6 +5,7 @@
 // - POST /run?key=ADMIN_KEY&sid=T040&state=DRAFT|PUBLISHED : 手動で1本（テスト用）
 // シークレット: FB_PAGE_TOKEN（期限なしのページ用トークン。Ryo が自分で入れる）, ADMIN_KEY
 const G = 'https://graph.facebook.com';
+const PAGE_NAME = 'ญี่ปุ่นพูดได้เลย';
 const PRIVACY = `<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Privacy Policy</title>
 <body style="font-family:sans-serif;max-width:700px;margin:auto;padding:20px;line-height:1.7">
 <h1>Privacy Policy</h1><p>This app is used only by the owner of the Facebook Page "ญี่ปุ่นพูดได้เลย" to publish the owner's own videos to that Page.</p>
@@ -27,8 +28,14 @@ async function fb(url, params, headers = {}) {
   return { j, ver: r.headers.get('facebook-api-version') };
 }
 async function postReel(env, item, origin, state = 'PUBLISHED') {
-  const token = env.FB_PAGE_TOKEN;
-  if (!token) throw new Error('FB_PAGE_TOKEN がありません');
+  if (!env.FB_PAGE_TOKEN) throw new Error('FB_PAGE_TOKEN がありません');
+  let token = env.FB_PAGE_TOKEN, kind = 'page';
+  // ユーザー用トークンが入っていた場合は、そこからページ用トークンを取り出す（期限はユーザー用と同じになる）
+  const acc = await (await fetch(`${G}/me/accounts?fields=id,name,access_token&access_token=${encodeURIComponent(token)}`)).json();
+  if (!acc.error && acc.data?.length) {
+    const pg = acc.data.find(p => p.name === PAGE_NAME) || acc.data[0];
+    token = pg.access_token; kind = 'user→page';
+  }
   const me = await (await fetch(`${G}/me?fields=id,name&access_token=${encodeURIComponent(token)}`)).json();
   if (me.error) throw new Error('token: ' + JSON.stringify(me.error));
   const start = await fb(`${G}/${me.id}/video_reels`, { upload_phase: 'start', access_token: token });
@@ -39,7 +46,7 @@ async function postReel(env, item, origin, state = 'PUBLISHED') {
   const fin = await fb(`${G}/${me.id}/video_reels`, {
     upload_phase: 'finish', video_id: vid, video_state: state, description: item.caption, access_token: token,
   });
-  return { page: me.name, video_id: vid, state, api: ver, result: fin.j };
+  return { page: me.name, token_kind: kind, video_id: vid, state, api: ver, result: fin.j };
 }
 async function runOne(env, item, origin, state) {
   const log = { sid: item.sid, at: new Date().toISOString(), state };
